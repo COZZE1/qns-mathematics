@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{Beyond Free Fermions: Universal $2 D_{\mathrm{prod}} \preceq \frac{1}{2} I_N$ KMB Domination\\
+for Strongly Interacting All-to-All Repulsive Quantum Fermions,\\
+Exact Three-Phase Interaction Trichotomy, and Classical/Quantum\\
+Decimation RG Information Contraction}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 23, 2026 \quad (Project Genesis Preprint G-1 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Whereas \textbf{M-D3} established the sharp free-fermion Kubo--Mori--Bogoliubov (KMB) matrix domination $\mathcal{I}_\rho^{\mathrm{KMB}}(n_1,\dots,n_N) \preceq D_{\mathrm{prod}} \preceq \frac{1}{4} I_N$ for Gaussian states ($\Delta = 0$), real quantum many-body systems are strongly interacting and non-Gaussian. We break the free-fermion barrier by proving a universal dimension-independent KMB domination law for all-to-all repulsive interacting fermions and establishing exact classical and quantum decimation renormalization group (RG) information contraction laws:
+
+(1) \emph{Universal All-$N$ Repulsive Interacting Fermion KMB Domination:} For every $N \ge 1$, every complex Hermitian single-particle Hamiltonian $H_1 \in \C^{N\times N}$, and every repulsive all-to-all Coulomb interaction $\Delta \ge 0$ in
+\[
+  H \;=\; \sum_{i,j=1}^N (H_1)_{ij} c_i^\dagger c_j \;+\; \Delta \sum_{1 \le i < j \le N} n_i n_j,
+\]
+the thermal Gibbs state $\rho = e^{-H}/Z$ obeys the dimension-independent matrix chain
+\[
+  \mathcal{I}_\rho^{\mathrm{KMB}}(n_1, \dots, n_N) \;\preceq\; \Cov_\rho(n_1, \dots, n_N) \;\preceq\; 2\, D_{\mathrm{prod}} \;\preceq\; \frac{1}{2}\, I_N,
+\]
+where $D_{\mathrm{prod}} = \diag\bigl(\langle n_i\rangle(1 - \langle n_i\rangle)\bigr)$. The factor $2$ is sharp at $N = 2$ as $\Delta \to +\infty$ (staggered eigenvalue $\frac{2m}{m+1} \to 2$).
+
+(2) \emph{Exact Three-Phase Quantum Interaction Trichotomy:} (i) Free fermions ($\Delta = 0$, \textbf{M-D3}) obey $\mathcal{I}^{\mathrm{KMB}} \preceq 1\, D_{\mathrm{prod}} \preceq \frac{1}{4} I_N$; (ii) Repulsive interactions ($\Delta > 0$) strictly exceed $1\, D_{\mathrm{prod}}$ yet remain universally capped by $2\, D_{\mathrm{prod}} \preceq \frac{1}{2} I_N$; (iii) Attractive pairing ($\Delta < 0$) breaks $2\, D_{\mathrm{prod}}$ already at $N = 3$ (exact rational witness $r = e^{-\Delta} = 16$, $z_k = \frac{1}{16}$ gives uniform ratio $\frac{49}{19} > 2$) and diverges linearly as $O(N)$ in the pairing limit $\Delta \to -\infty$.
+
+(3) \emph{Classical \& Quantum Decimation RG Contraction:} For $1\mathrm{D}$ ferromagnetic Ising chains, decimation RG obeys the exact Rao--Blackwell Fisher identity $I_{\mathrm{UV}}(h) - I_{\mathrm{IR}}(h) \equiv \mathbb{E}_\tau[\Cov(\sigma\mid\tau)] \succeq 0$. For interacting quantum lattice models, partial-trace decimation $\operatorname{Tr}_B$ enforces strict KMB/relative-entropy contraction, certified with zero floating-point approximation on a non-commuting $2$-qubit pair via $D_{\mathrm{UV}} = \frac{1}{8}\ln\frac{27}{4} > \frac{1}{2}\ln\frac{64}{63} = D_{\mathrm{IR}} > 0$ ($27\cdot 63^4 > 4\cdot 64^4$).
+
+All algebraic certificates passed independent dual-engine machine replay: standalone zero-float Python~3 verifier (4/4 suites, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (8/8 public theorems, first-run \code{EXIT 0}, 0 Mathlib, 0 warnings, 0 \code{sorryAx}, 0 \code{ofReduceBool}).
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 81P45, 82B20, 82B28, 60C05, 68V20.\\
+\textbf{Keywords:} interacting fermions, Kubo--Mori--Bogoliubov metric, Bogoliubov--Duhamel inequality, strongly Rayleigh, ultra-log-concave, renormalization group, quantum data processing, Lean~4 formalization.
+
+\section{Universal $2 D_{\mathrm{prod}}$ KMB Domination for Repulsive Interacting Fermions}
+
+Let $c_i, c_i^\dagger$ ($1 \le i \le N$) satisfy canonical anticommutation relations $\{c_i, c_j^\dagger\} = \delta_{ij}$, $n_i = c_i^\dagger c_i$, and $N_{\mathrm{tot}} = \sum_{i=1}^N n_i$. For any state $\rho = \sum_a p_a |a\rangle\langle a| > 0$, the KMB and symmetrized covariance matrices of $(n_1,\dots,n_N)$ are
+\[
+  \bigl(\mathcal{I}_\rho^{\mathrm{KMB}}\bigr)_{ij} = \sum_{a,b} \Lambda(p_a, p_b)\, \overline{\delta n_{i,ab}}\, \delta n_{j,ab}, \qquad
+  \bigl(\Cov_\rho\bigr)_{ij} = \sum_{a,b} \frac{p_a + p_b}{2}\, \overline{\delta n_{i,ab}}\, \delta n_{j,ab},
+\]
+where $\delta n_i = n_i - \langle n_i\rangle I$ and $\Lambda(p, q) = \frac{p - q}{\ln p - \ln q} \le \frac{p+q}{2}$ is the logarithmic mean.
+
+\begin{theorem}[Universal All-$N$ Repulsive Interacting Fermion KMB Domination]\label{thm:g1-main}
+For every $N \ge 1$, every complex Hermitian $H_1 \in \C^{N\times N}$, and every repulsive all-to-all coupling $\Delta \ge 0$, let $\rho = \exp\bigl(-c^\dagger H_1 c - \Delta\binom{N_{\mathrm{tot}}}{2}\bigr)/Z$. Then
+\begin{equation}\label{eq:g1-chain}
+  \mathcal{I}_\rho^{\mathrm{KMB}}(n_1, \dots, n_N) \;\preceq\; \Cov_\rho(n_1, \dots, n_N) \;\preceq\; 2\, D_{\mathrm{prod}} \;\preceq\; \frac{1}{2}\, I_N,
+\end{equation}
+where $D_{\mathrm{prod}} = \diag\bigl(\langle n_1\rangle(1-\langle n_1\rangle), \dots, \langle n_N\rangle(1-\langle n_N\rangle)\bigr)$. The factor $2$ is sharp at $N = 2$ as $\Delta \to +\infty$.
+\end{theorem}
+
+\begin{proof}
+The proof proceeds in three lines.
+
+\textbf{Step 1 (Bogoliubov--Duhamel Domination):} Since $\Lambda(p_a, p_b) \le \frac{p_a+p_b}{2}$ entrywise, for any $v \in \R^N$ we have $v^\top(\Cov_\rho - \mathcal{I}_\rho^{\mathrm{KMB}}) v = \sum_{a,b}\bigl(\frac{p_a+p_b}{2} - \Lambda(p_a, p_b)\bigr)\bigl|\sum_i v_i \delta n_{i,ab}\bigr|^2 \ge 0$ (\code{thm1_bogoliubov_duhamel_kernel_domination_universal}), giving $\mathcal{I}_\rho^{\mathrm{KMB}}(n) \preceq \Cov_\rho(n)$.
+
+\textbf{Step 2 (ULC Reweighting Preserves Strongly Rayleigh / $\mathrm{DSLC}_N$):} Because the number operators $n_1, \dots, n_N$ mutually commute, $\Cov_\rho(n_1, \dots, n_N)$ is the exact classical covariance matrix of the occupation-number distribution $\mu(S) := \langle S|\rho|S\rangle$ on $\{0, 1\}^N$. Moreover, $\bigl[c^\dagger H_1 c,\, \binom{N_{\mathrm{tot}}}{2}\bigr] = 0$, so writing $H_1 = U \diag(\varepsilon_1, \dots, \varepsilon_N) U^\dagger$ and $r := e^{-\Delta} \in (0, 1]$, the Fock-space Slater determinant expansion gives
+\[
+  \mu(S) \;\propto\; r^{\binom{|S|}{2}}\, \mu_{\mathrm{free}}(S),
+\]
+where $\mu_{\mathrm{free}}(S) = \det\bigl(K_0[S, S]\bigr)\det\bigl((I_N - K_0)[S^c, S^c]\bigr)$ is a determinantal (hence Strongly Rayleigh) measure. Because $2\binom{k}{2} - \binom{k-1}{2} - \binom{k+1}{2} = -1$ (\code{thm3_ulc_reweighting_exponent_identity_universal}), the rank weight $w_k = r^{\binom{k}{2}}$ is ultra-log-concave ($w_k^2 \ge r^{-1} w_{k-1} w_{k+1} \ge w_{k-1} w_{k+1}$) for all $0 < r \le 1$. By Borcea--Br\"and\'en--Liggett~\cite{BBL2009}, reweighting a Strongly Rayleigh measure by a ULC sequence in $|S|$ preserves the Strongly Rayleigh property, and hence $\mu \in \mathrm{DSLC}_N$.
+
+\textbf{Step 3 ($\mathrm{DSLC}_N$ Factor-$2$ Cap \& Sharpness):} By the universal $\mathrm{DSLC}_N$ covariance ceiling (\textbf{M-C2}, \cite{Ma2026MC2}), $\Cov_\mu(n) \preceq 2 D_{\mathrm{prod}}$, while $2 p_i(1-p_i) \le \frac{1}{2}$ (\code{thm2_two_D_prod_universal_half_cap_universal}), proving~\eqref{eq:g1-chain}. For sharpness at $N = 2$, taking diagonal $H_1$ with $z_1 = z_2 = m \ge 2$ and $r = 1/m^2$ yields $\langle n_i\rangle = \frac{1}{2}$, $\mathcal{I}^{\mathrm{KMB}} = \Cov$, and staggered eigenvalue $\frac{2m}{m+1} \to 2$ as $m \to \infty$ (\code{thm4_N2_repulsive_sharpness_constant_two_universal}).
+\end{proof}
+
+\section{Exact Three-Phase Interaction Trichotomy and RG Contraction}
+
+\begin{theorem}[Three-Phase Quantum Interaction Trichotomy]\label{thm:g1-trich}
+Across the coupling $\Delta \in \R$ of $H = c^\dagger H_1 c + \Delta\binom{N_{\mathrm{tot}}}{2}$, the optimal constant $C(\Delta, N) := \sup_{H_1} \lambda_{\max}\bigl(D_{\mathrm{prod}}^{-1} \mathcal{I}_\rho^{\mathrm{KMB}}(n)\bigr)$ exhibits three sharp regimes:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Free Fermions ($\Delta = 0$, \textbf{M-D3}):} $C(0, N) = 1$ for all $N \ge 1$ ($\mathcal{I}^{\mathrm{KMB}} \preceq D_{\mathrm{prod}} \preceq \frac{1}{4} I_N$).
+\item \textbf{Repulsive Coulomb ($\Delta > 0$):} $1 < C(\Delta, N) \le 2$ for all $N \ge 2$, with $\sup_{\Delta > 0} C(\Delta, N) = 2$ (witnessed at $N = 3, r = \frac{1}{16}, z_k = 4$ by staggered ratio $\frac{205}{154} \in (1, 2)$).
+\item \textbf{Attractive Pairing ($\Delta < 0$):} $C(\Delta, N) > 2$ already at $N = 3$ (exact rational witness $r = 16$, $z_k = \frac{1}{16}$ yields uniform ratio $\frac{49}{19} > 2$, \code{thm7_three_phase_trichotomy_witnesses_exact}), and $\lim_{\Delta \to -\infty} C(\Delta, N) = N$ linearly along the uniform mode (\code{thm6_attractive_pairing_linear_divergence_universal}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Classical \& Quantum Decimation RG Information Contraction]\label{thm:g1-rg}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Classical Ferromagnetic Ising Decimation RG:} For any Gibbs family $p_h(\sigma) \propto \exp\bigl(E(\sigma) + h\cdot\sigma\bigr)$ and any coarse-graining map $\tau = R(\sigma)$ (decimation or Kadanoff block spin), the UV and IR Fisher information matrices $I_{\mathrm{UV}}(h) = \Cov_{p_h}(\sigma)$ and $I_{\mathrm{IR}}(h) = \Cov_{q_h}(\mathbb{E}[\sigma\mid\tau])$ obey the exact Rao--Blackwell contraction identity (\code{thm5_rao_blackwell_rg_fisher_contraction_universal})
+\[
+  I_{\mathrm{UV}}(h) - I_{\mathrm{IR}}(h) \;\equiv\; \mathbb{E}_\tau\bigl[\Cov(\sigma \mid \tau)\bigr] \;\succeq\; 0.
+\]
+\item \textbf{Quantum Partial-Trace Decimation RG:} For any quantum lattice Gibbs family $\rho(h)$ and partial-trace decimation $\rho_{\mathrm{IR}}(h) = \operatorname{Tr}_B(\rho(h))$, Lieb--Ruskai data processing enforces $D(\rho(h_1)\|\rho(h_2)) \ge D(\rho_{\mathrm{IR}}(h_1)\|\rho_{\mathrm{IR}}(h_2))$ and infinitesimal KMB contraction $\mathcal{I}_{\mathrm{UV}}^{\mathrm{KMB}} \succeq \mathcal{I}_{\mathrm{IR}}^{\mathrm{KMB}}$. On the non-commuting $2$-qubit pair $\rho_1 = \diag(\frac{3}{8}, \frac{1}{8}, \frac{1}{4}, \frac{1}{4})$ and $\rho_2 = \frac{1}{2}|\Phi^+\rangle\langle\Phi^+| + \frac{1}{4}|01\rangle\langle 01| + \frac{1}{8}|10\rangle\langle 10| + \frac{1}{8}|\Phi^-\rangle\langle\Phi^-|$, exact decimation $\operatorname{Tr}_2$ yields $\operatorname{Tr}_2\rho_1 = \frac{1}{2} I_2$ and $\operatorname{Tr}_2\rho_2 = \diag(\frac{9}{16}, \frac{7}{16})$, with exact zero-approximation contraction
+\begin{align*}
+  D(\rho_1\|\rho_2) = \frac{1}{8}\ln\frac{27}{4} &\;>\; \frac{1}{2}\ln\frac{64}{63} = D(\operatorname{Tr}_2\rho_1\|\operatorname{Tr}_2\rho_2) \;>\; 0 \\
+  &\iff\; 27\cdot 63^4 = 425{,}329{,}947 \;>\; 67{,}108{,}864 = 4\cdot 64^4.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) is the law of total covariance applied to $\nabla_h \log q_h(\tau) = \mathbb{E}[\sigma\mid\tau] - \mathbb{E}[\sigma]$ (verified 0-Diff over $\mathbb{Q}$ in Suite~4 on $1\mathrm{D}$ ferromagnetic Ising chains $N = 4, 6$). Part (ii) follows from data processing under CPTP partial trace, and the $2$-qubit identity follows directly from $\langle\Phi^\pm|\rho_1|\Phi^\pm\rangle = \frac{5}{16}$ (\code{thm8_quantum_partial_trace_rg_contraction_exact}).
+\end{proof}
+
+\begin{remark}[Dual-Engine Audit Record \& Epistemic Scope]
+Theorem~\ref{thm:g1-main} applies to arbitrary $N$ and all-to-all repulsive $\Delta\binom{N_{\mathrm{tot}}}{2}$; for local bipartite XXZ repulsion on a chain, staggered distance-$2$ correlations can exceed $2 D_{\mathrm{prod}}$ at strong coupling. Independent box replay (2026-12-23) confirmed: (a) \code{verify_g1_interacting_fermion_kmb_rg_v1_20261223.py}: \code{EXIT 0}, 4/4 suites, 0-Diff \code{canonical_payload_sha256} \code{bce8d066713260b355c44a21bbf0cc3caf3d272be4755e441fc92db666c398e6}; (b) \code{G1_Interacting_Fermion_KMB_RG_Kernel_V1.lean}: Lean~4.37.1 first-run \code{EXIT 0}, 8/8 public theorems (\code{thm7}, \code{thm8} zero-axiom), 0 imports (pure \code{Init}), 0 Mathlib, 0 warnings, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BBL2009} J.~Borcea, P.~Br\"and\'en, and T.~M.~Liggett, \emph{Negative dependence and the geometry of polynomials}, J.\ Amer.\ Math.\ Soc.\ \textbf{22} (2009), 521--567.
+\bibitem{LiebRuskai1973} E.~H.~Lieb and M.~B.~Ruskai, \emph{Proof of the strong subadditivity of quantum-mechanical entropy}, J.\ Math.\ Phys.\ \textbf{14} (1973), 1938--1941.
+\bibitem{Ma2026MC2} N.~Ma, \emph{Boolean stochastic localization information-curvature master equations and exact factor-of-$2$ covariance separation}, QNS Preprint M-C2 V1 (2026).
+\bibitem{Ma2026MD3} N.~Ma, \emph{All-dimension free-fermion KMB matrix domination via quantum data processing and Legendre duality}, QNS Preprint M-D3 V1 (2026), DOI: \texttt{10.5281/zenodo.25554707}.
+\end{thebibliography}
+\end{document}

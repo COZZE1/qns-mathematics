@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\SLC}{\mathrm{SLC}}
+\newcommand{\DSLC}{\mathrm{DSLC}}
+\newcommand{\RScone}{\mathrm{RS}}
+\newcommand{\Lcone}{\mathrm{L}}
+\newcommand{\Dcone}{\mathrm{D}}
+
+\title{\textbf{Boolean Stochastic Localization Information--Curvature Master Equations,\\
+Fisher--Shannon Deficit Supermartingale Law, Exact Factor-of-2 Covariance\\
+Separation ($\frac{1}{2}$ vs.\ $1$), and Dimension-Free Proximal Entropy Contraction\\
+on Completely Non-Symmetric $\SLC_N$}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 23, 2026 \quad (Series II Preprint M-C2 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish exact information-geometric evolution equations along Eldan--Chen stochastic localization (SL) on the Boolean hypercube $\{0, 1\}^N$ and resolve the sharp covariance-norm and proximal-sampling dichotomy between dual strongly log-concave ($\DSLC_N$) and completely non-symmetric strongly log-concave ($\SLC_N$) distributions.
+
+We prove four unconditional theorems:
+(1) \emph{Boolean Cumulant--Fisher Master Equation and Fisher--Shannon Deficit Supermartingale:} For every distribution $\mu$ on $\{0, 1\}^N$ and every positive diagonal diffusion $C = \diag(c_1,\dots,c_N)$, Boolean idempotence $x_k^2 = x_k$ keeps the SL process inside the exponential family $\mu_{\theta_t}$ and forces the exact cumulant identity $\frac{1}{2}\sum_k c_k K_{ijkk} + \sum_k c_k (p_k - \frac{1}{2}) T_{ijk} \equiv -(I C I)_{ij}$, yielding the zero-approximation monotone Lyapunov law $\mathcal{L}_C[\log\det I(\mu) - 2 H(\mu)] \equiv -\frac{1}{2}\sum_{k=1}^N c_k \|T_{\cdot\cdot k}\|_I^2 \le 0$.
+(2) \emph{Exact Factor-of-2 Sharp Covariance Operator Norm Separation:} Whereas $\sup_{\DSLC_N} \lambda_{\max}(I_\mu(\theta)) = \frac{1}{2}$ (sharp at $N=2$), both $\SLC_N$ and homogeneous $\Lcone_d^{N,\mathrm{ma}}$ obey $I_\mu(\theta) \preceq I_N$ with sharp supremum $1$, witnessed over exact $\mathbb{Q}$ by the truncated-Poisson variance law $\Var(|S|) = t(1-\pi_k) - t\pi_k(k - t(1-\pi_k))$ on $g_k(tx) \in \SLC_k$ ($> \frac{1}{2}$ at $k=16, t=10$; $> \frac{4}{5}$ at $k=256, t=215$) and by $H_{d,d,m} \in \Lcone_d^{d+m,\mathrm{ma}}$ ($> \frac{1}{2}$ at $(50, 10)$, $v = \frac{1}{7}$; $> \frac{7}{10}$ at $(200, 50)$, $v = \frac{2}{9}$).
+(3) \emph{Universal $L^2$-Transport--Entropy, Dimension-Free Proximal Contraction, and Polarization:} Fenchel duality gives $\|\E_\nu[X] - \E_{\mu_\theta}[X]\|_2^2 \le 2C\,\DKL(\nu\|\mu_\theta)$ ($C = 1$ on all non-symmetric $\SLC_N$; $C = \frac{1}{2}$ on all $\DSLC_N$), yielding dimension-free Proximal/SL entropy contraction $\DKL(\nu P_t\|\mu) \le (1 - e^{-Ct})\DKL(\nu\|\mu)$ (bypassing the $\Theta(\sqrt{d})$ spectral-independence blow-up of \textbf{M-B31A}) alongside the four-line Bhattacharyya--Hellinger polarization law $\E[\tr(I_t)] \le \frac{N}{4} e^{-t/8}$.
+(4) \emph{Single-Site Glauber vs.\ Stochastic Localization Dichotomy:} Real-stable $g_\varepsilon(x) = \varepsilon + e_1(x) \in \RScone_N \subset \DSLC_N$ suffers exact Glauber gap collapse $\gamma_{\mathrm{Glauber}}(g_\varepsilon) = \frac{\varepsilon}{N(1+\varepsilon)} \to 0$, whereas $P_t$ retains uniform contraction $1 - e^{-t/2}$ at $\varepsilon = 0$.
+
+Both the standalone zero-float Python~3 verifier (4/4 suites, 0-Diff) and the zero-import pure-\code{Init} Lean~4.37.1 kernel (8/8 public theorems, \code{EXIT 0}, 0 Mathlib, 0 \code{sorryAx}, 0 \code{ofReduceBool}) passed independent machine replay.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 60J60, 60J10, 53B12, 94A17, 68W20, 68V20.\\
+\textbf{Keywords:} stochastic localization, strongly log-concave distributions, Fisher information geometry, Shannon entropy, proximal sampler, Talagrand transport--entropy inequality, Lean~4 formalization.
+
+\section{Boolean Stochastic Localization Master Equations}
+
+For any probability measure $\mu$ on $\{0, 1\}^N$, let $\psi(\theta) := \log \sum_{x \in \{0,1\}^N} \mu(x) e^{\langle \theta, x \rangle}$ be its log-partition function, $\mu_\theta(x) = \mu(x) e^{\langle \theta, x \rangle - \psi(\theta)}$, $p(\theta) = \nabla\psi(\theta) = \E_{\mu_\theta}[X]$, $I(\theta) = \nabla^2\psi(\theta) = \Cov_{\mu_\theta}(X)$, $T_{ijk} = \partial_i\partial_j\partial_k \psi$ (Amari--Chentsov $3$-tensor), and $K_{ijkl} = \partial_i\partial_j\partial_k\partial_l \psi$ ($4$th cumulant).
+
+Given any positive diagonal matrix $C = \diag(c_1,\dots,c_N)$, consider the Eldan--Chen stochastic localization (SL) martingale~\cite{ChenEldan2022} $\mathrm{d}\mu_t(x) = \mu_t(x)\langle x - p_t, C^{1/2}\,\mathrm{d}W_t\rangle$. Because $x_k^2 = x_k$ on $\{0, 1\}^N$, the quadratic It\^o drift $-\frac{1}{2} x^\top C x\,\mathrm{d}t = -\frac{1}{2}\langle x, \diag(C)\rangle\,\mathrm{d}t$ collapses into a pure linear external field (\code{thm1_boolean_idempotence_exp_family_closure}), so $\mu_t = \mu_{\theta_t}$ evolves strictly inside the exponential family via
+\begin{equation}\label{eq:sl-sde}
+  \mathrm{d}\theta_t \;=\; C^{1/2}\,\mathrm{d}W_t + \Bigl(C p(\theta_t) - \frac{1}{2}\diag(C)\Bigr)\,\mathrm{d}t,
+\end{equation}
+with infinitesimal generator $\mathcal{L}_C[F](\theta) = \sum_{k=1}^N c_k\bigl(p_k - \frac{1}{2}\bigr)\partial_k F + \frac{1}{2}\sum_{k=1}^N c_k \partial_k^2 F$.
+
+\begin{theorem}[Boolean Cumulant--Fisher Master Equation \& Fisher--Shannon Supermartingale]\label{thm:mc2-master}
+For every distribution $\mu$ on $\{0, 1\}^N$ with $I(\theta) \succ 0$ and every diagonal $C = \diag(c_1,\dots,c_N) \succ 0$:
+\begin{align}
+  \frac{1}{2}\sum_{k=1}^N c_k K_{ijkk} + \sum_{k=1}^N c_k\!\Bigl(p_k - \frac{1}{2}\Bigr) T_{ijk} &\;\equiv\; -(I C I)_{ij}, \label{eq:cf-master} \\
+  \mathcal{L}_C[\log\det I(\theta)] \;=\; -\tr(C I) - \frac{1}{2}\sum_{k=1}^N c_k \|T_{\cdot\cdot k}\|_I^2,
+  \qquad
+  \mathcal{L}_C[H(\mu_\theta)] &\;=\; -\frac{1}{2}\tr(C I), \label{eq:ld-H} \\
+  \mathcal{L}_C\bigl[\log\det I(\mu_\theta) - 2 H(\mu_\theta)\bigr] &\;\equiv\; -\frac{1}{2}\sum_{k=1}^N c_k \|T_{\cdot\cdot k}\|_I^2 \;\le\; 0, \label{eq:fs-deficit}
+\end{align}
+where $\|T_{\cdot\cdot k}\|_I^2 := \tr(I^{-1} T_{\cdot\cdot k} I^{-1} T_{\cdot\cdot k}) \ge 0$ is the Fisher norm of the $k$th Amari--Chentsov slice.
+\end{theorem}
+
+\begin{proof}
+By It\^o's formula on the martingale $p_t = \E_{\mu_t}[X]$ and second moment $\E_{\mu_t}[X X^\top]$, the conditional drift of $I_t = \E_{\mu_t}[XX^\top] - p_t p_t^\top$ equals $-\mathrm{d}\langle p, p^\top\rangle_t / \mathrm{d}t = -I_t C I_t$. Comparing with $\mathcal{L}_C[I_{ij}](\theta)$ yields~\eqref{eq:cf-master}.
+Next, $\partial_k \log\det I = \tr(I^{-1} T_{\cdot\cdot k})$ and $\partial_k^2 \log\det I = \tr(I^{-1} K_{\cdot\cdot kk}) - \|T_{\cdot\cdot k}\|_I^2$. Applying $\mathcal{L}_C$ and substituting~\eqref{eq:cf-master} gives
+\[
+  \mathcal{L}_C[\log\det I] \;=\; \tr\!\bigl(I^{-1} \mathcal{L}_C[I]\bigr) - \frac{1}{2}\sum_{k=1}^N c_k \|T_{\cdot\cdot k}\|_I^2
+  \;=\; \tr\!\bigl(I^{-1}(-I C I)\bigr) - \frac{1}{2}\sum_{k=1}^N c_k \|T_{\cdot\cdot k}\|_I^2,
+\]
+proving the first half of~\eqref{eq:ld-H}. Direct It\^o differentiation of $H(\mu_t) = -\sum_x \mu_t(x)\log\mu_t(x)$ gives $\mathcal{L}_C[H] = -\frac{1}{2}\sum_x \mu_t(x)(x-p_t)^\top C(x-p_t) = -\frac{1}{2}\tr(C I)$. Subtracting $2\mathcal{L}_C[H]$ from $\mathcal{L}_C[\log\det I]$ cancels $-\tr(C I)$ identically, establishing~\eqref{eq:fs-deficit} (\code{thm2_fisher_shannon_deficit_supermartingale_universal}).
+\end{proof}
+
+\section{Exact Factor-of-2 Covariance Norm Separation ($\frac{1}{2}$ vs.\ $1$)}
+
+\begin{theorem}[Sharp Covariance Operator Norm Separation Across $\DSLC_N \subsetneq \SLC_N$]\label{thm:mc2-cov}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item For every $\mu \in \DSLC_N$ (and $f \in \Dcone_d^N$) and every $\theta \in \R^N$, $\lambda_{\max}(I_\mu(\theta)) \le \frac{1}{2}$, attained sharply on $f(x_1, x_2) = x_1 + x_2$ at $\theta = 0$ (\code{thm7_dslc_covariance_ceiling_half_exact}).
+\item For every $\mu \in \SLC_N$ (and $f \in \Lcone_d^{N,\mathrm{ma}}$) and every $\theta \in \R^N$, $I_\mu(\theta) \preceq P_\mu(\theta) \preceq I_N$, hence $\lambda_{\max}(I_\mu(\theta)) \le 1$. This ceiling $1$ is asymptotically sharp on \emph{both} $\SLC_N$ and homogeneous $\Lcone_d^{N,\mathrm{ma}}$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item On $g_k(t x) = \sum_{r=0}^k t^r (k-r)!\, e_r(x) \in \SLC_k$, the cardinality $|S|$ follows a truncated $\operatorname{Poisson}(t)$ law with exact variance identity $\Var(|S|) = t(1-\pi_k) - t\pi_k(k - t(1-\pi_k))$ (\code{thm3_truncated_poisson_variance_identity_universal}), achieving $\lambda_{\max}(I) = \Var(|S|)/k \approx 0.5243 > \frac{1}{2}$ at $(k, t) = (16, 10)$ (\code{thm8_slc16_breaks_half_ceiling_exact}), $> \frac{4}{5}$ at $(256, 215)$, and $\to 1$ as $t = k - k^{2/3} \to \infty$.
+\item On homogeneous $H_{d,d,m} \in \Lcone_d^{d+m,\mathrm{ma}}$, $\lambda_{\max}(I) \approx 0.5166 > \frac{1}{2}$ at $(d,m,v) = (50, 10, \frac{1}{7})$, $\approx 0.7070 > \frac{7}{10}$ at $(200, 50, \frac{2}{9})$, and $\to 1$ as $d \gg m \to \infty$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows from \textbf{M-B35} ($I_\mu \preceq 2 P(I - P) \preceq \frac{1}{2} I_N$); part (ii)'s upper bound follows from log-concavity of the generating polynomial $X(-\nabla^2\log g)X = P_\mu - I_\mu \succeq 0$. For $g_k(tx)$, $\pi_r \propto \binom{k}{r} t^r (k-r)! = k! t^r/r!$, so $\E[|S|] = t(1-\pi_k)$ and $\E[|S|(|S|-1)] = t^2(1-\pi_k) - tk\pi_k$, yielding the exact variance formula and $\lim_{k\to\infty}\Var(|S|)/k = 1$ along $t = k - k^{2/3}$. For $H_{d,d,m}$, $Z = d - |S \cap A|$ follows $\operatorname{Bin}(d, \frac{v}{1+v})$ truncated to $\{0,\dots,m\}$ with even-subspace covariance eigenvalue $\Var(Z)(\frac{1}{m} + \frac{1}{d}) \to 1$.
+\end{proof}
+
+\section{Dimension-Free Proximal Contraction and Glauber Dichotomy}
+
+\begin{theorem}[Universal $L^2$-Transport--Entropy, Proximal Contraction, \& Polarization]\label{thm:mc2-prox}
+Let $\mu$ be any distribution on $\{0, 1\}^N$ with $I_\mu(\theta) \preceq C\, I_N$ for all $\theta \in \R^N$ ($C = 1$ for every non-symmetric $\mu \in \SLC_N$; $C = \frac{1}{2}$ for every $\mu \in \DSLC_N$). Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Fenchel--Talagrand Inequality:} For every $\theta \in \R^N$ and every probability distribution $\nu$ on $\{0, 1\}^N$,
+\[
+  \bigl\|\E_\nu[X] - \E_{\mu_\theta}[X]\bigr\|_2^2 \;\le\; 2 C\, \DKL(\nu \,\|\, \mu_\theta).
+\]
+\item \textbf{Dimension-Free Proximal / SL Entropy Contraction:} Let $P_t$ be the isotropic proximal Markov kernel ($X \to Y_t = t X + \sqrt{t}\, Z \to X' \sim \mu(\cdot \mid Y_t)$). For every $\nu$ and $t > 0$,
+\[
+  \DKL(\nu P_t \,\|\, \mu) \;\le\; (1 - e^{-Ct})\, \DKL(\nu \,\|\, \mu).
+\]
+\item \textbf{Universal $4$-Line Bhattacharyya--Hellinger Polarization:} For \emph{every} distribution $\mu$ on $\{0,1\}^N$,
+\[
+  \E[\tr(I(\theta_t))] \;\le\; \frac{1}{2}\sum_{i=1}^N \sqrt{p_i(1-p_i)}\, e^{-t/8} \;\le\; \frac{N}{4}\, e^{-t/8}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\nabla^2 \psi \preceq C I_N$, $\psi(\theta + v) - \psi(\theta) \le \langle p(\theta), v\rangle + \frac{C}{2}\|v\|_2^2$. By the Gibbs variational formula $\DKL(\nu\|\mu_\theta) = \sup_v\{\langle \E_\nu[X], v\rangle - (\psi(\theta+v) - \psi(\theta))\} \ge \sup_v\{\langle \E_\nu[X] - p(\theta), v\rangle - \frac{C}{2}\|v\|_2^2\} = \frac{1}{2C}\|\E_\nu[X] - p(\theta)\|_2^2$ (\code{thm4_fenchel_legendre_transport_entropy_universal}).
+(ii) Under isotropic SL ($C_{\mathrm{diff}} = I_N$), the Chen--Eldan entropy derivative $\frac{\mathrm{d}}{\mathrm{d}s}\E[\DKL(\nu_s\|\mu_s)] = -\frac{1}{2}\E[\|\E_{\nu_s}[X] - \E_{\mu_s}[X]\|_2^2] \ge -C\,\E[\DKL(\nu_s\|\mu_s)]$ integrates by Gr\"onwall to $\E[\DKL(\nu_t\|\mu_t)] \ge e^{-Ct}\DKL(\nu\|\mu)$, whence $\DKL(\nu P_t\|\mu) = \DKL(\nu\|\mu) - \E[\DKL(\nu_t\|\mu_t)] \le (1 - e^{-Ct})\DKL(\nu\|\mu)$.
+(iii) By law of total variance, $\E[\Var(X_i\mid Y_t)] \le \E[\Var(X_i\mid Y_{t,i})]$. Since $u \le \frac{1}{2}\sqrt{u}$ on $[0, \frac{1}{4}]$ (\code{thm5_bhattacharyya_polarization_envelope_universal}), $\E[p_{Y_{t,i}}(1-p_{Y_{t,i}})] \le \frac{1}{2}\E[\sqrt{p_{Y_{t,i}}(1-p_{Y_{t,i}})}] = \frac{1}{2}\sqrt{p_i(1-p_i)}\int \sqrt{\varphi_0(y)\varphi_t(y)}\,\mathrm{d}y = \frac{1}{2}\sqrt{p_i(1-p_i)}\,e^{-t/8}$.
+\end{proof}
+
+\begin{theorem}[Single-Site Glauber vs.\ Stochastic Localization Dichotomy]\label{thm:mc2-glauber}
+For every $N \ge 2$ and $\varepsilon > 0$, the real-stable distribution $g_\varepsilon(x) = \varepsilon + e_1(x) \in \RScone_N \subset \DSLC_N$ has exact single-site Glauber spectrum $\bigl\{1 \text{ (mult } 1),\; 1 - \frac{\varepsilon}{N(1+\varepsilon)} \text{ (mult } N-1),\; \frac{(N-1)\varepsilon}{N(1+\varepsilon)} \text{ (mult } 1)\bigr\}$, hence exact Glauber spectral gap $\gamma_{\mathrm{Glauber}}(g_\varepsilon) = \frac{\varepsilon}{N(1+\varepsilon)} \to 0$ as $\varepsilon \to 0$, whereas $P_t$ maintains uniform entropy contraction $1 - e^{-t/2}$ down to $\varepsilon = 0$.
+\end{theorem}
+
+\begin{proof}
+Direct verification of eigenvectors $e_1 - e_j$ ($2 \le j \le N$) and $(N, -\varepsilon,\dots,-\varepsilon)$ on the $(N+1)$-state support $\{\emptyset, \{1\},\dots,\{N\}\}$ (\code{thm6_glauber_collapse_real_stable_g_eps_universal}).
+\end{proof}
+
+\begin{remark}[Dual-Engine Audit Record \& Epistemic Scope]
+Independent machine replay (2026-12-23) confirmed: (a) \code{verify_mc2_stochastic_localization_fisher_shannon_v1_20261223.py}: \code{EXIT 0}, 4/4 suites, exact 0-Diff \code{canonical_payload_sha256} \code{1210cf1738eb9629ea8dc9deda555fe49276c924c5dca4f274cbdfb0e23b5254}; (b) \code{MC2_Stochastic_Localization_Fisher_Shannon_Kernel_V1.lean}: Lean~4.37.1 \code{EXIT 0}, 8/8 public theorems (\code{thm7}, \code{thm8} zero-axiom), 0 imports (pure \code{Init}), 0 Mathlib, 0 warnings, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}. Note that proximal entropy contraction is an oracle-level Markov contraction result; polynomial-time implementation of the restricted Gaussian oracle $\mu(\cdot \mid Y_t)$ for general non-symmetric $\SLC_N$ remains an open algorithmic frontier.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{ChenEldan2022} Y.~Chen and R.~Eldan, \emph{Localization schemes: a framework for proving mixing bounds for Markov chains}, Proc.\ FOCS 2022, 110--122.
+\bibitem{Ma2026MB31A} N.~Ma, \emph{Closing the $\sqrt{d}$ vs.\ $d$ exponent gap: universal $O(\sqrt{d})$ spectral independence and sub-exponential Glauber mixing for completely non-symmetric Lorentzian and SLC distributions}, QNS Preprint M-B31A V2 (2026).
+\bibitem{Ma2026MB35} N.~Ma, \emph{Exact converse to G\"uler's self-concordance theorem, sectional curvature rigidity of cubic Hessian manifolds, and the Monge--Amp\`ere--Fisher bridge}, QNS Preprint M-B35 V1 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lma}{\mathrm{L}}
+\newcommand{\Dcone}{\mathrm{D}}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\SLC}{\mathrm{SLC}}
+\newcommand{\DSLC}{\mathrm{DSLC}}
+
+\title{\textbf{Universal $1$-Spectral Independence of Dual-Stable Lorentzian Cones and Unbounded $\Theta(\sqrt{d})$ / $\Theta(k^{-3/2})$ Spectral-Independence and Glauber Mixing Collapse for One-Sided Strongly Log-Concave Distributions}}
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 22, 2026 (Version 1.0.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a sharp structural and algorithmic dichotomy between \emph{dual-stable Lorentzian} (and complement-closed strongly log-concave) distributions and \emph{one-sided Lorentzian / strongly log-concave} distributions with respect to the signed (Dobrushin) influence matrix $I_{\mu_u}(i \to j) = \mathbb{P}_{\mu_u}[j \in S \mid i \in S] - \mathbb{P}_{\mu_u}[j \in S \mid i \notin S]$ governing optimal mixing of single-site Glauber dynamics on the Boolean cube $\{0,1\}^N$.
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Universal $1$-Spectral Independence of Dual-Stable Lorentzian Cones (Theorem~\ref{thm:dual-1si}):} For every $d \ge 1$, $N \ge d+1$, every dual-stable Lorentzian polynomial $f \in \Dcone_d^N$, every coordinate marginalization, every pinning $\tau$, and every positive external field $u \in \R_{>0}^N$---and more generally for every complement-closed strongly log-concave distribution on $\{0,1\}^N$ (strictly extending Strongly Rayleigh distributions via $\RS_3^6 \subsetneq \Dcone_3^6$)---the covariance matrix $\Sigma_{\mu_u}$ and diagonal variance matrix $D_{\mu_u} = \diag(p_i(1-p_i))$ satisfy $\Sigma_{\mu_u} \preceq 2 D_{\mu_u}$, equivalently $\lambda_{\max}(I_{\mu_u}) \le 1$. The proof takes three lines via the primal-dual operator parallel sum of $\Sigma \preceq P$ and $\Sigma \preceq I - P$, requiring no matrix inversions, and the constant $1$ is sharp for all $(d, N)$.
+  \item \textbf{Exact $d = 2 \to d = 3$ One-Sided Threshold (Theorem~\ref{thm:d2-d3}):} On one-sided multiaffine Lorentzian cones $\Lma_d^{N,\mathrm{ma}}$, $d = 2$ enforces exact rigidity $\sup \lambda_{\max}(I_{\mu_u}) = 1$ (since $\Lma_2^{N,\mathrm{ma}} = \RS_2^N \subseteq \Dcone_2^N$), whereas $1$-spectral independence fails strictly for every $d \ge 3$ and $N \ge d + 2$. At the minimal boundary $(3,5)$, the explicit boundary polynomial $H_{3,3,2} \in \Lma_3^{5,\mathrm{ma}} \setminus \Dcone_3^5$ achieves exact rational violations $\lambda_{\max}(I_\mu) = 71/70 > 1$ (at $t=6$) and $775/759 \approx 1.02108 > 1$ (at $t=10$).
+  \item \textbf{Unbounded $\Omega(\sqrt{d})$ Homogeneous Blow-Up at the Uniform Field (Theorem~\ref{thm:homog-blowup}):} For all $d \ge 2$ and $k, m \ge 1$ ($k + m \ge d$), the boundary polynomial $H_{d,k,m}(x_A, x_B) = \sum_r \frac{\binom{d}{r}}{\binom{k}{r}\binom{m}{d-r}} e_r(x_A) e_{d-r}(x_B)$ lies unconditionally in $\Lma_d^{k+m,\mathrm{ma}}$. At $d = 2k, m = 2k$ ($N = 3k$) and the \emph{uniform} field $u = \mathbf{1}$, with $x_k = 4^k / \binom{2k}{k}$, we derive an exact closed-form identity and a one-line zero-$\pi$ induction $(3k+1)\binom{2k}{k}^2 \le 16^k$ proving $\lambda_{\max}(I_{\mu(H_{2k,k,2k}, \mathbf{1})}) \ge \frac{k+1}{2\sqrt{3k+1}} - \frac{1}{2}$ for all $k \ge 1$, with sharp asymptotic $\frac{\pi-2}{2\sqrt{2\pi}}\sqrt{d} - \frac{2}{\pi} + O(d^{-1/2}) \to +\infty$.
+  \item \textbf{Self-Similar Boolean-Cube SLC Family $g_k$ and $O(k^{-3/2})$ Glauber Mixing Collapse (Theorem~\ref{thm:gk-glauber}):} Taking the limit $g_k(x) = \sum_{r=0}^k (k-r)!\, e_r(x) = \lim_{d\to\infty} k!\, H_{d,k,d}(x/d, \mathbf{1}_d)$ yields an unconditionally strongly log-concave, $S_k$-symmetric polynomial on $\{0,1\}^k$ ($\partial_i g_k = g_{k-1}$). At $\lambda = k$, with $y_k = \sum_{j=1}^k \frac{k!}{(k-j)! k^j} \ge \sqrt{\frac{\pi}{2} k} - 1$, exact algebraic identities yield $\lambda_{\max}(I_{\mu_{g_k, \lambda=k}}) = y_k - k/y_k \sim \frac{\pi - 2}{\sqrt{2\pi}}\sqrt{k} \to +\infty$ and single-site Glauber spectral gap $\gamma_{\mathrm{Glauber}}(\mu_{g_k, \lambda=k}) < \frac{y_k + 1}{k(y_k^2 + y_k - k)} \sim \frac{\sqrt{2\pi}}{\pi - 2} k^{-3/2}$. Hence even $S_k$-symmetric strongly log-concave distributions on $\{0,1\}^k$ fail $O(k \log k)$ (and even $o(k^{3/2})$) Glauber mixing.
+  \item \textbf{Matching $O(\sqrt{k})$ / $O(\sqrt{d})$ Sharp Symmetric Upper Bounds (Theorem~\ref{thm:sym-upper}):} Combining $\Sigma \preceq P$ with an elementary five-line geometric-dominance inequality $\Var(Y) \le \mu^2 + \mu$ for nonnegative log-concave integer random variables proves $\lambda_{\max}(I_\mu) \le \sqrt{k+1}$ for every $S_k$-symmetric strongly log-concave distribution on $\{0,1\}^k$ and $\lambda_{\max}(I_\mu) \le 1 + 2\sqrt{d+1}$ for every $S_k \times S_m$-symmetric $f \in \Lma_d^{k+m,\mathrm{ma}}$, showing the $\Theta(\sqrt{k})$ / $\Theta(\sqrt{d})$ scaling is asymptotically tight.
+\end{enumerate}
+
+All exact algebraic backbones, rational witnesses, and inertia certificates are independently machine-verified under dual-engine Standard~B auditing: a zero-float pure-Python-3 verifier (`5/5` suites, 0-Diff deterministic SHA-256) and a zero-import pure-\texttt{Init} Lean~4.37.1 formal kernel (`8/8` theorems, zero Mathlib, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $\mu$ be a probability distribution on the Boolean cube $\{0,1\}^N$ with marginals $p_i = \mathbb{P}_\mu[i \in S] \in (0,1)$, pairwise probabilities $p_{ij} = \mathbb{P}_\mu[i, j \in S]$ ($i \neq j$), covariance matrix $\Sigma_\mu$ with entries $\Sigma_{ii} = p_i(1-p_i)$ and $\Sigma_{ij} = p_{ij} - p_i p_j$ ($i \neq j$), and diagonal variance matrix $D_\mu = \diag(p_1(1-p_1), \dots, p_N(1-p_N))$. Following Anari--Liu--Oveis Gharan~\cite{ALO20} and Chen--Liu--Vigoda~\cite{CLV21}, the \emph{signed (Dobrushin) influence matrix} $I_\mu \in \R^{N \times N}$ is defined by $I_\mu(i \to i) = 0$ and, for $i \neq j$,
+\begin{equation}\label{eq:I-def}
+  I_\mu(i \to j) := \mathbb{P}_\mu[j \in S \mid i \in S] - \mathbb{P}_\mu[j \in S \mid i \notin S]
+  = \frac{p_{ij} - p_i p_j}{p_i(1 - p_i)} = (D_\mu^{-1}\Sigma_\mu - I)_{ij}.
+\end{equation}
+Because $D_\mu^{-1}\Sigma_\mu$ is similar to the symmetric \emph{Pearson correlation matrix} $R_\mu := D_\mu^{-1/2}\Sigma_\mu D_\mu^{-1/2}$, all eigenvalues of $I_\mu$ are real, and for every $\eta \ge 0$,
+\begin{equation}\label{eq:si-equiv}
+  \lambda_{\max}(I_\mu) \le \eta \iff \lambda_{\max}(R_\mu) \le \eta + 1 \iff \Sigma_\mu \preceq (\eta + 1)\, D_\mu.
+\end{equation}
+
+For a $d$-homogeneous multiaffine polynomial $f(x) = \sum_{S \in \binom{[N]}{d}} c_S x^S$ with $c_S \ge 0$ (not identically zero) and positive external field $u \in \R_{>0}^N$, let $\mu_{f,u}(S) := c_S u^S / f(u)$. Recall that $f \in \Lma_d^{N,\mathrm{ma}}$ (\emph{multiaffine Lorentzian}~\cite{BH20}) if $\operatorname{supp}(f)$ is M-convex and every $(d-2)$-th partial derivative $\partial_T f$ ($|T| = d-2$) has Hessian with at most one positive eigenvalue; $f \in \Dcone_d^N$ (\emph{dual-stable Lorentzian}~\cite{MaMB18,MaMB22,MaMB25}) if both $f \in \Lma_d^{N,\mathrm{ma}}$ and its dual $f^*(y) := \sum_S c_S y^{[N]\setminus S} \in \Lma_{N-d}^{N,\mathrm{ma}}$. More generally, a non-homogeneous multiaffine polynomial $g(x) = \sum_{S \subseteq [N]} c_S x^S$ ($c_S \ge 0$) is \emph{strongly log-concave} ($g \in \SLC_N$~\cite{Gur09,AOV18,BH20}) if every partial derivative $\partial_T g$ is identically zero or log-concave on $\R_{>0}^N$; we call $g$ \emph{dual strongly log-concave} ($g \in \DSLC_N$) if both $g \in \SLC_N$ and its complement polynomial $g^*(x) := \sum_{S \subseteq [N]} c_S x^{[N]\setminus S} \in \SLC_N$.
+
+For homogeneous Lorentzian polynomials $f \in \Lma_d^{N,\mathrm{ma}}$, Anari--Liu--Oveis Gharan--Vinzant~\cite{ALOV19} proved $0$-local spectral expansion of the homogeneous basis-exchange walk (coming from $Q \preceq (1 - 1/d) p p^T$, hence $\Sigma \preceq P - \frac{1}{d} p p^T \preceq P$). For \emph{Strongly Rayleigh} distributions ($f \in \RS_d^N$, or real-stable $g$ on $\{0,1\}^N$), it is well known that $\lambda_{\max}(I_{\mu_u}) \le 1$ across all external fields and pinnings~\cite{CLV21}. Two fundamental questions remained open at the boundary between Strongly Rayleigh and Lorentzian / strongly log-concave distributions:
+\begin{itemize}[leftmargin=1.6em]
+  \item[(Q1)] Does universal $1$-spectral independence $\lambda_{\max}(I_{\mu_u}) \le 1$ extend strictly beyond Strongly Rayleigh to the entire dual-stable Lorentzian cone $\Dcone_d^N$ and $\DSLC_N$?
+  \item[(Q2)] On one-sided $\Lma_d^{N,\mathrm{ma}}$ and $\SLC_k$, is $\lambda_{\max}(I_{\mu_u})$ uniformly bounded by a constant across all external fields, and does single-site Glauber dynamics mix in optimal $O(k \log k)$ time (spectral gap $\Omega(1/k)$) on $\SLC_k$?
+\end{itemize}
+This paper resolves both questions completely and sharply.
+
+\begin{theorem}[Universal $1$-Spectral Independence of $\Dcone_d^N$ and $\DSLC_N$]\label{thm:dual-1si}
+Let $\mu$ be any distribution on $\{0,1\}^N$ generated by $g \in \DSLC_N$ at any positive external field $u \in \R_{>0}^N$ (in particular, any $f \in \Dcone_d^N$, any coordinate marginalization $\mu|_T$, and any pinning $\mu_\tau$). Then
+\begin{equation}\label{eq:dual-1si}
+  \Sigma_{\mu} \preceq 2\, P(I - P) = 2\, D_\mu, \qquad \text{equivalently} \qquad \lambda_{\max}(I_\mu) \le 1.
+\end{equation}
+The constant $1$ is exact and attained for every $d \ge 1$ and $N \ge d+1$ by $f(x) = (x_1 + x_2) x_3 \cdots x_{d+1}$. Moreover, $\DSLC_N$ strictly contains Strongly Rayleigh distributions (e.g., $\RS_3^6 \subsetneq \Dcone_3^6$, and on $\{0,1\}^4$ the self-dual non-Rayleigh polynomial $g(x) = 1 + e_1(x) + \frac{4}{3} e_2(x) + e_3(x) + e_4(x) \in \DSLC_4$ violates Rayleigh by $+1/3$ yet satisfies $\Sigma_{\mu_u} \preceq 2 D_{\mu_u}$ for all $u \in \R_{>0}^4$).
+\end{theorem}
+
+\begin{theorem}[Sharp $d = 2 \to d = 3$ One-Sided Threshold]\label{thm:d2-d3}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item For $d = 2$ and every $N \ge 3$, $\Lma_2^{N,\mathrm{ma}} = \RS_2^N \subseteq \Dcone_2^N$, so $\sup_{f \in \Lma_2^{N,\mathrm{ma}},\, u \in \R_{>0}^N} \lambda_{\max}(I_{\mu_{f,u}}) = 1$.
+  \item For every $d \ge 3$ and $N \ge d+2$, $\sup_{f \in \Lma_d^{N,\mathrm{ma}},\, u \in \R_{>0}^N} \lambda_{\max}(I_{\mu_{f,u}}) > 1$. At the minimal pair $(d,N) = (3,5)$, the boundary polynomial
+  \[
+    H_{3,3,2}(x_1,x_2,x_3;\, y_1,y_2) := e_1(x) e_2(y) + \tfrac{1}{2} e_2(x) e_1(y) + e_3(x) \in \Lma_3^{5,\mathrm{ma}} \setminus \Dcone_3^5
+  \]
+  at external field $u = (t, t, t, 1, 1)$ attains exact rational violations
+  \[
+    \lambda_{\max}(I_\mu) = \frac{71}{70} \approx 1.014286 > 1 \quad (t = 6), \qquad
+    \lambda_{\max}(I_\mu) = \frac{775}{759} \approx 1.021080 > 1 \quad (t = 10).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[All-$(d,k,m)$ Boundary Family $H_{d,k,m}$ and Uniform-Field $\Omega(\sqrt{d})$ Blow-Up]\label{thm:homog-blowup}
+For all integers $d \ge 2$ and $k, m \ge 1$ with $k + m \ge d$, define the $S_k \times S_m$-symmetric multiaffine polynomial on $N = k + m$ variables
+\begin{equation}\label{eq:H-dkm}
+  H_{d,k,m}(x_A, x_B) := \sum_{r = \max(0, d-m)}^{\min(k, d)} \frac{\binom{d}{r}}{\binom{k}{r}\binom{m}{d-r}}\, e_r(x_A)\, e_{d-r}(x_B).
+\end{equation}
+Then $H_{d,k,m} \in \Lma_d^{k+m,\mathrm{ma}}$ unconditionally. Setting $d = 2k$, $m = 2k$ ($N = 3k$) at the \emph{uniform} field $u = \mathbf{1}$, with $x_k := 4^k / \binom{2k}{k}$, we have the exact algebraic identity
+\begin{equation}\label{eq:H2k-exact}
+  \lambda_{\max}\!\left(I_{\mu(H_{2k,k,2k},\, \mathbf{1})}\right)
+  = \frac{x_k + 1}{2} - \frac{k}{x_k} + \frac{x_k + 1}{x_k + 2} - \frac{2k}{x_k(x_k + 2)} - 1.
+\end{equation}
+Moreover, $(3k+1)\binom{2k}{k}^2 \le 16^k$ for all $k \ge 1$, giving the non-asymptotic zero-$\pi$ bound
+\begin{equation}\label{eq:H2k-lb}
+  \lambda_{\max}\!\left(I_{\mu(H_{2k,k,2k},\, \mathbf{1})}\right)
+  \ge \frac{k + 1}{2\sqrt{3k + 1}} - \frac{1}{2}
+  > \frac{\sqrt{d}}{2\sqrt{6}} - \frac{1}{2} \qquad (\forall k \ge 1,\, d = 2k),
+\end{equation}
+with exact asymptotic $\lambda_{\max}\!\left(I_{\mu(H_{2k,k,2k},\, \mathbf{1})}\right) = \frac{\pi - 2}{2\sqrt{2\pi}}\sqrt{d} - \frac{2}{\pi} + O(d^{-1/2}) \to +\infty$.
+\end{theorem}
+
+\begin{theorem}[Boolean-Cube SLC Family $g_k$: $\Theta(\sqrt{k})$ Blow-Up and $O(k^{-3/2})$ Glauber Gap Collapse]\label{thm:gk-glauber}
+For every $k \ge 1$, the self-similar multiaffine polynomial
+\begin{equation}\label{eq:gk-def}
+  g_k(x_1, \dots, x_k) := \sum_{r=0}^k (k - r)!\, e_r(x_1, \dots, x_k)
+  = \lim_{d \to \infty} k!\, H_{d,k,d}\!\left(\frac{x}{d}, \mathbf{1}_d\right)
+\end{equation}
+belongs unconditionally to $\SLC_k$ (with $\partial_i g_k = g_{k-1}$). Under the uniform external field $u = (k, \dots, k)$, let $y_k := \sum_{j=1}^k \frac{k!}{(k-j)! k^j}$ and $\delta_k := \frac{1}{y_k + 1}$. Then for every $k \ge 1$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item Exact identities: $p_i = 1 - \delta_k$, $\Var(|S|) = k(1 - \delta_k) - k^2\delta_k^2 = \frac{k(y_k^2 + y_k - k)}{(y_k + 1)^2}$, and
+  \begin{equation}\label{eq:gk-exact}
+    \lambda_{\max}(I_{\mu_{g_k, \lambda=k}}) = y_k - \frac{k}{y_k}.
+  \end{equation}
+  \item Non-asymptotic lower bound: $1 + y_k = \sqrt{k}\int_0^\infty e^{-u\sqrt{k}}\bigl(1 + \frac{u}{\sqrt{k}}\bigr)^k du \ge \sqrt{\frac{\pi}{2} k}$ for all $k \ge 1$, whence $\lambda_{\max}(I_{\mu_{g_k, \lambda=k}}) = \frac{\pi - 2}{\sqrt{2\pi}}\sqrt{k} - O(1) \to +\infty$.
+  \item Glauber dynamics spectral-gap collapse: the single-site heat-bath Glauber dynamics on $\{0,1\}^k$ with stationary measure $\mu_{g_k, \lambda=k}$ satisfies, via test function $h(S) = |S|$,
+  \begin{equation}\label{eq:glauber-collapse}
+    \gamma_{\mathrm{Glauber}}(\mu_{g_k, \lambda=k})
+    \le \frac{\mathcal{E}(|S|, |S|)}{\Var(|S|)}
+    < \frac{\delta_k}{\Var(|S|)}
+    = \frac{y_k + 1}{k(y_k^2 + y_k - k)}
+    \sim \frac{\sqrt{2\pi}}{\pi - 2}\, k^{-3/2}.
+  \end{equation}
+  Consequently, the single-site Glauber mixing time satisfies $t_{\mathrm{mix}}(\mu_{g_k, \lambda=k}) = \Omega(k^{3/2})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Matching $O(\sqrt{k})$ and $O(\sqrt{d})$ Symmetric Upper Bounds]\label{thm:sym-upper}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item For every nonnegative integer random variable $Y \in \Z_{\ge 0}$ with log-concave probability mass function and finite mean $\mu = \E[Y]$, we have $\Var(Y) \le \mu^2 + \mu$.
+  \item For every $S_k$-symmetric $g \in \SLC_k$ and every uniform external field $u = (\lambda, \dots, \lambda) \in \R_{>0}^k$,
+  \begin{equation}\label{eq:sym-slc-ub}
+    \lambda_{\max}(I_{\mu_{g,u}}) \le \sqrt{k + 1}.
+  \end{equation}
+  \item For every $S_k \times S_m$-symmetric $f \in \Lma_d^{k+m,\mathrm{ma}}$ and every block-uniform field $u = (t\mathbf{1}_A, \mathbf{1}_B)$,
+  \begin{equation}\label{eq:sym-homog-ub}
+    \lambda_{\max}(I_{\mu_{f,u}}) \le 1 + 2\sqrt{d + 1}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\section{Complete Proofs}
+
+\subsection{Proof of Theorem~\ref{thm:dual-1si} (Three-Line Parallel-Sum Proof)}
+
+\begin{proof}
+Let $\mu$ be generated by $g \in \DSLC_N$ at $u \in \R_{>0}^N$, with marginals $p_i \in (0,1)$, $P = \diag(p_1, \dots, p_N)$, and covariance $\Sigma = \Sigma_\mu \succeq 0$. By strong log-concavity of $g$, $\nabla^2 \log g(u) \preceq 0$. Since $(U (\nabla^2 \log g(u)) U)_{ij} = p_{ij} - p_i p_j$ for $i \neq j$ and $-p_i^2$ for $i = j$ (where $U = \diag(u)$), adding $P$ yields $\Sigma = P + U(\nabla^2 \log g(u))U \preceq P$.
+
+Next, let $\bar{\mu}(S) := \mu([N]\setminus S)$ be the complement distribution, generated by $g^* \in \SLC_N$ at external field $u^{-1}$. Its marginals are $\bar{p}_i = 1 - p_i$, while for every $i, j \in [N]$, $\Cov_{\bar{\mu}}(1_{i\in \bar{S}}, 1_{j\in \bar{S}}) = \Cov_\mu(1 - 1_{i\in S}, 1 - 1_{j\in S}) = \Sigma_{ij}$. Applying the same log-concavity inequality to $g^*$ yields $\Sigma \preceq I - P$.
+
+Now let $v \in \R^N$ be arbitrary, and decompose $v = a + b$ with $a := (I - P)v$ and $b := Pv$. Because $\Sigma \succeq 0$, the quadratic form $Q(w) := w^T \Sigma w$ satisfies $Q(a - b) \ge 0$, hence by the parallelogram identity $Q(a + b) + Q(a - b) = 2 Q(a) + 2 Q(b)$ we obtain $Q(v) \le 2 Q(a) + 2 Q(b)$. Applying $\Sigma \preceq P$ to $a$ and $\Sigma \preceq I - P$ to $b$:
+\begin{align*}
+  v^T \Sigma v
+  &\le 2\, v^T(I - P)\Sigma(I - P)v + 2\, v^T P \Sigma P v \\
+  &\le 2\, v^T(I - P)P(I - P)v + 2\, v^T P(I - P)P v \\
+  &= 2 \sum_{i=1}^N \Bigl[p_i(1-p_i)^2 + (1-p_i)p_i^2\Bigr] v_i^2
+   = 2 \sum_{i=1}^N p_i(1-p_i) v_i^2 = 2\, v^T D_\mu v.
+\end{align*}
+Thus $\Sigma \preceq 2 D_\mu$, equivalently $\lambda_{\max}(I_\mu) \le 1$ by~\eqref{eq:si-equiv}. Since $\DSLC_N$ is closed under pinnings ($x_i = 0$ corresponds to restriction, $x_i = 1$ to $\partial_i g$, with $(\partial_i g)^* = g^*|_{x_i=0}$) and coordinate marginalization passes to principal submatrices of $\Sigma$ and $D_\mu$ (preserving $\Sigma_T \preceq 2 D_T$), the bound holds hereditarily across all pinnings and projections.
+
+Sharpness follows from $f(x) = (x_1 + x_2) x_3 \cdots x_{d+1}$ at $u = \mathbf{1}$, where $\{1,2\}$ forms a 2-variable simplex with $p_1 = p_2 = 1/2$, $p_{12} = 0$, $R_{12} = -1$, giving $\lambda_{\max}(R_\mu) = 2$ and $\lambda_{\max}(I_\mu) = 1$. Strict containment beyond Strongly Rayleigh holds both homogeneously ($\RS_3^6 \subsetneq \Dcone_3^6$~\cite{MaMB22}) and non-homogeneously via $g(x) = 1 + e_1(x) + \frac{4}{3}e_2(x) + e_3(x) + e_4(x) \in \DSLC_4$: its ratios $\frac{c_{r+1} c_{r-1}}{c_r^2} \in \{\frac{4}{3}, \frac{9}{16}, \frac{4}{3}\}$ satisfy the exact $S_4$-SLC boundary $\frac{4-r+1}{4-r} \in \{\frac{4}{3}, \frac{3}{2}, 2\}$ and $g^* = g$, yet $g(0) g_{12}(0) - g_1(0) g_2(0) = \frac{4}{3} - 1 = +\frac{1}{3} > 0$.
+\end{proof}
+
+\subsection{Proof of Theorems~\ref{thm:d2-d3} and~\ref{thm:homog-blowup}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:homog-blowup} and Theorem~\ref{thm:d2-d3}]
+First, verify $H_{d,k,m} \in \Lma_d^{k+m,\mathrm{ma}}$ by Br\"and\'en--Huh's multiaffine criterion~\cite[Theorem~2.25]{BH20}. The support of $H_{d,k,m}$ consists of all $d$-subsets $S$ with $|S \cap A| \in [\max(0, d-m), \min(k, d)]$, which is a matroid base polytope (intersection of a uniform matroid with a partition constraint) and hence M-convex. For any subset $T \subseteq [k+m]$ of size $d-2$ with $a := |T \cap A|$ and $b := |T \cap B| = d - 2 - a$, letting $k' := k - a$ and $m' := m - b$, the quadratic partial derivative $\partial_T H_{d,k,m}$ is $S_{k'} \times S_{m'}$-symmetric:
+\[
+  \partial_T H_{d,k,m}(x_{A'}, x_{B'}) = c_{a+2} e_2(x_{A'}) + c_{a+1} e_1(x_{A'}) e_1(x_{B'}) + c_a e_2(x_{B'}),
+  \qquad c_r = \frac{\binom{d}{r}}{\binom{k}{r}\binom{m}{d-r}}.
+\]
+Its Hessian has eigenvalues $-c_{a+2} \le 0$ (multiplicity $k'-1$), $-c_a \le 0$ (multiplicity $m'-1$), and a $2 \times 2$ block on $\operatorname{span}(\mathbf{1}_{A'}, \mathbf{1}_{B'})$ with determinant $c_{a+2} c_a (k'-1)(m'-1) - c_{a+1}^2 k' m'$. Whenever $k' \ge 2$ and $m' \ge 2$ (and $a, a+2$ lie in the support), substituting $d - a = b + 2$ yields exact cancellation:
+\[
+  \frac{c_{a+2} c_a}{c_{a+1}^2} \cdot \frac{(k'-1)(m'-1)}{k' m'}
+  = \frac{(a+1)(b+1)}{(a+2)(b+2)} \cdot \frac{(a+2)(k-a)}{(a+1)(k-a-1)} \cdot \frac{(b+2)(m-b)}{(b+1)(m-b-1)} \cdot \frac{(k-a-1)(m-b-1)}{(k-a)(m-b)} \equiv 1.
+\]
+Thus every $(d-2)$-th partial Hessian has determinant $0$ on the $2 \times 2$ block and at most one positive eigenvalue, proving $H_{d,k,m} \in \Lma_d^{k+m,\mathrm{ma}}$ unconditionally.
+
+For Theorem~\ref{thm:d2-d3}(a), any quadratic $f(x) = \frac{1}{2} x^T A x \in \Lma_2^{N,\mathrm{ma}}$ has $A \ge 0$ with at most one positive eigenvalue, hence is real-stable (if $x + iy \in \mathcal{H}_+^N$ and $f(x+iy) = 0$, then $x^T A y = 0$ and $x^T A x = y^T A y > 0$, contradicting negative semidefiniteness of $A$ on $(Ay)^\perp$); thus $\Lma_2^{N,\mathrm{ma}} = \RS_2^N \subseteq \Dcone_2^N$, so $\lambda_{\max}(I_\mu) \le 1$ by Theorem~\ref{thm:dual-1si}. For Theorem~\ref{thm:d2-d3}(b), specializing~\eqref{eq:H-dkm} to $(d,k,m)=(3,3,2)$ gives $H_{3,3,2} \in \Lma_3^{5,\mathrm{ma}}$ with block weights $W_r = \binom{3}{r} t^r$ ($r \in \{1,2,3\}$). For any $S_k \times S_m$-symmetric distribution, $\Sigma \mathbf{1} = 0$ implies that on $\operatorname{span}(\mathbf{1}_A, \mathbf{1}_B)$, $R_\mu$ has one eigenvalue $0$ and one nonzero eigenvalue equal to its trace:
+\begin{equation}\label{eq:Skm-lam2}
+  \lambda_2(R_\mu) = \Var(r) \left(\frac{1}{k\, p_A(1 - p_A)} + \frac{1}{m\, p_B(1 - p_B)}\right).
+\end{equation}
+At $t = 6$, $(W_1, W_2, W_3) \propto (1, 6, 12)$, $Z = 19$, $\E[r] = 49/19$, $\Var(r) = 126/361$, $3p_A(1-p_A) = 392/1083$, $2p_B(1-p_B) = 120/361$, yielding $\lambda_2(R_\mu) = \frac{27}{28} + \frac{21}{20} = \frac{141}{70}$ and $\lambda_{\max}(I_\mu) = \frac{71}{70} > 1$. At $t = 10$, $(W_1, W_2, W_3) \propto (3, 30, 100)$, $Z = 133$, yielding $\lambda_{\max}(I_\mu) = \frac{775}{759} > 1$. Multiplying $H_{3,3,2}$ by $x_6 \cdots x_{d+2}$ and adding dummy variables preserves $\Lma_d^{N,\mathrm{ma}}$ and embeds the exact same $5 \times 5$ principal submatrix of $I_\mu$, lifting the strict violation to every $d \ge 3$ and $N \ge d+2$.
+
+Now specialize~\eqref{eq:H-dkm} to $d = 2k$, $m = 2k$ ($N = 3k$) at $u = \mathbf{1}$. Then $W_r = \binom{2k}{r}$ for $0 \le r \le k$, with total mass $Z = \sum_{r=0}^k \binom{2k}{r} = 2^{2k-1} + \frac{1}{2}\binom{2k}{k}$. Set $x_k := 4^k / \binom{2k}{k}$ and $\eta_k := \frac{\binom{2k}{k}}{2Z} = \frac{1}{x_k + 1}$. Using $r \binom{2k}{r} = 2k \binom{2k-1}{r-1}$ and $\sum_{j=0}^{k-1} \binom{2k-1}{j} = 2^{2k-2}$, we obtain $\E[r] = k(1 - \eta_k)$, hence $p_A = 1 - \eta_k$ and $p_B = \frac{2k - \E[r]}{2k} = \frac{1 + \eta_k}{2}$. Similarly, $r(r-1)\binom{2k}{r} = 2k(2k-1)\binom{2k-2}{r-2}$ and $\sum_{j=0}^{k-2}\binom{2k-2}{j} = 2^{2k-3} - \frac{1}{2}\binom{2k-2}{k-1}$ with $\binom{2k-2}{k-1} = \frac{k}{2(2k-1)}\binom{2k}{k}$ yield
+\[
+  \E[r(r-1)] = \left(k^2 - \frac{k}{2}\right)(1 - \eta_k) - k^2 \eta_k,
+  \qquad
+  \Var(r) = \frac{k}{2}(1 - \eta_k) - k^2 \eta_k^2.
+\]
+Substituting $\eta_k = \frac{1}{x_k + 1}$ into~\eqref{eq:Skm-lam2} yields exact cancellation:
+\[
+  \frac{\Var(r)}{k p_A(1-p_A)} = \frac{1}{2\eta_k} - \frac{k\eta_k}{1 - \eta_k} = \frac{x_k + 1}{2} - \frac{k}{x_k},
+  \qquad
+  \frac{\Var(r)}{2k p_B(1-p_B)} = \frac{x_k + 1}{x_k + 2} - \frac{2k}{x_k(x_k + 2)},
+\]
+establishing~\eqref{eq:H2k-exact}. Next, we prove $(3k+1)\binom{2k}{k}^2 \le 16^k$ for all $k \ge 1$ by induction: $k = 1$ gives $4 \cdot 4 = 16$, and the step $k \to k+1$ uses $\binom{2k+2}{k+1} = \frac{2(2k+1)}{k+1}\binom{2k}{k}$ together with the exact polynomial identity
+\[
+  4(k+1)^2(3k+1) - (3k+4)(2k+1)^2 = k > 0.
+\]
+Hence $x_k^2 \ge 3k + 1$. Because $x \mapsto \frac{x}{2} - \frac{k}{x}$ is strictly increasing for $x > 0$ and the $B$-block contribution is nonnegative ($\Var(r) > 0$), we obtain
+\[
+  \lambda_{\max}(I_\mu) \ge \frac{x_k + 1}{2} - \frac{k}{x_k} - 1 = \frac{x_k^2 - 2k}{2 x_k} - \frac{1}{2} \ge \frac{k + 1}{2\sqrt{3k + 1}} - \frac{1}{2} > \frac{\sqrt{k}}{2\sqrt{3}} - \frac{1}{2},
+\]
+proving~\eqref{eq:H2k-lb}. Finally, Stirling's formula $x_k = \sqrt{\pi k} + O(k^{-1/2})$ substituted into~\eqref{eq:H2k-exact} gives $\frac{\sqrt{\pi}}{2}\sqrt{k} - \frac{1}{\sqrt{\pi}}\sqrt{k} + 1 - \frac{2}{\pi} - 1 + O(k^{-1/2}) = \frac{\pi - 2}{2\sqrt{2\pi}}\sqrt{d} - \frac{2}{\pi} + O(d^{-1/2})$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:gk-glauber}}
+
+\begin{proof}
+Because $\SLC_k$ is closed under coordinate specialization, positive diagonal scaling, and pointwise limits~\cite{BH20}, and $H_{d,k,d} \in \Lma_d^{k+d,\mathrm{ma}}$ by Theorem~\ref{thm:homog-blowup}, setting $x_B = \mathbf{1}_d$ and $x_A \mapsto x/d$ gives
+\[
+  k!\, H_{d,k,d}\!\left(\frac{x}{d}, \mathbf{1}_d\right)
+  = \sum_{r=0}^k \frac{k! \binom{d}{r}}{\binom{k}{r} d^r}\, e_r(x)
+  = \sum_{r=0}^k (k - r)!\, \prod_{j=0}^{r-1}\left(1 - \frac{j}{d}\right) e_r(x)
+  \xrightarrow{d \to \infty} g_k(x),
+\]
+proving $g_k \in \SLC_k$ unconditionally for every $k \ge 1$.
+
+At uniform field $u = (k, \dots, k)$, the size $r = |S|$ has weight $W_r = \binom{k}{r} (k-r)! k^r = k!\, \frac{k^r}{r!}$ ($0 \le r \le k$). Let $S_k := \sum_{r=0}^k \frac{k^r}{r!}$ and $\delta_k := \frac{k^k/k!}{S_k}$. Dividing $S_k$ by $k^k/k!$ gives $\frac{1}{\delta_k} = \sum_{j=0}^k \frac{k!}{(k-j)! k^j} = 1 + y_k$, so $\delta_k = \frac{1}{y_k + 1}$. Telescoping the factorial moments:
+\begin{align*}
+  \sum_{r=1}^k r \frac{k^r}{r!} &= k \sum_{j=0}^{k-1} \frac{k^j}{j!} = k S_k (1 - \delta_k)
+  \implies \E[r] = k(1 - \delta_k),\; p_i = 1 - \delta_k, \\
+  \sum_{r=2}^k r(r-1) \frac{k^r}{r!} &= k^2 \sum_{j=0}^{k-2} \frac{k^j}{j!} = k^2 S_k (1 - 2\delta_k)
+  \implies \Var(r) = k(1 - \delta_k) - k^2 \delta_k^2.
+\end{align*}
+By $S_k$-symmetry, the top eigenvalue of $R_\mu$ on $\operatorname{span}(\mathbf{1})$ is
+\[
+  \lambda_{\max}(R_\mu) = \frac{\Var(r)}{k p_1 (1 - p_1)}
+  = \frac{k(1 - \delta_k) - k^2 \delta_k^2}{k (1 - \delta_k) \delta_k}
+  = \frac{1}{\delta_k} - \frac{k\delta_k}{1 - \delta_k}
+  = y_k + 1 - \frac{k}{y_k},
+\]
+establishing~\eqref{eq:gk-exact}. For part~(b), observe the exact Gamma integral representation
+\[
+  1 + y_k = \sum_{j=0}^k \binom{k}{j} \frac{j!}{k^j}
+  = \int_0^\infty e^{-t}\left(1 + \frac{t}{k}\right)^k dt
+  = \sqrt{k} \int_0^\infty e^{-u\sqrt{k}}\left(1 + \frac{u}{\sqrt{k}}\right)^k du.
+\]
+Using the elementary inequality $\ln(1 + z) \ge z - \frac{z^2}{2}$ for all $z \ge 0$, we have $-u\sqrt{k} + k \ln(1 + u/\sqrt{k}) \ge -u^2/2$ pointwise for all $u \ge 0$ and $k \ge 1$, whence
+\[
+  1 + y_k \ge \sqrt{k} \int_0^\infty e^{-u^2/2}\, du = \sqrt{\frac{\pi}{2}\, k} \qquad (\forall k \ge 1).
+\]
+By monotonicity of $y \mapsto y - k/y$, this gives $\lambda_{\max}(I_\mu) = \frac{\pi - 2}{\sqrt{2\pi}}\sqrt{k} - O(1) \to +\infty$.
+
+For part~(c), consider the single-site heat-bath Glauber dynamics on $\{0,1\}^k$ with stationary distribution $\mu = \mu_{g_k, \lambda=k}$. From a state $S$ of size $r$, picking a coordinate $i \notin S$ (probability $(k-r)/k$) flips $0 \to 1$ with probability $\frac{c_{r+1} k}{c_r + c_{r+1} k} = \frac{k}{2k - r} < 1$ (since $c_{r+1}/c_r = \frac{1}{k - r}$). Taking the test function $h(S) = |S|$, every accepted transition changes $h(S)$ by $\pm 1$, and by reversibility the upward and downward Dirichlet fluxes are equal; thus
+\[
+  \mathcal{E}(|S|, |S|)
+  = \sum_{r=0}^{k-1} \mathbb{P}[|S|=r] \cdot \frac{k - r}{k} \cdot \frac{k}{2k - r}
+  < \sum_{r=0}^{k} \mathbb{P}[|S|=r] \cdot \frac{k - r}{k}
+  = \frac{\E[k - |S|]}{k} = \delta_k.
+\]
+Applying the variational characterization $\gamma_{\mathrm{Glauber}}(\mu) \le \mathcal{E}(|S|, |S|) / \Var(|S|)$ together with $\Var(|S|) = \frac{k(y_k^2 + y_k - k)}{(y_k + 1)^2}$ yields~\eqref{eq:glauber-collapse}, and hence $t_{\mathrm{mix}} \ge (\gamma_{\mathrm{Glauber}}^{-1} - 1)\ln 2 = \Omega(k^{3/2})$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:sym-upper}}
+
+\begin{proof}
+For part~(a), let $p_j = \mathbb{P}[Y = j]$ ($j \ge 0$) be log-concave with mean $\mu > 0$, set $q := \frac{\mu}{\mu + 1} \in (0,1)$, and let $g_j := (1 - q)q^j$ be the geometric distribution of identical mean $\mu$ and variance $\mu^2 + \mu$. Put $d_j := g_j - p_j$, so $\sum_{j \ge 0} d_j = 0$ and $\sum_{j \ge 0} j d_j = 0$. Because $\log p_j - \log g_j$ is concave on the contiguous support of $Y$, the negative set $N_- := \{j \ge 0 : d_j < 0\}$ is a contiguous interval $[a, b]$. If $N_-$ is empty, then $d_j \equiv 0$. If $b = \infty$, then $(j - a) d_j \le 0$ for all $j \ge 0$ with strict inequality on $N_-$, contradicting $\sum (j - a) d_j = 0$. Hence $0 \le a \le b < \infty$, and $(j - a)(j - b) d_j \ge 0$ holds pointwise for every $j \ge 0$ (both factors are $\ge 0$ outside $[a, b]$ and $\le 0$ inside $[a, b]$). Summing over $j \ge 0$:
+\[
+  0 \le \sum_{j=0}^\infty (j - a)(j - b) d_j
+  = \sum_{j=0}^\infty j^2 d_j - (a + b)\underbrace{\sum_{j=0}^\infty j d_j}_{=0} + ab\underbrace{\sum_{j=0}^\infty d_j}_{=0}
+  = (\mu^2 + \mu) - \Var(Y).
+\]
+
+For part~(b), let $g \in \SLC_k$ be $S_k$-symmetric at uniform field $u$, with marginal $p \in (0,1)$ and $x := 1 - p \in (0,1)$. On $\mathbf{1}^\perp$, the eigenvalue of $R_\mu$ is $1 - \rho = \frac{p - p_{12}}{p(1-p)} \le \frac{k}{k-1} \le 2$ (since $\Var(r) \ge 0 \implies p_{12} \ge \frac{k p^2 - p}{k-1}$), giving $I_\mu$-eigenvalue $\le 1 \le \sqrt{k+1}$. On $\operatorname{span}(\mathbf{1})$, let $M := \frac{\Var(r)}{k p(1-p)} = \lambda_{\max}(R_\mu)$. From $\Sigma \preceq P$ we get $\Var(r) \le k p$, hence $M \le \frac{1}{x}$. Because $r = |S|$ is ultra-log-concave of order $\infty$, it is log-concave, so $Y := k - r \ge 0$ is log-concave with mean $\mu = k x$; by part~(a), $\Var(r) = \Var(Y) \le k x(kx + 1)$, hence $M \le \frac{k x + 1}{1 - x}$. Combining $M x \le 1$ and $M(1 - x) \le k x + 1 \iff M - 1 \le (k + M) x$ by multiplying by $M > 0$ gives
+\[
+  M(M - 1) \le (k + M)(M x) \le k + M \implies (M - 1)^2 \le k + 1,
+\]
+proving $\lambda_{\max}(I_\mu) = M - 1 \le \sqrt{k + 1}$.
+
+For part~(c), on $S_k \times S_m$-symmetric $f \in \Lma_d^{k+m,\mathrm{ma}}$, the $A^\perp$ and $B^\perp$ eigenvalues of $I_\mu$ are again $\le 1$, and on $\operatorname{span}(\mathbf{1}_A, \mathbf{1}_B)$ we have~\eqref{eq:Skm-lam2}. By $\Sigma \preceq P - \frac{1}{d} p p^T$, $\Var(r) \le \min(k p_A, \frac{d}{4})$. If $p_A \le 1/2$, then $\frac{\Var(r)}{k p_A(1-p_A)} \le 2$. If $p_A > 1/2$, then $\mu_A := k(1-p_A)$ satisfies $\Var(r) = \Var(k-r) \le \min(\frac{d}{4}, \mu_A(\mu_A+1))$ by part~(a), so $T_A := \frac{\Var(r)}{\mu_A} \le \min(\frac{d}{4\mu_A}, \mu_A + 1)$ satisfies $T_A(T_A - 1) \le \frac{d}{4} \implies 2 T_A \le 1 + \sqrt{d+1}$, and $\frac{\Var(r)}{k p_A(1-p_A)} \le 2 T_A \le 1 + \sqrt{d+1}$. The identical bound holds for block $B$; summing both blocks and subtracting $1$ gives $\lambda_{\max}(I_\mu) \le 1 + 2\sqrt{d+1}$.
+\end{proof}
+
+\section{Dual-Engine Machine Verification Summary}
+
+Under Standard~B independent dual-engine auditing:
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Verification Engine} & \textbf{Scope Certified} & \textbf{Result} \\
+\midrule
+Pure-Python-3 Zero-Float Verifier & 5/5 suites: $\Dcone_3^6$ \& non-Rayleigh $\DSLC_4$, $(3,5)$ exact & \texttt{EXIT 0}, 0-Diff \\
+\texttt{verify\_mb29\_...\_v1\_20261222.py} & $71/70, 775/759$, $H_{d,k,m}$ det$=0$, $H_{2k,k,2k}$ ($k\le 30$), & SHA-256: \texttt{50eae26a...} \\
+& $g_k$ SLC + Glauber ($k\le 30$), log-concave crossing & \\
+Pure-\texttt{Init} Lean 4.37.1 Kernel & 8/8 public theorems: parallel sum, $H_{d,k,m}$ det$=0$, & \texttt{EXIT 0}, 0 Mathlib, \\
+\texttt{MB29\_...\_Kernel\_V1.lean} & $(3k+1)\binom{2k}{k}^2 \le 16^k$ step, $H_{2k}$ & 0 \texttt{sorryAx}, \\
+& lower bound, $g_k$ identities, $(3,5)$ & 0 \texttt{ofReduceBool} \\
+& witnesses, $(M-1)^2 \le k+1$, crossing lemma & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{ALO20} N.~Anari, K.~Liu, and S.~Oveis Gharan, \emph{Spectral independence in high-dimensional expanders and applications to the hardcore model}, STOC 2020 / SIAM J.\ Comput.\ 53 (2024).
+\bibitem{ALOV19} N.~Anari, K.~Liu, S.~Oveis Gharan, and C.~Vinzant, \emph{Log-concave polynomials II: High-dimensional walks and an FPRAS for counting bases of a matroid}, STOC 2019 / Ann.\ of Math.\ 199 (2024).
+\bibitem{AOV18} N.~Anari, S.~Oveis Gharan, and C.~Vinzant, \emph{Log-concave polynomials, entropy, and a deterministic approximation algorithm for counting bases of matroids}, FOCS 2018.
+\bibitem{BH20} P.~Br\"and\'en and J.~Huh, \emph{Lorentzian polynomials}, Ann.\ of Math.\ 192 (2020), 821--891.
+\bibitem{CLV21} Z.~Chen, K.~Liu, and E.~Vigoda, \emph{Optimal mixing of Glauber dynamics: Entropy factorization via high-dimensional expansion}, STOC 2021.
+\bibitem{Gur09} L.~Gurvits, \emph{On multivariate Newton-like inequalities}, Adv.\ in Comb.\ Math.\ (2009), 61--78.
+\bibitem{MaMB18} N.~Ma, \emph{Exponential Separation, Exact $D_3^6$ Siu Rigidity, and $T_2$-Pl\"ucker Representation}, Zenodo preprint, DOI: \texttt{10.5281/zenodo.25501404} (2026).
+\bibitem{MaMB22} N.~Ma, \emph{Rayleigh Geometric Obstructions Beyond Siu on $D_3^6$}, QNS Preprint M-B22 v1.0.0 (2026).
+\bibitem{MaMB25} N.~Ma, \emph{Exact Nonnegative-Orthant Approximate Rayleigh Constants for Multiaffine Lorentzian and Dual-Stable Lorentzian Cones}, QNS Preprint M-B25 v1.0.0 (2026).
+\end{thebibliography}
+
+\end{document}

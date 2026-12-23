@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bPsi}{\mathbf{\Psi}}
+
+\title{\textbf{Universal Multiplicative Symmetry Closure: All-Dimension Torus $\mathbb{T}^n$\\
+Classical Matrix-Valued Multiplicative Stam on Arbitrary Frequency Sets\\
+and All-Order, All-Algebra Operator-Valued $\mathcal{B}$-Free Unitary\\
+Multiplicative Hardy Bimodule Stam via Non-Crossing Projection}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 23, 2026 \quad (Project Genesis Preprint G-21 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We complete the full three-tier high-dimensional and operator-valued symmetry lift for the \textbf{multiplicative probability universe}, matching our additive three-tier closure (\textbf{G-13}/\textbf{G-17}/\textbf{G-19}~\cite{Ma2026G13,Ma2026G17,Ma2026G19}) and lifting the scalar free multiplicative mother kernel (\textbf{G-18}~\cite{Ma2026G18}) to arbitrary dimension $n \ge 1$ and arbitrary non-commuting tracial $C^*$-algebras $\cB$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{All-Dimension Torus $\T^n$ Classical Matrix Multiplicative Stam on Arbitrary Frequency Sets (Section~\ref{sec:torus}):} For \emph{every} $n \ge 1$, \emph{every} finite frequency set $S \subset \Z^n \setminus \{0\}$ (symmetric Fourier boxes, asymmetric Hardy cones $S \subset \N^n \setminus \{0\}$, or arbitrary subsets), and \emph{every} pair $\mu_1, \mu_2 \in \mathcal{P}(\T^n)$ under componentwise multiplication $\mu_1 \odot \mu_2$ (zero smoothness, zero symmetry, zero $\mathrm{ID}$ assumptions), exact character factorization $e^{i\mathbf{k}\cdot(\theta_1+\theta_2)} = e^{i\mathbf{k}\cdot\theta_1} e^{i\mathbf{k}\cdot\theta_2}$ implies that the cross-Gram matrix equals $\operatorname{diag}(\overline{\widehat{\mu_2}(\mathbf{k})})\, G_{\mu_1}^{(S)}$ identically (\code{G21.thm1}, Suite~1). This yields an exact three-line Hilbert-space Pythagorean residual and unconditional $n\times n$ matrix Loewner Stam inequality:
+\[
+  \Bigl(\bigl(\bJ_{\T^n}^{(S)}(\mu_1)\bigr)^{-1} + \bigl(\bJ_{\T^n}^{(S)}(\mu_2)\bigr)^{-1}\Bigr)^{-1} - \bJ_{\T^n}^{(S)}(\mu_1 \odot \mu_2)
+  \;\equiv\; \mathbb{E}\bigl[\bR^{(S)*}\bR^{(S)}\bigr] \;\succeq\; 0.
+\]
+\item \textbf{All-Order ($L \ge 1$), All-Algebra ($\cB$) Operator-Valued $\cB$-Free Unitary Multiplicative Hardy Bimodule Stam (Section~\ref{sec:opval}):} On the degree-$L$ Hardy $\cB$-bimodule $\cH_L(U : \cB) := \operatorname{span}_{\C}\{b_0 U b_1 \cdots U b_m : 1 \le m \le L,\; b_r \in \cB\}$ of any unitary $U \in \mathcal{U}(\cM)$ in a tracial $\cB$-valued $W^*$-probability space, we introduce the $\cB$-valued free unitary multiplicative derivation $\delta_U^{\cB}(b_0 U b_1 \cdots U b_m) := \sum_{r=1}^m (b_0 U \cdots b_{r-1} U) \otimes (b_r U \cdots U b_m)$, which specializes for $\cB = \C$ to the exact \textbf{G-18} Hardy score $b_k = m_k + \sum_{j=1}^{k-1} m_j m_{k-j}$. For \emph{every} $L \ge 1$, \emph{every} tracial $C^*$-algebra $\cB$, and \emph{every} pair of $\cB$-free unitaries $U_1, U_2 \in \mathcal{U}(\cM)$, we prove exact finite-degree multiplicative closure $\mathbb{E}_{W^*(U_r, \cB)}[\cH_L(U_1 U_2 : \cB)] \subseteq \cH_L(U_r : \cB)$ and the exact double-sided non-crossing projection law $J_U^{(L)}(U_1 U_2 : \cB) \equiv \Pi_{\cH_L(U_1 U_2 : \cB)}(J_U^{(L)}(U_r : \cB))$ ($r = 1, 2$; \code{G21.thm2}, Suites~2--4), yielding the exact Hilbert $C^*$-module Pythagorean residual and all-order $\cB$-Loewner Stam:
+\[
+  \Bigl(\bPsi_{\cB}^{\boxtimes,(L)}(U_1 U_2)\Bigr)^{-1}
+  \;\succeq\; \Bigl(\bPsi_{\cB}^{\boxtimes,(L)}(U_1)\Bigr)^{-1} + \Bigl(\bPsi_{\cB}^{\boxtimes,(L)}(U_2)\Bigr)^{-1}
+  \qquad \text{in } \cB_+.
+\]
+\item \textbf{Exact $\Q(i)$ Zero-Float Verifier \& Seventh Consecutive First-Try Zero-Patch Lean~4.37.1 Kernel (Section~\ref{sec:audit}):} Independent two-machine replay (2026-12-23): pure-Python-3 exact $\Q(i)$ verifier (4/4 suites covering $\T^2/\T^3$, scalar $L = 1, 2, 3$, non-commuting $\cB = M_2(\Q(i))$ $L = 1$ via exact Cayley unitaries, and coupled band $\cB = \Q(i)^2$ $L = 1, 2$; $2.158\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{EXIT 0} on first compile, ZERO patches, ZERO warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 46L54, 46L08, 60E15, 43A25, 94A17, 68V20.\\
+\textbf{Keywords:} Torus multiplicative Stam inequality, operator-valued free unitary convolution, Hardy bimodule, Hilbert $C^*$-module Pythagorean identity, non-crossing projection, Lean~4 formalization.
+
+\section{All-Dimension Torus $\mathbb{T}^n$ Classical Matrix Multiplicative Stam}\label{sec:torus}
+
+Let $\mu_1, \mu_2 \in \mathcal{P}(\T^n)$ be arbitrary probability measures on the $n$-torus $\T^n \cong (\R / 2\pi\Z)^n$, representing independent random angles $\theta_1, \theta_2$ with componentwise multiplicative convolution $\mu_S := \mu_1 \odot \mu_2$ ($\theta_S := \theta_1 + \theta_2 \pmod{2\pi}$). Denote Fourier coefficients by $\widehat{\mu}(\mathbf{k}) := \int_{\T^n} e^{i\mathbf{k}\cdot\theta}\, d\mu(\theta)$ for $\mathbf{k} \in \Z^n$, so that $\widehat{\mu_S}(\mathbf{k}) \equiv \widehat{\mu_1}(\mathbf{k})\,\widehat{\mu_2}(\mathbf{k})$.
+
+Fix \emph{any} finite non-empty frequency set $S = \{\mathbf{k}_1, \dots, \mathbf{k}_m\} \subset \Z^n \setminus \{0\}$ (not necessarily symmetric!). Let $\cT_S^\circ(\theta) := \operatorname{span}_{\C}\{e^{i\mathbf{k}\cdot\theta} - \widehat{\mu}(\mathbf{k}) : \mathbf{k} \in S\} \subset L^2(\mu)$ be the centered trigonometric subspace with Hermitian Toeplitz Gram matrix
+\[
+  \bigl(G_\mu^{(S)}\bigr)_{a, b} \;:=\; \widehat{\mu}(\mathbf{k}_b - \mathbf{k}_a) - \overline{\widehat{\mu}(\mathbf{k}_a)}\,\widehat{\mu}(\mathbf{k}_b) \qquad (1 \le a, b \le m),
+\]
+and score pairing matrix $(B_\mu^{(S)})_{a, r} := -i (\mathbf{k}_a)_r \overline{\widehat{\mu}(\mathbf{k}_a)}$ ($1 \le r \le n$; arising via integration by parts $\langle e^{i\mathbf{k}\cdot\theta}, -\partial_{\theta_r}\log p \rangle = \mathbb{E}[\partial_{\theta_r} e^{-i\mathbf{k}\cdot\theta}] = -i k_r \overline{\widehat{\mu}(\mathbf{k})}$). Whenever $G_\mu^{(S)} \succ 0$, define the truncated score vector $\mathbf{J}^{(S)}(\theta) := ((G_\mu^{(S)})^{-1} B_\mu^{(S)})^\top \mathbf{\phi}_S^\circ(\theta)$ and the $n\times n$ truncated Fisher matrix $\bJ_{\T^n}^{(S)}(\mu) := (B_\mu^{(S)})^* (G_\mu^{(S)})^{-1} B_\mu^{(S)} \in M_n(\C)_+$ (real symmetric whenever $S = -S$).
+
+\begin{theorem}[All-Dimension, All-Frequency-Set Matrix Multiplicative Stam on $\T^n$]\label{thm:torus}
+For \textbf{every} $n \ge 1$, \textbf{every} finite frequency set $S \subset \Z^n \setminus \{0\}$, and \textbf{every} pair $\mu_1, \mu_2 \in \mathcal{P}(\T^n)$ with $G_{\mu_r}^{(S)} \succ 0$ and $\bJ_{\T^n}^{(S)}(\mu_r) \succ 0$ (zero smoothness, zero symmetry, zero $\mathrm{ID}$ assumptions):
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Character-Factorization Projection Law:} Let $\Pi_S$ denote the orthogonal projection from $L^2(\mu_1 \otimes \mu_2)$ onto $\cT_S^\circ(\theta_1 + \theta_2)$. Then for every $r \in \{1, \dots, n\}$ (\code{G21.thm1}, Suite~1),
+\[
+  \mathbf{J}_r^{(S)}(\theta_1 + \theta_2)
+  \;\equiv\; \Pi_S\!\bigl(\mathbf{J}_r^{(S)}(\theta_1)\bigr)
+  \;\equiv\; \Pi_S\!\bigl(\mathbf{J}_r^{(S)}(\theta_2)\bigr).
+\]
+\item \textbf{Exact $n\times n$ Matrix Pythagorean Residual \& Loewner Stam:} Setting $W_j := \bJ_j^{-1}(\bJ_1^{-1} + \bJ_2^{-1})^{-1}$ ($W_1 + W_2 = I_n$) and $\bR^{(S)} := (I - \Pi_S)\bigl(\mathbf{J}^{(S)}(\theta_1) W_1 + \mathbf{J}^{(S)}(\theta_2) W_2\bigr)$,
+\begin{gather*}
+  \Bigl(\bigl(\bJ_{\T^n}^{(S)}(\mu_1)\bigr)^{-1} + \bigl(\bJ_{\T^n}^{(S)}(\mu_2)\bigr)^{-1}\Bigr)^{-1}
+  - \bJ_{\T^n}^{(S)}(\mu_1 \odot \mu_2)
+  \;\equiv\; \mathbb{E}\!\bigl[\bR^{(S)*}\bR^{(S)}\bigr] \;\succeq\; 0, \\
+  \bigl(\bJ_{\T^n}^{(S)}(\mu_1 \odot \mu_2)\bigr)^{-1}
+  \;\succeq\; \bigl(\bJ_{\T^n}^{(S)}(\mu_1)\bigr)^{-1} + \bigl(\bJ_{\T^n}^{(S)}(\mu_2)\bigr)^{-1}
+  \quad \text{in } M_n(\C)_+.
+\end{gather*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any $\mathbf{k}_a, \mathbf{k}_b \in S$, independence of $\theta_1, \theta_2$ and exact character factorization $e^{i\mathbf{k}\cdot(\theta_1+\theta_2)} = e^{i\mathbf{k}\cdot\theta_1} e^{i\mathbf{k}\cdot\theta_2}$ yield
+\begin{align*}
+  \bigl\langle e^{i\mathbf{k}_a\cdot(\theta_1+\theta_2)} - \widehat{\mu_S}(\mathbf{k}_a),\; e^{i\mathbf{k}_b\cdot\theta_1} - \widehat{\mu_1}(\mathbf{k}_b) \bigr\rangle
+  &\;=\; \overline{\widehat{\mu_2}(\mathbf{k}_a)}\,\bigl(\widehat{\mu_1}(\mathbf{k}_b - \mathbf{k}_a) - \overline{\widehat{\mu_1}(\mathbf{k}_a)}\,\widehat{\mu_1}(\mathbf{k}_b)\bigr) \\
+  &\;=\; \overline{\widehat{\mu_2}(\mathbf{k}_a)}\,\bigl(G_{\mu_1}^{(S)}\bigr)_{a, b}.
+\end{align*}
+Thus the cross-Gram matrix equals $D_2 G_{\mu_1}^{(S)}$ with $D_2 := \operatorname{diag}\bigl(\overline{\widehat{\mu_2}(\mathbf{k}_a)}\bigr)_{a=1}^m$. Multiplying by the score coefficient matrix $C_1 := (G_{\mu_1}^{(S)})^{-1} B_{\mu_1}^{(S)}$ gives $D_2 G_{\mu_1}^{(S)} C_1 = D_2 B_{\mu_1}^{(S)} \equiv B_{\mu_S}^{(S)}$ (since $\overline{\widehat{\mu_2}(\mathbf{k}_a)}\,\overline{\widehat{\mu_1}(\mathbf{k}_a)} = \overline{\widehat{\mu_S}(\mathbf{k}_a)}$). By uniqueness of orthogonal projection onto $\cT_S^\circ(\theta_1 + \theta_2)$, $\Pi_S(\mathbf{J}^{(S)}(\theta_1)) = \mathbf{J}^{(S)}(\theta_1 + \theta_2)$, and symmetrically for $\theta_2$.
+
+(ii) Let $\mathbf{Y} := \mathbf{J}^{(S)}(\theta_1) W_1 + \mathbf{J}^{(S)}(\theta_2) W_2$. By (i) and $W_1 + W_2 = I_n$, $\Pi_S(\mathbf{Y}) = \mathbf{J}^{(S)}(\theta_1 + \theta_2)$. By independence and zero mean, $\mathbb{E}[\mathbf{J}^{(S)}(\theta_1)^* \mathbf{J}^{(S)}(\theta_2)] = 0$, so $\mathbb{E}[\mathbf{Y}^* \mathbf{Y}] = W_1^* \bJ_1 W_1 + W_2^* \bJ_2 W_2 = (\bJ_1^{-1} + \bJ_2^{-1})^{-1}$. Pythagoras for the orthogonal decomposition $\mathbf{Y} = \Pi_S(\mathbf{Y}) + \bR^{(S)}$ yields $(\bJ_1^{-1} + \bJ_2^{-1})^{-1} = \bJ_S + \mathbb{E}[\bR^{(S)*}\bR^{(S)}]$; operator-antitonicity of matrix inversion completes the proof.
+\end{proof}
+
+\section{All-Order, All-Algebra Operator-Valued $\mathcal{B}$-Free Unitary Multiplicative Stam}\label{sec:opval}
+
+Let $(\cM, \tau, \mathbb{E}_{\cB})$ be a tracial $\cB$-valued $W^*$-probability space over a finite von Neumann / $C^*$-algebra $\cB$, and let $U \in \mathcal{U}(\cM)$ be a unitary element. For any integer $L \ge 1$, define the degree-$L$ \textbf{Hardy $\cB$-bimodule}
+\begin{align*}
+  \cH_L(U : \cB) &\;:=\; \operatorname{span}_{\C}\!\bigl\{b_0 U b_1 \cdots U b_m : 1 \le m \le L,\; b_0, \dots, b_m \in \cB\bigr\}, \\
+  \cH_L^\circ(U : \cB) &\;:=\; \{Q - \mathbb{E}_{\cB}[Q] : Q \in \cH_L(U : \cB)\}.
+\end{align*}
+Equip $\cH_L(U : \cB)$ with the $\cB$-valued free unitary multiplicative derivation $\delta_U^{\cB} : \cH_L(U : \cB) \to \cM \otimes_{\cB} \cM$,
+\[
+  \delta_U^{\cB}(b_0 U b_1 \cdots U b_m) \;:=\; \sum_{r=1}^m (b_0 U \cdots b_{r-1} U) \otimes (b_r U \cdots U b_m)
+\]
+(corresponding to the generator rule $\delta_U^{\cB}(U) = U \otimes 1$ and $\delta_U^{\cB}(\cB) = 0$; for $\cB = \C$, $(\tau \otimes \tau)(\delta_U^{\C}(U^k)) = m_k + \sum_{j=1}^{k-1} m_j m_{k-j} \equiv b_k$, recovering the exact \textbf{G-18} Hardy score!). Define the truncated Hardy conjugate variable $J_U^{(L)}(U : \cB) \in \cH_L^\circ(U : \cB)$ as the unique element satisfying
+\[
+  \tau\bigl(Q^* J_U^{(L)}(U : \cB)\bigr) \;=\; \tau\!\Bigl(\bigl(\mathrm{mult}\circ(\mathbb{E}_{\cB} \otimes \mathbb{E}_{\cB})(\delta_U^{\cB} Q)\bigr)^*\Bigr)
+  \qquad \forall\, Q \in \cH_L(U : \cB),
+\]
+and the $\cB_+$-valued Hardy Fisher operator $\bPsi_{\cB}^{\boxtimes,(L)}(U) := \mathbb{E}_{\cB}\!\bigl[J_U^{(L)}(U : \cB)^* J_U^{(L)}(U : \cB)\bigr] \in \cB_+$.
+
+\begin{theorem}[All-Order ($L \ge 1$), All-Algebra ($\cB$) Operator-Valued $\cB$-Free Unitary Multiplicative Stam]\label{thm:opval}
+Let $U_1, U_2 \in \mathcal{U}(\cM)$ be \textbf{any} two $\cB$-free unitaries over \textbf{any} tracial $C^*/W^*$-algebra $\cB$ (zero symmetry, zero $\mathrm{ID}$, zero commutativity, zero smoothness assumptions), with multiplicative product $U_S := U_1 U_2$. Then for \textbf{every} $L \ge 1$ with invertible $\bPsi_r := \bPsi_{\cB}^{\boxtimes,(L)}(U_r) \in \cB_+$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Finite-Degree Multiplicative Closure:} $\mathbb{E}_{W^*(U_r, \cB)}[\cH_L(U_1 U_2 : \cB)] \subseteq \cH_L(U_r : \cB)$ for both $r = 1, 2$.
+\item \textbf{Exact Double-Sided Non-Crossing Multiplicative Projection Law:} Let $\Pi_L$ be the $L^2(\cM, \tau)$-orthogonal ($\cB$-bimodule) projection onto $\cH_L^\circ(U_1 U_2 : \cB)$. Then (\code{G21.thm2}, Suites~2--4)
+\[
+  J_U^{(L)}(U_1 U_2 : \cB)
+  \;\equiv\; \Pi_L\!\bigl(J_U^{(L)}(U_1 : \cB)\bigr)
+  \;\equiv\; \Pi_L\!\bigl(J_U^{(L)}(U_2 : \cB)\bigr).
+\]
+\item \textbf{Exact Hilbert $C^*$-Module Pythagorean Identity \& $\cB$-Loewner Stam:} Setting $A_r := \bPsi_r^{-1}(\bPsi_1^{-1} + \bPsi_2^{-1})^{-1} \in \cB$ and $R^{(L)} := (I - \Pi_L)\bigl(J_U^{(L)}(U_1 : \cB) A_1 + J_U^{(L)}(U_2 : \cB) A_2\bigr)$,
+\begin{gather*}
+  \Bigl(\bigl(\bPsi_{\cB}^{\boxtimes,(L)}(U_1)\bigr)^{-1} + \bigl(\bPsi_{\cB}^{\boxtimes,(L)}(U_2)\bigr)^{-1}\Bigr)^{-1}
+  - \bPsi_{\cB}^{\boxtimes,(L)}(U_1 U_2)
+  \;\equiv\; \mathbb{E}_{\cB}\!\bigl[R^{(L)*} R^{(L)}\bigr] \;\succeq\; 0, \\
+  \Bigl(\bPsi_{\cB}^{\boxtimes,(L)}(U_1 U_2)\Bigr)^{-1}
+  \;\succeq\; \Bigl(\bPsi_{\cB}^{\boxtimes,(L)}(U_1)\Bigr)^{-1}
+  + \Bigl(\bPsi_{\cB}^{\boxtimes,(L)}(U_2)\Bigr)^{-1}
+  \quad \text{in } \cB_+.
+\end{gather*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any monomial $Q(U_S) = b_0 (U_1 U_2) b_1 \cdots (U_1 U_2) b_m$ ($1 \le m \le L$), expand every $U_2$ via Speicher's $\cB$-valued non-crossing moment-cumulant formula~\cite{Speicher1998} conditioned on $W^*(U_1, \cB)$: every $U_2$-block encloses a subword whose $\cB$-valued expectation lies in $\cB$, collapsing alternating segments into $\cB$-coefficients while strictly never increasing the number of remaining $U_1$ factors (hence remaining in $\cH_L(U_1 : \cB)$). Symmetrically, conditioning on $W^*(U_2, \cB)$ stays in $\cH_L(U_2 : \cB)$.
+
+(ii) By $\cB$-freeness of $U_1$ and $U_2$, the non-crossing partitions of $Q(U_1 U_2)$ split cleanly at every cut between an outer $U_1$-block and the right-adjacent $U_2$-factor; applying $\mathrm{mult}\circ(\mathbb{E}_{\cB}\otimes\mathbb{E}_{\cB})\circ\delta_{U_1}^{\cB}$ to $\mathbb{E}_{W^*(U_1, \cB)}[Q(U_1 U_2)]$ reproduces $\mathrm{mult}\circ(\mathbb{E}_{\cB}\otimes\mathbb{E}_{\cB})(\delta_{U_S}^{\cB} Q(U_S))$ identically (e.g.\ at $L = 2$, $b_0 U_1 M_2 b_1 U_1 M_2 b_2 + b_0 U_1 \mathbb{E}_{\cB}[U_2^\circ b_1 M_1 U_2^\circ] b_2$ maps to $b_0 M_S b_1 M_S b_2 + b_0 (\mathbb{E}_{\cB}[U_1 M_2 b_1 U_1] M_2 + M_1 \mathbb{E}_{\cB}[U_2^\circ b_1 M_1 U_2^\circ]) b_2 \equiv b_0 M_S b_1 M_S b_2 + b_0 \mathbb{E}_{\cB}[U_S b_1 U_S] b_2$, and symmetrically for $U_2$; \code{G21.thm2}, Suites~2--4). Since $J_U^{(L)}(U_r : \cB) \in \cH_L^\circ(U_r : \cB)$ and $\mathbb{E}_{W^*(U_r, \cB)}[Q(U_S)] \in \cH_L(U_r : \cB)$,
+\[
+  \tau\bigl(Q(U_S)^* J_U^{(L)}(U_r : \cB)\bigr)
+  \;=\; \tau\bigl(\mathbb{E}_{W^*(U_r, \cB)}[Q(U_S)]^* J_U^{(L)}(U_r : \cB)\bigr)
+  \;=\; \tau\bigl(Q(U_S)^* J_U^{(L)}(U_S : \cB)\bigr),
+\]
+proving $\Pi_L(J_U^{(L)}(U_r : \cB)) = J_U^{(L)}(U_S : \cB)$ for both $r = 1, 2$.
+
+(iii) Since $J_U^{(L)}(U_1 : \cB)$ and $J_U^{(L)}(U_2 : \cB)$ are $\cB$-centered and $\cB$-free, $\mathbb{E}_{\cB}[J_U^{(L)}(U_1 : \cB)^* J_U^{(L)}(U_2 : \cB)] = 0$. The Hilbert $C^*$-module Pythagorean argument of \textbf{G-19}~\cite{Ma2026G19} applied to $Y := J_U^{(L)}(U_1 : \cB) A_1 + J_U^{(L)}(U_2 : \cB) A_2$ immediately yields $(\bPsi_1^{-1} + \bPsi_2^{-1})^{-1} - \bPsi_S = \mathbb{E}_{\cB}[R^{(L)*} R^{(L)}] \succeq 0$ and $\bPsi_S^{-1} \succeq \bPsi_1^{-1} + \bPsi_2^{-1}$ in $\cB_+$.
+\end{proof}
+
+\section{Exact $\mathbb{Q}(i)$ Verifier \& First-Try Zero-Patch Lean~4.37.1 Audits}\label{sec:audit}
+
+All algebraic certificates passed independent replay on two machines under QNS Standard B (2026-12-23):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Float Exact $\Q(i)$ Pure-Python-3 Verifier (0-Diff):} \code{verify_g21_torus_and_opval_unitary_mult_v1_20261223.py} (\code{EXIT 0}, 4/4 suites, elapsed $2.158\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{3c502b08927cfa6874cf0022352152e04adeeb78ebda00d577faada9b948ac96}, 0-Diff match).
+\item \textbf{Zero-Import Pure-\code{Init} Lean~4.37.1 Kernel (7th Consecutive FIRST-TRY ZERO-PATCH, 6th Consecutive ZERO-WARNING):} \code{G21_Torus_And_OpVal_Unitary_Mult_Kernel_V1.lean} (\code{EXIT 0} on first compile, original untouched, 0 patches, 0 warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 imports, 0 Mathlib, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\item \textbf{Real-Number Mathlib4 Lake Suite (20-in-1 Final Repaired Release \code{v17.0}):} \code{G21_Mathlib_Real_Torus_And_OpVal_Unitary_Mult_V1.lean} (zero \code{sorry} over $\R$) is bundled with all 18 box-verified \code{v15} modules (incorporating all 4 proof-only patches from \code{mathlib-v15-box-build-report.md}) plus \code{G20_Real} in \code{QNS_Mathlib_Real_Suite_v17_20261223.zip} (62 theorems/lemmas over $\R$, 0 \code{sorry}, \code{PENDING_MATHLIB_BUILD}).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026G13} N.~Ma, \emph{Unconditional all-order ($K \ge 3$) truncated free and classical Stam inequalities for all real probability measures via exact Hankel congruence and Cauchy-product factorization}, Project Genesis Preprint G-13 v1.0 (2026).
+\bibitem{Ma2026G17} N.~Ma, \emph{Universal all-dimension ($n \ge 1$), all-order ($K \ge 3$) matrix-valued multivariate classical truncated Stam inequality and sharp Loewner quantitative stability via multivariate exponential Hankel congruence, with unconditional operator-valued free $K = 3$ closure}, Project Genesis Preprint G-17 v1.0 (2026).
+\bibitem{Ma2026G18} N.~Ma, \emph{The exact free multiplicative mother kernel on $\mathbb{T}$ and $\mathbb{R}_+$: unconditional all-order ($L \ge 1$), all-measure free unitary Hardy-space multiplicative Stam inequality and quantitative stability via Pick-Szeg\H{o} Cauchy-product factorization, and the exact Marchenko-Pastur $\mathbb{R}_+$ dichotomy}, Project Genesis Preprint G-18 v1.0 (2026).
+\bibitem{Ma2026G19} N.~Ma, \emph{Universal all-order ($K \ge 2$), all-algebra ($\mathcal{B}$), all-dimension ($n \ge 1$) operator-valued free bimodule Stam inequality and exact Hilbert $C^*$-module Pythagorean residual identity via non-crossing projection, and exact refutation of right $\mathcal{B}$-module power spans at $K \ge 4$}, Project Genesis Preprint G-19 v1.0 (2026).
+\bibitem{Speicher1998} R.~Speicher, \emph{Combinatorial theory of the free product with amalgamation and operator-valued free probability theory}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{132} (1998), no.~627.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\tcode}[1]{{\scriptsize\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bPsi}{\mathbf{\Psi}}
+\newcommand{\bSigma}{\mathbf{\Sigma}}
+
+\title{\textbf{The Unified Non-Commutative Information-Geometric Mother Engine:\\
+Origin Series III (\texttt{M-D1}--\texttt{M-D3}) and Project Genesis (\texttt{G-1}--\texttt{G-21})\\
+Grand Synthesis, Theorem Dependency Atlas, and Dual-Track Formalization Registry}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 23, 2026 \quad (QNS Origin Synthesis Monograph M-S2 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This synthesis monograph provides the unified mathematical architecture, theorem dependency atlas, boundary-dichotomy catalog, and machine-verified citation registry for the complete \textbf{22-release non-overlapping corpus} spanning QNS Origin Series~III (\textbf{M-D1 v3.0}, \textbf{M-D2 v4.0}, \textbf{M-D3 v3.0}) and the nineteen-paper \textbf{Project Genesis} sequence (\textbf{G-1}, \textbf{G-3}, \textbf{G-4}, \textbf{G-6}--\textbf{G-21}), complementing \textbf{M-S1 v2.0} with zero content overlap. Across five structural pillars we unify:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{All-Universe Additive \& Multiplicative Stam Mother Engine (Section~\ref{sec:engine}):} Two dual proof mechanisms---(a) exact bivariate generating-function / Hankel congruence factorization (free additive $Q$-factorization \textbf{G-10}/\textbf{G-13}, classical exponential factorization \textbf{G-11}/\textbf{G-13}/\textbf{G-17}, Boolean linearity \textbf{G-12}, finite-free dual Schur rationalization \textbf{G-14}/\textbf{G-16}, and free unitary Pick--Szeg\H{o} factorization \textbf{G-18}), and (b) exact Hilbert $C^*$-module non-crossing projection ($\bigl(\bPsi_1^{-1} + \bPsi_2^{-1}\bigr)^{-1} - \bPsi_S \equiv \mathbb{E}_{\cB}[R^* R] \succeq 0$) over arbitrary non-commuting tracial $C^*$-algebras $\cB$ in both additive (\textbf{G-19}) and unitary multiplicative (\textbf{G-21}) probability, together with character-factorization closure on $\T^n$ (\textbf{G-21}).
+\item \textbf{Universal Sharp Quantitative Stability \& Six Exact Boundary Refutations (Section~\ref{sec:stability}):} The sharp block Woodbury stability constant $(1 + \rho_1 + \rho_2)^{-1}$ (\textbf{G-15}, \textbf{G-17}, \textbf{G-18}) paired with six exact rational boundary refutations fixing the exact frontiers of the theory (\textbf{M-D3}, \textbf{G-12}, \textbf{G-14}, \textbf{G-15}, \textbf{G-18}, \textbf{G-19}).
+\item \textbf{ODE-Free Linear-Heat-Flow Quantitative EPI \& Finite-Moment Relative Entropy (Section~\ref{sec:epi}):} Exact matrix linear-heat-flow EPI decomposition across all four additive universes, affine-invariant Mardia-skewness non-Gaussianity bounds in $\R^n$, closed-form 1D classical/free relative entropy bounds, and operator-valued $\cB$-free semicircular heat-flow monotonicity (\textbf{G-20}).
+\item \textbf{Parallel Geometric \& Quantum Information Branches (Section~\ref{sec:parallel}):} Universal all-degree, all-dimension hyperbolic Monge--Amp\`ere convexity (\textbf{M-D2}, \textbf{G-5}), positive-geometry canonical curvature (\textbf{G-3}), and free/interacting fermionic KMB pinching and QMLSI (\textbf{M-D3}, \textbf{G-1}).
+\item \textbf{Complete Dual-Track Machine-Verification Registry (Section~\ref{sec:registry}):} Independent two-machine box-replayed audits locking \textbf{48 zero-import pure-\code{Init} Lean~4.37.1 kernels / 367 public theorems} (0~Mathlib, 0~\code{sorryAx}, 0~\code{Lean.ofReduceBool}; eight consecutive first-try zero-patch kernels \textbf{G-15}--\textbf{G-21} and \textbf{M-S2}, seven consecutive zero-warning kernels), \textbf{49 zero-float pure-Python-3 verifiers} (100\% 0-Diff), and the \textbf{20-in-1 Mathlib4 Real-Number Lake Suite \code{v18.0}} (\textbf{20/20 box-verified green} on Lean~4.14.0 / Mathlib~v4.14.0, 62 theorems/lemmas over $\R$, 0~\code{sorry}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 46L54, 46L08, 60E15, 94A17, 15A45, 53B12, 68V20.\\
+\textbf{Keywords:} Stam inequality, entropy power inequality, free probability, operator-valued free probability, finite free convolution, Mardia skewness, Lean~4, Mathlib4, reproducible mathematics.
+
+\section{Executive Atlas \& Corpus Scope}\label{sec:atlas}
+
+\paragraph{Counting-Calibre Disclosure.}
+Under this monograph's standalone non-overlapping counting calibre (distinct from the official website MB page listing calibre, which should not be conflated), the QNS Origin + Project Genesis archive comprises \textbf{44 standalone preprints}---Series~I (19), Series~II (3), Series~III Definitive Journal Editions (3: \textbf{M-D1 v3.0}, \textbf{M-D2 v4.0}, \textbf{M-D3 v3.0}), and the Project Genesis nineteen-paper sequence (19: \textbf{G-1}, \textbf{G-3}, \textbf{G-4}, \textbf{G-6}--\textbf{G-21})---together with two non-overlapping synthesis monographs (\textbf{M-S1 v2.0} and the present \textbf{M-S2 v1.0}). Note that \textbf{G-2} was merged into \textbf{M-D1 v3.0} and \textbf{G-5} was merged into \textbf{M-D2 v4.0}/\textbf{G-4 v1.1}, guaranteeing strictly zero overlap across the \textbf{22 clean Zenodo release units} cataloged in Table~\ref{tab:master-registry} (plus \textbf{M-S2 v1.0} as the top-level synthesis gateway).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Nine-Universe Probability \& Geometry Matrix Covered by Series~III and Project Genesis.}
+\label{tab:universes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{3.9cm}p{4.0cm}p{4.5cm}p{3.0cm}@{}}
+\toprule
+\textbf{Universe / Convolution} & \textbf{Scope Proved} & \textbf{Core Proof Engine} & \textbf{Papers} \\
+\midrule
+1D Classical Additive ($*$) & All $K \ge 3$, all $\mu$ & Exp.\ Hankel congruence + Cauchy prod. & G-11, G-13, G-15 \\
+$\R^n$ Matrix Classical ($*$) & All $n \ge 1$, all $K \ge 3$, all $\mu$ & Multivar.\ exp.\ congruence + Loewner & G-17, G-20 \\
+1D Free Additive ($\boxplus$) & All $K \ge 3$, all $\mu$ & Lagrange--Hankel + $Q$-factorization & G-9, G-10, G-13, G-15 \\
+Finite-Free Additive ($\boxplus_d$) & Full $d \le 5$, sym.\ $d \le 9$, all-$d$ $K=4,5$ & Gram--Woodbury + Schur + shear & M-D1, G-4, G-6--G-8, G-14 \\
+Boolean Additive ($\uplus$) & All $K \ge 3$, all $\mu$ & Exact linearity + Kiefer--Lieb & G-12 \\
+Monotone Additive ($\triangleright$) & All $\mu$ ($K=3$); $K=4$ dichotomy & Exact increment + sym.\ average & G-15 \\
+Classical Mult.\ on $\T^n$ ($\odot$) & All $n \ge 1$, all finite $S \subset \Z^n\setminus\{0\}$ & Character factorization + Pythagoras & G-21 \\
+Finite-Free Mult.\ ($\boxtimes_d$) & Full $d=2,3$; recip.\ sym.\ $d=4$ & Dual-sym.\ Schur + rationalization & G-16 \\
+Free Mult.\ on $\T$ \& $\R_+$ ($\boxtimes$) & All $L \ge 1$ on $\T$; $\R_+$ MP dichotomy & Pick--Szeg\H{o} mother law & G-18 \\
+Op.-Val.\ $\cB$-Free ($\boxplus_{\cB}, \boxtimes_{\cB}$) & All $K,L$, all $\cB$, all $n \ge 1$ & Non-crossing bimodule projection & G-17, G-19, G-20, G-21 \\
+Hyperbolic MA \& Pos.\ Geom. & All $d \ge 3$, all $N \ge 3$ & Gauss--Codazzi + Schur floor & M-D2, G-3, G-5 \\
+Fermionic KMB \& QMLSI & Free + interacting RG & Legendre dual + pinching & M-D3, G-1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Dual Mother Engine: Analytic Congruence \& Non-Crossing Projection}\label{sec:engine}
+
+Every Stam inequality in the archive flows from one of two complementary exact algebraic identities, both verified in exact rational arithmetic (\code{verify_ms2}, Suite~1) and in Lean~4.37.1 (\code{MS2.thm1}--\code{MS2.thm4}).
+
+\begin{theorem}[Unified Five-Pillar Mother Identities]\label{thm:five-pillars}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Analytic Generating-Function Engine (Free, Classical, Boolean, Pick--Szeg\H{o}):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Free Additive $Q$-Factorization (\textbf{G-13}, \code{MS2.thm1}):} With $g_r := Q_r/(1+Q_r)$,
+\[
+  \frac{g_1 + g_2}{1 - g_1 - g_2} - Q_1 - Q_2 \;=\; \frac{Q_1 Q_2(2 + Q_1 + Q_2)}{1 - Q_1 Q_2},
+\]
+whose bivariate Hankel matrix $Q_\mu = L_\mu H_\mu L_\mu^\top$ is strictly positive definite for \emph{every} real probability measure $\mu$ (even non-$\mathrm{ID}$ laws with $c_4 < 0$), proving all-order ($K \ge 3$) free truncated Stam unconditionally.
+\item \emph{Classical Exponential Factorization (\textbf{G-11}, \textbf{G-13}, \textbf{G-17}):} $(e^{L_1+L_2}-1) - (e^{L_1}-1) - (e^{L_2}-1) = (e^{L_1}-1)(e^{L_2}-1)$, whose multivariate exponential Hankel congruence proves all-dimension ($n \ge 1$), all-order ($K \ge 3$) matrix classical truncated Stam for every measure.
+\item \emph{Free Unitary Pick--Szeg\H{o} Mother Law (\textbf{G-18}, \code{MS2.thm3}):} With $P_r := (1+K_r)/(1+x K_r)$,
+\[
+  \frac{P_1 P_2 - 1}{1 - x P_1 P_2} - K_1 - K_2 \;=\; \frac{K_1 K_2(1 + x + x K_1 + x K_2)}{1 - x K_1 K_2},
+\]
+governing all-order ($L \ge 1$) Hardy-space free unitary multiplicative Stam on $\T$ for every measure.
+\end{itemize}
+\item \textbf{Hilbert $C^*$-Module Non-Crossing Projection Engine (\textbf{G-19}, \textbf{G-21}, \code{MS2.thm4}):}
+For any tracial $C^*/W^*$-algebra $\cB$, any $\cB$-free pair $(X_1, X_2)$ (additive, on bimodule polynomial spans $\mathcal{P}_{K-1}(X : \cB)$) or $(U_1, U_2)$ (unitary multiplicative, on Hardy bimodules $\cH_L(U : \cB)$ with $\delta_U^{\cB}(U) = U \otimes 1$), exact finite-degree conditional-expectation closure yields the double-sided projection law $J_S = \Pi(J_1) = \Pi(J_2)$. With optimal weights $A_r := \bPsi_r^{-1}(\bPsi_1^{-1} + \bPsi_2^{-1})^{-1}$ and orthogonal residual $R := (I - \Pi)(J_1 A_1 + J_2 A_2)$, Pythagoras in the Hilbert $C^*$-module $L^2(\cM, \mathbb{E}_{\cB})$ gives the exact operator identity
+\[
+  \bigl(\bPsi_1^{-1} + \bPsi_2^{-1}\bigr)^{-1} - \bPsi_S \;\equiv\; \mathbb{E}_{\cB}\!\bigl[R^* R\bigr] \;\succeq\; 0
+  \quad \Longrightarrow \quad
+  \bPsi_S^{-1} \;\succeq\; \bPsi_1^{-1} + \bPsi_2^{-1} \quad \text{in } \cB_+.
+\]
+The identical three-line Pythagorean law governs classical matrix multiplicative Stam on $\T^n$ for arbitrary finite frequency sets $S \subset \Z^n \setminus \{0\}$ via character factorization $e^{i\mathbf{k}\cdot(\theta_1+\theta_2)} = e^{i\mathbf{k}\cdot\theta_1} e^{i\mathbf{k}\cdot\theta_2}$ (\textbf{G-21}).
+\end{enumerate}
+\end{theorem}
+
+\section{Sharp Quantitative Stability \& Six Exact Boundary Refutations}\label{sec:stability}
+
+\paragraph{Universal Sharp Quantitative Stability (\textbf{G-15}, \textbf{G-17}, \textbf{G-18}, \code{MS2.thm2}).}
+Whenever the Gram--Woodbury Schur matrices satisfy $M_S = M_1 + M_2 + \Delta M$ with $\Delta M \succ 0$ and spectral dominance ratios $\rho_r := \lambda_{\max}(\Delta M^{-1/2} M_r \Delta M^{-1/2})$, block Woodbury inversion proves the sharp quantitative Stam stability lower bound
+\[
+  \operatorname{Gap}_{\mathrm{Stam}}(\mu_1, \mu_2) \;\ge\; \frac{1}{1 + \rho_1 + \rho_2}\bigl(\Delta_{\mathrm{non\text{-}G}}(\mu_1) + \Delta_{\mathrm{non\text{-}G}}(\mu_2)\bigr),
+\]
+with exact equality attained whenever $M_1^{-1} v_1 = M_2^{-1} v_2$ (and matrix Loewner tightening in $\R^n$ and $\cB_+$).
+
+\paragraph{Six Exact Boundary Refutations (\code{verify_ms2} Suite~2, \code{MS2.thm6}, \code{MS2.thm8}).}
+Equally vital to the positive theorems are six exact rational refutations delimiting where each conjecture genuinely fails:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+\item \textbf{Pythagorean-Comma Dephasing Breakdown (\textbf{M-D3}):} At $N = 3$, reverse-vs.-forward KL curvature fails by the exact musical Pythagorean comma $6(D_{\mathrm{rev}} - D_{\mathrm{fwd}}) = \log(2^{19}/3^{12}) = \log(524288/531441) < 0$.
+\item \textbf{Finite-Order $K = 4$ Truncated Costa Concavity Refutation (\textbf{G-12}):} Even on valid symmetric $\mathrm{ID}$ compound Poisson laws, truncated $K = 4$ classical and free Costa concavity fails strictly (exact rational numerators $-96254632368/244140625 < 0$ and $-16015668/390625 < 0$).
+\item \textbf{Critical $d = 8$ Hyperbolicity-vs.-Moment-Cone Transition (\textbf{G-14}):} At $d = 8$, the symmetric octic determinant factors as $(u_4 + 3 a^2)(6 a^2 - 5 u_4)(18 a^2 - 7 u_4)$, admitting a positive moment-cone witness ($H_3 = 1274, H_4 = 480298$) that violates real-rooted hyperbolicity ($e_4 = -70$) with $\det A_8^{\mathrm{sym}} = -717899/2831155200 < 0$.
+\item \textbf{Non-Commutative Monotone $K = 4$ Dichotomy (\textbf{G-15}):} Fixed-direction monotone Stam fails at $K = 4$ ($\operatorname{gap}(\mu_1 \triangleright \mu_2) = -1806663663/4642173955 < 0$), whereas the reverse direction ($+12212861773/5479701947$) and the symmetrized average are unconditionally strictly positive.
+\item \textbf{Free $\R_+$ Multiplicative Polynomial-Span Refutation (\textbf{G-18}):} On $\mathrm{MP}_1 \boxtimes \mathrm{MP}_1$, naive polynomial-span multiplicative Stam fails at every $K \in \{3, 4, 5, 6\}$ with exact negative gaps $-\frac{1}{6}, -\frac{4}{19}, -\frac{959}{4194}, -\frac{1351}{5678}$, explaining why the Hardy-space Pick--Szeg\H{o} kernel on $\T$ is the true multiplicative mother kernel.
+\item \textbf{Right $\cB$-Module Power-Span Refutation at $K = 4$ (\textbf{G-19}):} On pure $\cB$-semicirculars over $\cB = \Q^2$, one-sided right $\cB$-module power spans violate Stam at $K = 4$ with exact diagonal gaps $(-647152/1368017,\, -96617/234416)$, proving why two-sided $\cB$-bimodules are structurally mandatory.
+\end{enumerate}
+
+\section{From Stam to Quantitative EPI, Mardia Skewness \& Heat Flow}\label{sec:epi}
+
+\textbf{G-20} bridges the Fisher-information mother engine to entropy power inequalities and relative entropy without nonlinear ODEs (\code{MS2.thm5}):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{ODE-Free Linear-Heat-Flow Matrix EPI:} For any $c_1 + c_2 = 1$ and symmetric PD $\bJ_1, \bJ_2 \in M_n(\R)_+$,
+\[
+  c_1^2 \bJ_1 + c_2^2 \bJ_2 - (\bJ_1^{-1} + \bJ_2^{-1})^{-1}
+  \;\equiv\; (c_1 \bJ_1 - c_2 \bJ_2)(\bJ_1 + \bJ_2)^{-1}(c_1 \bJ_1 - c_2 \bJ_2) \;\succeq\; 0,
+\]
+integrating along $X_1(c_1 t) + X_2(c_2 t) = (X_1 + X_2) + \sqrt{t}\, Z_S$ to an exact non-negative quantitative EPI across 1D classical, $\R^n$ matrix classical, 1D free, and operator-valued $\cB$-free probability.
+\item \textbf{Affine-Invariant Mardia-Skewness Non-Gaussianity Bound in $\R^n$:} For every finite-4th-moment random vector $X \in \R^n$ ($\bSigma \succ 0$), $\operatorname{Tr}(V_Y^\top M_G(u)^{-1} V_Y) \equiv \frac{1}{2 u^2}\beta_{1, n}(X)$ yields $D_{\mathrm{cl}}(X \| \mathcal{N}(0, \bSigma)) \ge \frac{1}{12}\beta_{1, n}(X)$ whenever $\mathbf{K}_4(Y) \preceq 0$ (and an explicit $\arctan$ closed form for $\lambda_+ > 0$), alongside 1D classical/free $K = 3, 4$ relative entropy bounds and all-order $\cB$-free semicircular heat-flow semigroup monotonicity $\bPsi_{\cB}^{(K)}(X_t)^{-1} \succeq \bPsi_{\cB}^{(K)}(X)^{-1} + t M_{2, 0}$.
+\end{itemize}
+
+\section{Parallel Geometric \& Quantum Information Branches}\label{sec:parallel}
+
+Completing the information-geometric triad alongside Stam/EPI are two parallel branches sealed under identical QNS Standard~B audits:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Hyperbolic Monge--Amp\`ere Convexity \& Positive Geometry (\textbf{M-D2 v4.0}, \textbf{G-3}, \textbf{G-5}):} Establishes universal all-degree ($d \ge 3$), all-dimension ($N \ge 3$) strict convexity of hyperbolic Monge--Amp\`ere potentials via Gauss--Codazzi curvature floors and explicit rational Schur positivity, together with positive-geometry canonical curvature certificates.
+\item \textbf{Fermionic KMB Pinching, RG Stability \& QMLSI (\textbf{M-D3 v3.0}, \textbf{G-1}):} Formalizes Kubo--Mori--Bogoliubov (KMB) pinching, Legendre dual $2\times 2$ inversion, free and interacting fermionic renormalization-group contraction, and the exact $N = 3$ Pythagorean-comma boundary for uniform dephasing.
+\end{itemize}
+
+\section{Complete 22-Release Registry \& Dual-Track Formalization Audit}\label{sec:registry}
+
+All 22 non-overlapping release units plus \textbf{M-S2 v1.0} are machine-certified on two independent machines under QNS Standard~B (2026-12-23):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Track 1 — Zero-Import Pure-\code{Init} Lean~4.37.1 Kernels:} \textbf{48 kernels / 367 public theorems} (0~Mathlib, 0~imports, 0~\code{sorryAx}, 0~\code{Lean.ofReduceBool}), capped by \textbf{eight consecutive first-try zero-patch kernels} (\textbf{G-15}--\textbf{G-21} and \textbf{M-S2}) and \textbf{seven consecutive zero-warning kernels} (\textbf{G-16}--\textbf{G-21} and \textbf{M-S2}). Specifically, \code{MS2_Grand_Synthesis_Kernel_V1.lean} compiled with \code{EXIT 0} on first run (0 patches, 0 warnings, 8/8 theorems, \code{thm7}/\code{thm8} zero-axiom).
+\item \textbf{Track 2 — Zero-Float Pure-Python-3 Verifiers:} \textbf{49 standalone verifiers}, 100\% cross-machine 0-Diff. Specifically, \code{verify_ms2_grand_synthesis_registry_v1_20261223.py} passed with \code{EXIT 0} ($0.001\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{95d84eacf01c646741c5059cf30727ffea3426f50d190e48ce7f451da93c5394}).
+\item \textbf{Track 3 — Real-Number ($\R$) Mathlib4 Lake Suite (\code{QNS_Mathlib_Real_Suite_v18_20261223.zip}):} \textbf{20/20 modules box-verified green} on \code{leanprover/lean4:v4.14.0} + \code{Mathlib v4.14.0} (62 theorems/lemmas over $\R$, 0~\code{sorry}, zero false propositions; \code{v17} passed 18/20 untouched including \code{MD3}, \code{G18}, \code{G20}, \code{G21} on first compile, and 20/20 after 2 surgical proof-only repairs on \code{MD1} and \code{G6}, both merged into spotless \code{v18}).
+\end{itemize}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}r p{1.6cm} p{3.3cm} p{5.3cm} p{4.2cm}@{}}
+\caption{Complete Zero-Overlap 22-Release + \texttt{M-S2} Citation \& Verification Registry (2026-12-23).}
+\label{tab:master-registry}\\
+\toprule
+\textbf{\#} & \textbf{ID} & \textbf{Zenodo / Status} & \textbf{Core Result} & \textbf{Audit / SHA-256 Prefix} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{ID} & \textbf{Zenodo / Status} & \textbf{Core Result} & \textbf{Audit / SHA-256 Prefix} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & M-D1 v3.0 & \tcode{10.5281/zenodo.25554635} & Gen.\ $d=4$ finite-free Stam & Lean V2 + $\R$ 20/20 \\
+2 & M-D2 v4.0 & \tcode{10.5281/zenodo.25554676} & All-$d$, all-$N$ hyperbolic MA & Lean V2 + G5 + $\R$ 20/20 \\
+3 & M-D3 v3.0 & \tcode{10.5281/zenodo.25554707} & Fermionic KMB \& comma & Lean V1 + $\R$ 20/20 \\
+4 & G-1 V1 & Ready (New) & Interacting fermion KMB RG & Lean V1 0-Diff \\
+5 & G-3 V1 & Ready (New) & Pos.\ geom.\ canonical curv. & Lean V1 0-Diff \\
+6 & G-4 V1.1 & Ready (New) & Finite-free $d=5$ emergence & Lean patched + G5 \\
+7 & G-6 V1 & Ready (New) & Sym.\ $d=6,7$ Stam \& EPI & Lean patched + $\R$ 20/20 \\
+8 & G-7 V1 & \tcode{10.5281/zenodo.25563077} & Sym.\ $d=8,9$ $3\times 3$ Schur Stam & Lean patched + $\R$ 20/20 \\
+9 & G-8 V1 & \tcode{10.5281/zenodo.25564654} & Gen.\ non-sym.\ $d=5$ Stam & Lean V1 + $\R$ 20/20 \\
+10 & G-9 V1 & Ready / Upload & Free $K=4,5$ Euler--Jacobian & Lean patched + $\R$ 20/20 \\
+11 & G-10 V1 & Ready / Upload & All-$K$ $\mathrm{ID}(\boxplus)$ \& sym.\ $K=6$ & \tcode{c9961522f3f0} + $\R$ \\
+12 & G-11 V1 & Ready / Upload & Classical $K=4,5$ \& all-$K$ $\mathrm{ID}(*)$ & \tcode{da14ec9adfce} + $\R$ \\
+13 & G-12 V1 & Ready / Upload & Boolean trinity \& $K=4$ Costa ref. & \tcode{e7483db9b038} + $\R$ \\
+14 & G-13 V1 & Ready / Upload & All-$K$, all-$\mu$ free \& classical & \tcode{309ad2550780} + $\R$ \\
+15 & G-14 V1 & Ready / Upload & All-$d$ $K=4,5$ \& $d=8$ transition & \tcode{2209d209ec18} + $\R$ \\
+16 & G-15 V1 & Ready / Upload & Sharp stability \& monotone $K=4$ & \tcode{03ff16b3fe34} (1st-try) \\
+17 & G-16 V1 & Ready / Upload & Finite-free mult.\ $d=2,3,4$ & \tcode{7a3f838e0778} (0-warn) \\
+18 & G-17 V1 & Ready / Upload & $\R^n$ matrix \& op.-val.\ $K=3$ & \tcode{ddb1a4e436f1} (0-warn) \\
+19 & G-18 V1 & Ready / Upload & Free mult.\ $\T$ Pick--Szeg\H{o} \& $\R_+$ & \tcode{73c3fdea58a2} (0-warn) \\
+20 & G-19 V1 & Ready / Upload & All-$K$, all-$\cB$ bimodule Stam & \tcode{ed1d2ca4aeb0} (0-warn) \\
+21 & G-20 V1 & Ready / Upload & Linear EPI, Mardia KL, $\cB$-flow & \tcode{db79690cbd55} (0-warn) \\
+22 & G-21 V1 & Ready / Upload & $\T^n$ matrix \& $\cB$-free unitary & \tcode{3c502b08927c} (0-warn) \\
+\midrule
+S & M-S2 V1 & \textbf{Synthesis Gateway} & \textbf{Grand Synthesis \& Audit Atlas} & \tcode{95d84eacf01c} (0-warn) \\
+\end{longtable}
+}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026MD1} N.~Ma, \emph{General non-symmetric degree-4 finite free Stam inequality, affine Hermite rigidity, and Costa EPI}, QNS Origin Series~III Preprint M-D1 v3.0 (2026), \href{https://doi.org/10.5281/zenodo.25554635}{doi:10.5281/zenodo.25554635}.
+\bibitem{Ma2026MD2} N.~Ma, \emph{Universal all-degree, all-dimension hyperbolic Monge--Amp\`ere convexity}, QNS Origin Series~III Preprint M-D2 v4.0 (2026), \href{https://doi.org/10.5281/zenodo.25554676}{doi:10.5281/zenodo.25554676}.
+\bibitem{Ma2026MD3} N.~Ma, \emph{Free-fermion KMB pinching, QMLSI, and the $N=3$ Pythagorean-comma dephasing boundary}, QNS Origin Series~III Preprint M-D3 v3.0 (2026), \href{https://doi.org/10.5281/zenodo.25554707}{doi:10.5281/zenodo.25554707}.
+\bibitem{Ma2026G7} N.~Ma, \emph{Symmetric degree-8 and degree-9 finite free Stam inequalities via $3\times 3$ Schur matrices}, Project Genesis Preprint G-7 v1.0 (2026), \href{https://doi.org/10.5281/zenodo.25563077}{doi:10.5281/zenodo.25563077}.
+\bibitem{Ma2026G8} N.~Ma, \emph{General non-symmetric degree-5 finite free Stam inequality via Gram--Woodbury congruence}, Project Genesis Preprint G-8 v1.0 (2026), \href{https://doi.org/10.5281/zenodo.25564654}{doi:10.5281/zenodo.25564654}.
+\bibitem{Ma2026G13to21} N.~Ma, \emph{Project Genesis Preprints G-13 through G-21: All-order classical, free, finite-free, multivariate, multiplicative, operator-valued $\mathcal{B}$-free bimodule Stam inequalities, quantitative linear-heat-flow EPI, and torus/unitary multiplicative closure}, QNS Project Genesis Archive (2026).
+\end{thebibliography}
+
+\end{document}

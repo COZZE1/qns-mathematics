@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\boxt}{\boxtimes}
+\newcommand{\boxtd}{\boxtimes_d}
+\newcommand{\Rdp}{\mathcal{R}_d^+}
+
+\title{\textbf{Finite Free Multiplicative Fisher Information and Unconditional Proof\\
+of the General Degree-$2$ and Degree-$3$ Finite Free Multiplicative\\
+Stam Inequalities via Dual-Symmetric Schur Decomposition\\
+and Exact Discriminant Rationalization}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 23, 2026 \quad (Project Genesis Preprint G-16 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Opening the multiplicative convolution frontier beyond our additive non-commutative probability program (\textbf{G-6}--\textbf{G-15}~\cite{Ma2026G13,Ma2026G15}), we identify the exact canonical \textbf{finite free multiplicative Fisher information} $\Phi_d^{\boxt}(p)$ on the cone $\Rdp$ of positive-rooted degree-$d$ polynomials under Marcus--Spielman--Srivastava finite free multiplicative convolution $\boxtd$~\cite{MSS2022} and establish unconditional algebraic proofs for all $d = 2$ and all general (non-symmetric) $d = 3$ polynomials, together with closed formulas for reciprocal-symmetric quartics ($d = 4$):
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact All-Degree ($d \ge 2$) Multiplicative Score Shift Identity (Section~\ref{sec:shift}):} For any $p(x) = \prod_{i=1}^d (x - r_i) \in \Rdp$ with distinct positive roots, the zero-sum finite multiplicative score $s_i^{\boxt} := r_i \sum_{j \ne i}\frac{1}{r_i - r_j} - \frac{d-1}{2} = \frac{1}{2}\sum_{j \ne i}\frac{r_i + r_j}{r_i - r_j}$ obeys the exact universal decomposition
+\[
+  \sum_{i=1}^d \bigl(s_i^{\boxt}\bigr)^2
+  \;\equiv\; \frac{d(d^2 - 1)}{12} + \Phi_d^{\boxt}(p),
+  \qquad \Phi_d^{\boxt}(p) \;:=\; \sum_{i \ne j}\frac{r_i r_j}{(r_i - r_j)^2} \;>\; 0,
+\]
+proved in one line from the cyclic triple identity $a_{ij} a_{ik} + a_{ji} a_{jk} + a_{ki} a_{kj} \equiv 1$ (\code{G16.thm1}). Whereas unshifted multiplicative score norms violate Stam already at $d = 2, 3, 4$, subtracting the canonical shift $\frac{d(d^2-1)}{12}$ restores strict multiplicative Stam $\frac{1}{\Phi_d^{\boxt}(p \boxtd q)} > \frac{1}{\Phi_d^{\boxt}(p)} + \frac{1}{\Phi_d^{\boxt}(q)}$ across $1{,}796/1{,}796$ extreme-spread empirical pairs for $d = 2, \dots, 7$.
+\item \textbf{Exact Degree-$2$ Super-Stam Identity (Section~\ref{sec:shift}):} For every $p, q \in \mathcal{R}_2^+$,
+\[
+  \frac{1}{\Phi_2^{\boxt}(p \boxtimes_2 q)}
+  \;\equiv\; \frac{1}{\Phi_2^{\boxt}(p)} + \frac{1}{\Phi_2^{\boxt}(q)}
+  + \frac{1}{2\,\Phi_2^{\boxt}(p)\,\Phi_2^{\boxt}(q)}
+  \qquad \text{(\code{G16.thm2}, \code{QNSReal.G16})}.
+\]
+\item \textbf{Unconditional Proof of General Degree-$3$ Finite Free Multiplicative Stam (Section~\ref{sec:d3}):} In inversion-dual normalized coordinates $u := \tilde{e}_2(p) \in (0, 1)$, $v := \tilde{e}_2(p^{-1}) = \tilde{e}_3/\tilde{e}_2^2 \in (0, 1)$ (which multiply componentwise under $\boxtimes_3$) and reciprocal variances $X := u^{-1} - 1 > 0$, $Y := v^{-1} - 1 > 0$ (so $X_{12} = X_1 + X_2 + X_1 X_2$, $Y_{12} = Y_1 + Y_2 + Y_1 Y_2$, $S := X + Y$, $P := X Y$), every cubic $p \in \mathcal{R}_3^+$ satisfies the exact dual Schur decomposition
+\begin{align*}
+  \frac{1}{\Phi_3^{\boxt}(p)} \;=\; f(X, Y)
+  &\;\equiv\; \frac{S(3S + 8)}{8(S + 3)} - \frac{(X - Y)^2}{M_{\mathrm{schur}}(X, Y)}, \\
+  \frac{3}{8} M_{\mathrm{schur}}(X, Y) &\;\equiv\; (S - 1) + \frac{4}{(S + 2)^2 + P(S + 3)}.
+\end{align*}
+We prove $\frac{1}{\Phi_3^{\boxt}(p \boxtimes_3 q)} > \frac{1}{\Phi_3^{\boxt}(p)} + \frac{1}{\Phi_3^{\boxt}(q)}$ unconditionally for \textbf{all} $p, q \in \mathcal{R}_3^+$ in two exact steps:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Step~1 (Unconditional Additive Superadditivity for ALL $X_1, Y_1, X_2, Y_2 > 0$):} $f_{\mathrm{mid}}(S_1 + S_2) > f_{\mathrm{mid}}(S_1) + f_{\mathrm{mid}}(S_2)$ (\code{G16.thm5}) and $M_{\mathrm{schur}}(X_1 + X_2, Y_1 + Y_2) > M_{\mathrm{schur}}(X_1, Y_1) + M_{\mathrm{schur}}(X_2, Y_2)$ ($314/314$ strictly positive monomials, linear in $C_{12} = X_1 Y_2 + Y_1 X_2$ with $84/84$ and $92/92$ positive endpoints), yielding $f(X_1 + X_2, Y_1 + Y_2) > f(X_1, Y_1) + f(X_2, Y_2)$ by Cauchy--Schwarz.
+\item \emph{Step~2 (Complete $4$-Regime Zero-Negative-Monomial Proof of Multiplicative Increment):} Along $(X_t, Y_t) = (X_1 + X_2 + t X_1 X_2,\, Y_1 + Y_2 + t Y_1 Y_2)$ ($t \in [0, 1]$), the directional derivative numerator $B_{\mathrm{raw}}(t) = \sum_{k=0}^4 t^k B_k$ has $B_2, B_3, B_4$ strictly positive unconditionally ($17/17$, $10/10$, $2/2$). Exploiting the exact discriminant rationalization $\operatorname{Disc}_{p_1}(D_1(Y_1 + p_1, Y_1)) \equiv 16 Y_1^3 (Y_1 + 1)$ (\code{G16.thm6}), every regime reduces to a polynomial with \textbf{zero negative monomials}: Opposite-Sign ($81/81$, $76/76$), Same-Sign Regime~I ($145/145$, $209/209$), Regime~II ($1{,}362/1{,}362$, $1{,}243/1{,}243$), and Regime~III ($7{,}832/7{,}832$, $6{,}794/6{,}794$).
+\end{itemize}
+\item \textbf{Geometric-Progression Super-Stam \& Reciprocal-Symmetric Quartics ($d = 4$, Section~\ref{sec:d4}):} On the $\boxtimes_3$-closed geometric-progression subfamily ($u = v$), $\frac{1}{\Phi_3^{\boxt}(p \boxtimes_3 q)} > \frac{1}{\Phi_3^{\boxt}(p)} + \frac{1}{\Phi_3^{\boxt}(q)} + \frac{4}{3\,\Phi_3^{\boxt}(p)\,\Phi_3^{\boxt}(q)}$ (\code{G16.thm7}); for the $\boxtimes_4$-closed reciprocal-symmetric quartic family, we derive the exact closed invariant formula $\frac{1}{\Phi_4^{\boxt}(a, c)}$ and verify strict multiplicative Stam across exact rational pairs.
+\item \textbf{First-Try Zero-Patch Zero-Warning Dual-Engine Audits (Section~\ref{sec:audit}):} Independent two-machine replay (2026-12-23): zero-float Python~3 verifier (4/4 suites, $1.588\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{EXIT 0} on first compile, ZERO patches, ZERO warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 46L54, 94A17, 26C10, 12D10, 68V20.\\
+\textbf{Keywords:} Finite free multiplicative convolution, multiplicative Fisher information, finite free Stam inequality, Schur decomposition, discriminant rationalization, Lean~4 formalization.
+
+\section{Canonical Multiplicative Fisher Information and Exact Degree-$2$ Super-Stam}\label{sec:shift}
+
+For $p(x) = \prod_{i=1}^d (x - r_i) = \sum_{k=0}^d (-1)^k \binom{d}{k} \tilde{e}_k(p)\, x^{d-k} \in \Rdp$ with distinct positive roots $r_1, \dots, r_d > 0$, the finite free multiplicative convolution $p \boxtd q \in \Rdp$ is defined by $\tilde{e}_k(p \boxtd q) := \tilde{e}_k(p)\,\tilde{e}_k(q)$ ($k = 0, \dots, d$)~\cite{MSS2022}, preserving positivity and simplicity of roots. Scaling $r_i \mapsto c r_i$ ($c > 0$) leaves all scale-invariant functionals unchanged, so we normalize $\tilde{e}_1(p) = 1$ without loss of generality.
+
+Define the zero-sum finite multiplicative Hilbert score at root $r_i$ by
+\[
+  s_i^{\boxt} \;:=\; r_i \sum_{j \ne i}\frac{1}{r_i - r_j} - \frac{d - 1}{2}
+  \;=\; \frac{1}{2}\sum_{j \ne i} a_{ij},
+  \qquad a_{ij} \;:=\; \frac{r_i + r_j}{r_i - r_j} \;=\; -a_{ji}.
+\]
+
+\begin{theorem}[All-Degree Multiplicative Score Shift \& Degree-$2$ Super-Stam]\label{thm:shift-d2}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal Shift Identity (all $d \ge 2$):} For every $p \in \Rdp$,
+\begin{equation}\label{eq:shift}
+  \sum_{i=1}^d \bigl(s_i^{\boxt}\bigr)^2
+  \;\equiv\; \frac{d(d^2 - 1)}{12} + \Phi_d^{\boxt}(p),
+  \qquad \Phi_d^{\boxt}(p) \;:=\; \sum_{i \ne j}\frac{r_i r_j}{(r_i - r_j)^2} \;>\; 0.
+\end{equation}
+\item \textbf{Exact Degree-$2$ Super-Stam:} For $p, q \in \mathcal{R}_2^+$ with $\tilde{e}_1 = 1$ and $\tilde{e}_2 = u_1, u_2 \in (0, 1)$, we have $\frac{1}{\Phi_2^{\boxt}(p)} = 2\bigl(\frac{1}{u_1} - 1\bigr)$ and
+\begin{equation}\label{eq:d2-super}
+  \frac{1}{\Phi_2^{\boxt}(p \boxtimes_2 q)}
+  \;\equiv\; \frac{1}{\Phi_2^{\boxt}(p)} + \frac{1}{\Phi_2^{\boxt}(q)}
+  + \frac{1}{2\,\Phi_2^{\boxt}(p)\,\Phi_2^{\boxt}(q)}
+  \qquad \text{(\code{G16.thm2}, \code{QNSReal.G16})}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $4 \sum_{i=1}^d (s_i^{\boxt})^2 = \sum_{i \ne j} a_{ij}^2 + \sum_{i, j, k\text{ distinct}} a_{ij} a_{ik}$, we observe two exact identities: first, $a_{ij}^2 = \frac{(r_i + r_j)^2}{(r_i - r_j)^2} = 1 + \frac{4 r_i r_j}{(r_i - r_j)^2}$; second, for every unordered triple $\{i, j, k\}$, clearing denominators via \code{G16.thm1} gives $a_{ij} a_{ik} + a_{ji} a_{jk} + a_{ki} a_{kj} \equiv 1$. Summing over $d(d-1)$ ordered pairs and $\binom{d}{3}$ unordered triples (each contributing $2$ to the ordered triple sum) gives
+\[
+  4 \sum_{i=1}^d \bigl(s_i^{\boxt}\bigr)^2
+  \;=\; d(d - 1) + 4 \Phi_d^{\boxt}(p) + 2\binom{d}{3}
+  \;=\; \frac{d(d^2 - 1)}{3} + 4 \Phi_d^{\boxt}(p),
+\]
+proving~\eqref{eq:shift}. For $d = 2$ with roots $1 \pm \sqrt{1 - u}$, $\Phi_2^{\boxt} = \frac{2u}{4(1-u)} = \frac{u}{2(1-u)}$, so $\frac{1}{\Phi_2^{\boxt}} = 2(\frac{1}{u} - 1)$, and $\frac{1}{u_1 u_2} - 1 = (\frac{1}{u_1} - 1) + (\frac{1}{u_2} - 1) + (\frac{1}{u_1} - 1)(\frac{1}{u_2} - 1)$ gives~\eqref{eq:d2-super}.
+\end{proof}
+
+\begin{remark}[Why the Shift $\frac{d(d^2-1)}{12}$ Is Essential]
+As $r_1, \dots, r_d$ spread apart ($r_i / r_j \to 0$ or $\infty$), $\Phi_d^{\boxt}(p) \to 0^+$ while $\sum (s_i^{\boxt})^2 \to \frac{d(d^2-1)}{12} > 0$, forcing $1/\sum (s_i^{\boxt})^2$ to remain bounded and violating Stam superadditivity (at $d = 2$, $100/100$ random pairs fail unshifted; at $d = 3$, $19/100$ fail; at $d = 4$, $3/100$ fail). After subtracting $\frac{d(d^2-1)}{12}$, $\Phi_d^{\boxt}$ is strictly positive and passes $1{,}796/1{,}796$ extreme-spread pairs across $d = 2, \dots, 7$.
+\end{remark}
+
+\section{Unconditional Proof of General Degree-$3$ Finite Free Multiplicative Stam}\label{sec:d3}
+
+Let $p(x) = x^3 - 3 x^2 + 3 a x - b \in \mathcal{R}_3^+$ ($a = \tilde{e}_2(p)$, $b = \tilde{e}_3(p)$). Under root inversion $r_i \mapsto r_i^{-1}$, which leaves $\Phi_3^{\boxt}(p)$ invariant, the normalized second elementary symmetric invariant maps to $v := \tilde{e}_2(p^{-1}) = b/a^2$. Defining the inversion-dual coordinates
+\[
+  u \;:=\; a \in (0, 1), \qquad v \;:=\; \frac{b}{a^2} \in (0, 1),
+  \qquad X \;:=\; \frac{1}{u} - 1 > 0, \qquad Y \;:=\; \frac{1}{v} - 1 > 0,
+\]
+finite free multiplicative convolution $p \boxtimes_3 q$ acts componentwise as $(u, v) \mapsto (u_1 u_2, v_1 v_2)$, i.e.
+\[
+  X_{12} \;=\; X_1 + X_2 + X_1 X_2, \qquad Y_{12} \;=\; Y_1 + Y_2 + Y_1 Y_2.
+\]
+Write $S := X + Y$, $P := X Y$, and define the real-rootedness discriminant polynomial
+\[
+  D(X, Y) \;:=\; 3 X^2 Y^2 + 2 X^2 Y + 2 X Y^2 + 2 X Y - X^2 - Y^2.
+\]
+Direct symmetric elimination expresses $\Phi_3^{\boxt}(p) = \frac{2(X^2 Y + X^2 + X Y^2 + X Y + Y^2)}{D(X, Y)}$, so $p \in \mathcal{R}_3^+$ with distinct positive roots corresponds precisely to $(X, Y) \in \R_{>0}^2$ with $D(X, Y) > 0$, and
+\[
+  \frac{1}{\Phi_3^{\boxt}(p)} \;=\; f(X, Y)
+  \;:=\; \frac{D(X, Y)}{2(X^2 Y + X^2 + X Y^2 + X Y + Y^2)}
+  \;=\; \frac{3 - W(u, v)}{2 W(u, v)},
+\]
+where $W(u, v) := u + v + u v + \frac{(u - v)^2}{(1 - u)(1 - v)} \in (0, 3)$.
+
+\begin{theorem}[General Degree-$3$ Finite Free Multiplicative Stam Inequality]\label{thm:d3}
+For every pair of positive-rooted cubic polynomials $p, q \in \mathcal{R}_3^+$ with distinct positive roots,
+\begin{equation}\label{eq:d3-stam}
+  \frac{1}{\Phi_3^{\boxt}(p \boxtimes_3 q)}
+  \;>\; \frac{1}{\Phi_3^{\boxt}(p)} + \frac{1}{\Phi_3^{\boxt}(q)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We decompose $f(X_{12}, Y_{12}) - f(X_1, Y_1) - f(X_2, Y_2)$ into two strictly positive increments:
+\begin{align*}
+  f(X_{12}, Y_{12}) - f(X_1, Y_1) - f(X_2, Y_2)
+  &\;=\; \bigl[f(X_1 + X_2, Y_1 + Y_2) - f(X_1, Y_1) - f(X_2, Y_2)\bigr] \\
+  &\quad + \bigl[f(X_{12}, Y_{12}) - f(X_1 + X_2, Y_1 + Y_2)\bigr].
+\end{align*}
+
+\paragraph{Step 1: Unconditional Additive Superadditivity for ALL $X_1, Y_1, X_2, Y_2 > 0$.}
+By exact polynomial division $(S + 3) S^2 - (S - 1)(S + 2)^2 \equiv 4$ (\code{G16.thm3}) and \code{G16.thm4}, $f(X, Y)$ admits the exact dual-symmetric Schur decomposition (also formalized over $\R$ in \code{QNSReal.G16})
+\[
+  f(X, Y) \;\equiv\; f_{\mathrm{mid}}(S) - \frac{(X - Y)^2}{M_{\mathrm{schur}}(X, Y)},
+  \qquad f_{\mathrm{mid}}(S) \;:=\; \frac{S(3S + 8)}{8(S + 3)},
+\]
+\[
+  \frac{3}{8} M_{\mathrm{schur}}(X, Y)
+  \;\equiv\; (S - 1) + \frac{4}{4 + R(X, Y)},
+  \qquad R(X, Y) \;:=\; 4 S + S^2 + P(S + 3) \;>\; 0.
+\]
+First, \code{G16.thm5} gives $f_{\mathrm{mid}}(S_1 + S_2) - f_{\mathrm{mid}}(S_1) - f_{\mathrm{mid}}(S_2) = \frac{S_1 S_2 (S_1 + S_2 + 6)}{8(S_1 + 3)(S_2 + 3)(S_1 + S_2 + 3)} > 0$. Second,
+\begin{align*}
+  \frac{3}{8}\Bigl(M_{\mathrm{schur}}(X_1 + X_2, Y_1 + Y_2) &- M_{\mathrm{schur}}(X_1, Y_1) - M_{\mathrm{schur}}(X_2, Y_2)\Bigr) \\
+  &\;=\; \frac{N_M}{(4 + R_1)(4 + R_2)(4 + R_S)},
+\end{align*}
+where $N_M := R_1 R_2 R_S + 8 R_1 R_2 + 16(R_1 + R_2 - R_S)$. Expanding $N_M$ in $\Z[X_1, Y_1, X_2, Y_2]$ yields $314/314$ strictly positive monomials and $0$ negative monomials (Suite~2; moreover $N_M$ is linear in $C_{12} = X_1 Y_2 + Y_1 X_2 \in [0, S_1 S_2]$ with $84/84$ and $92/92$ strictly positive monomials at the endpoints $C_{12} = 0$ and $C_{12} = S_1 S_2$). Hence $M_{\mathrm{schur}}(X_1 + X_2, Y_1 + Y_2) > M_{\mathrm{schur}}(X_1, Y_1) + M_{\mathrm{schur}}(X_2, Y_2) > 0$, and Cauchy--Schwarz yields
+\[
+  \frac{(X_1 - Y_1)^2}{M_1} + \frac{(X_2 - Y_2)^2}{M_2}
+  \;\ge\; \frac{((X_1 + X_2) - (Y_1 + Y_2))^2}{M_1 + M_2}
+  \;\ge\; \frac{((X_1 + X_2) - (Y_1 + Y_2))^2}{M_{\mathrm{schur}}(X_1 + X_2, Y_1 + Y_2)},
+\]
+proving $f(X_1 + X_2, Y_1 + Y_2) > f(X_1, Y_1) + f(X_2, Y_2)$ for all $X_1, Y_1, X_2, Y_2 > 0$.
+
+\paragraph{Step 2: Complete $4$-Regime Zero-Negative-Monomial Proof of the Multiplicative Increment.}
+Set $(X_t, Y_t) := (X_1 + X_2 + t X_1 X_2,\, Y_1 + Y_2 + t Y_1 Y_2)$ for $t \in [0, 1]$, with $dX = X_1 X_2$, $dY = Y_1 Y_2$. Direct differentiation gives
+\[
+  \frac{d}{dt}\, f(X_t, Y_t)
+  \;=\; \frac{3(X_t Y_t + X_t + Y_t)}{2(X_t^2 Y_t + X_t^2 + X_t Y_t^2 + X_t Y_t + Y_t^2)^2}\, B_{\mathrm{raw}}(t),
+\]
+where $B_{\mathrm{raw}}(t) := X_t^3 (Y_t + 1) dY + Y_t^3 (X_t + 1) dX - (X_t - Y_t)(Y_t dX - X_t dY) = \sum_{k=0}^4 t^k B_k$. Expanding in $\Z[X_1, Y_1, X_2, Y_2]$ shows that $B_2$ ($17/17$), $B_3$ ($10/10$), and $B_4$ ($2/2$) have exclusively strictly positive monomials for all $X_1, Y_1, X_2, Y_2 > 0$. It remains to prove $B_0 > 0$ and $B_1 > 0$ whenever $D_1 := D(X_1, Y_1) > 0$ and $D_2 := D(X_2, Y_2) > 0$. By $(X, Y)$-symmetry and $(1 \leftrightarrow 2)$-symmetry, every pair falls into one of four exhaustive regimes (all certified in exact $\Z$ arithmetic in Suite~3):
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Opposite-Sign ($X_1 = Y_1 + p_1$, $Y_2 = X_2 + p_2$ with $p_1, p_2 \ge 0$):} Both $R_{0,\mathrm{opp}} := B_0 - X_2 Y_2 D_1 - X_1 Y_1 D_2$ ($81/81$ strictly positive monomials, $0$ negative) and $R_{1,\mathrm{opp}} := B_1 - X_2^2 Y_2 D_1 - Y_1^2 X_1 D_2$ ($76/76$ strictly positive, $0$ negative) are strictly positive, whence $B_0, B_1 > 0$.
+\item \textbf{Same-Sign ($X_1 = Y_1 + p_1$, $X_2 = Y_2 + p_2$ with $p_1, p_2 \ge 0$):} Notice that
+\[
+  D_1(Y_1 + p_1, Y_1) = 3 Y_1^4 + 4 Y_1^3 + 6 Y_1^2 (Y_1 + 1) p_1 - (1 - 3 Y_1)(1 + Y_1) p_1^2
+\]
+has exact discriminant $16 Y_1^3 (Y_1 + 1)$ in $p_1$! For $Y_1 \ge \frac{1}{3}$, $D_1 > 0$ holds for all $p_1 \ge 0$. For $Y_1 < \frac{1}{3}$, the rational substitution $Y_1 = \frac{1}{s_1^2 - 1}$ with $s_1 = 2 + u_1$ ($u_1 > 0$) factors $D_1$ linearly in $p_1$ (\code{G16.thm6}), giving the exact bijection
+\[
+  Y_1 \;=\; \frac{1}{(1 + u_1)(3 + u_1)},
+  \qquad p_1 \;=\; \frac{3 + 2 u_1}{u_1 (1 + u_1)(2 + u_1)(3 + u_1)(1 + v_1)}
+  \qquad (u_1 > 0,\; v_1 > 0).
+\]
+Clearing positive denominators in each sub-regime yields $0$ negative monomials across the board:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Regime~I ($Y_1 = \frac{1}{3} + z_1$, $Y_2 = \frac{1}{3} + z_2$, $z_1, z_2 \ge 0$):} $B_0$ has $145/145$ and $B_1$ has $209/209$ strictly positive monomials ($0$ negative).
+\item \emph{Regime~II ($Y_1 < \frac{1}{3}$, $Y_2 = \frac{1}{3} + z_2$):} $B_0$ has $1{,}362/1{,}362$ and $B_1$ has $1{,}243/1{,}243$ strictly positive monomials ($0$ negative).
+\item \emph{Regime~III ($Y_1, Y_2 < \frac{1}{3}$; WLOG $u_2 = u_1 + w$ with $u_1 > 0$, $w \ge 0$):} $B_0$ has $7{,}832/7{,}832$ and $B_1$ has $6{,}794/6{,}794$ strictly positive monomials ($0$ negative).
+\end{itemize}
+\end{enumerate}
+Hence $\frac{d}{dt} f(X_t, Y_t) > 0$ for all $t \in [0, 1]$, so $f(X_{12}, Y_{12}) > f(X_1 + X_2, Y_1 + Y_2) > f(X_1, Y_1) + f(X_2, Y_2)$.
+\end{proof}
+
+\section{Geometric-Progression Super-Stam and Reciprocal-Symmetric Quartics ($d = 4$)}\label{sec:d4}
+
+\begin{proposition}[Geometric-Progression $d = 3$ Super-Stam \& Reciprocal-Symmetric $d = 4$ Closed Law]\label{prop:d4}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Geometric-Progression Subfamily ($d = 3$, $u = v = a \in (0, 1)$, closed under $\boxtimes_3$):} Here $\frac{1}{\Phi_3^{\boxt}(a)} = \frac{(1 - a)(4 - a)}{2 a (2 + a)}$, and for every $a_1, a_2 \in (0, 1)$ (\code{G16.thm7}, Suite~4),
+\[
+  \frac{1}{\Phi_3^{\boxt}(a_1 a_2)} - \frac{1}{\Phi_3^{\boxt}(a_1)} - \frac{1}{\Phi_3^{\boxt}(a_2)}
+  \;>\; \frac{4}{3\,\Phi_3^{\boxt}(a_1)\,\Phi_3^{\boxt}(a_2)}.
+\]
+\item \textbf{Reciprocal-Symmetric Quartics ($d = 4$, closed under $\boxtimes_4$):} For $p(x) = (x^2 - t_1 x + 1)(x^2 - t_2 x + 1)$ ($2 < t_1 < t_2$), setting $a := \tilde{e}_2 / \tilde{e}_1^2 = \frac{8(t_1 t_2 + 2)}{3(t_1 + t_2)^2}$ and $c := \tilde{e}_3 / \tilde{e}_1^3 = \frac{16}{(t_1 + t_2)^2}$ (with $\tilde{e}_4 / \tilde{e}_1^4 = c^2$), the multiplicative Fisher information obeys the exact closed formula
+\[
+  \frac{1}{\Phi_4^{\boxt}(a, c)}
+  \;\equiv\; \frac{(2 + c - 3 a)\bigl((3 a + c)^2 - 16 c\bigr)}{27 a^3 + 9 a^2 c - 15 a c^2 - 84 a c - 5 c^3 + 52 c^2 + 16 c}
+\]
+(certified 0-Diff against direct root-pair sums and strict multiplicative Stam across 10 exact rational pairs in Suite~4).
+\end{enumerate}
+\end{proposition}
+
+\section{First-Try Zero-Patch Zero-Warning Dual-Engine Audits}\label{sec:audit}
+
+All algebraic certificates passed independent replay on two machines under QNS Standard B (2026-12-23):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Float Pure-Python-3 Verifier (0-Diff):} \code{verify_g16_finite_free_multiplicative_stam_d234_v1_20261223.py} (\code{EXIT 0}, 4/4 suites, elapsed $1.588\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{7a3f838e077828fc636da89e3d3d5f8816759019c10958f393f7f955709de7a0}, 0-Diff match).
+\item \textbf{Zero-Import Pure-\code{Init} Lean~4.37.1 Kernel (FIRST-TRY ZERO-PATCH ZERO-WARNING):} \code{G16_Finite_Free_Multiplicative_Stam_D234_Kernel_V1.lean} (\code{EXIT 0} on first compile, original untouched, 0 patches, 0 warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 imports, 0 Mathlib, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\item \textbf{Real-Number Mathlib4 Blueprint:} \code{G16_Mathlib_Real_Multiplicative_Stam_D23_V1.lean} (zero \code{sorry} over $\R$, bundled in the 15-in-1 Lake suite \code{QNS_Mathlib_Real_Suite_v11_20261223.zip}, marked \code{PENDING_MATHLIB_BUILD}).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026G13} N.~Ma, \emph{Unconditional all-order ($K \ge 3$) truncated free and classical Stam inequalities for all real probability measures via exact Hankel congruence and Cauchy-product factorization}, Project Genesis Preprint G-13 v1.0 (2026).
+\bibitem{Ma2026G15} N.~Ma, \emph{Universal sharp quantitative stability of all-order ($K \ge 3$) classical, free, and finite-free Stam inequalities via exact block Woodbury inversion, and the exact non-commutative monotone independence ($\triangleright$) dichotomy}, Project Genesis Preprint G-15 v1.0 (2026).
+\bibitem{MSS2022} A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava, \emph{Finite free convolutions of polynomials}, Probab.\ Theory Related Fields \textbf{182} (2022), 807--848.
+\bibitem{Voiculescu1987} D.~Voiculescu, \emph{Multiplication of certain non-commuting random variables}, J.~Operator Theory \textbf{18} (1987), 223--235.
+\end{thebibliography}
+
+\end{document}

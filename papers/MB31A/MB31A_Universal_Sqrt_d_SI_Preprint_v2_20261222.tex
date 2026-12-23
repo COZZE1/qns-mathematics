@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\DeclareUrlCommand\code{\def\UrlFont{\footnotesize\ttfamily}}
+\emergencystretch=1.5em
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\SLC}{\mathrm{SLC}}
+\newcommand{\Lma}{\mathrm{L}}
+\newcommand{\Hess}{\nabla^2}
+
+\title{\textbf{Closing the $\sqrt{d}$ vs.\ $d$ Exponent Gap: Universal $O(\sqrt{d})$ Spectral Independence and Sub-Exponential Glauber Mixing for Completely Non-Symmetric Lorentzian and Strongly Log-Concave Distributions}}
+
+\author{Nanjie Ma\thanks{Independent Researcher (Quantum Narrative School). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely close the $\Omega(\sqrt{d})$ versus $O(d)$ spectral-independence exponent gap between our companion studies M-B29 and M-B30 for \emph{completely non-symmetric} multiaffine Lorentzian ($\Lma_d^{N,\mathrm{ma}}$) and strongly log-concave ($\SLC_N$) probability distributions under arbitrary positive external fields $u \in \R_{>0}^N$ and arbitrary ambient dimension $N$. Specifically, for every $d \ge 2$, every $N \ge d$, and every $f \in \Lma_d^{N,\mathrm{ma}}$ (respectively, every $g \in \SLC_N$), the pairwise influence matrix $I_\mu = D^{-1}\Sigma - I$ satisfies
+\[
+  \lambda_{\max}(I_{\mu_{f,u}}) \;\le\; \sqrt{2(d - 2)} + 3,
+  \qquad\qquad
+  \lambda_{\max}(I_{\mu_{g,u}}) \;\le\; \sqrt{2\,\E_{\mu_{g,u}}[|S|]} + 3 \;\le\; \sqrt{2N} + 3.
+\]
+This matches the $\Omega(\sqrt{d})$ and $\Omega(\sqrt{N})$ symmetric lower bounds of M-B29 up to a universal constant factor ($\approx 3.1$ for $\SLC_N$ and $\approx 6.2$ for $\Lma_d^{N,\mathrm{ma}}$), strictly improves upon M-B30's linear leading slope $(3 - 2\sqrt{2})d$ for every $d \ge 100$, and upgrades single-site Glauber dynamics mixing for completely non-symmetric $\SLC_N$ from trivial exponential $\exp(O(N))$ to sub-exponential $\exp(O(\sqrt{N}\log N))$ (and from $N^{O(d)}$ to $N^{O(\sqrt{d})}$ for degree-$d$ $\SLC_N$). Our proof consists of three elementary, zero-calculus steps: (1) an exact rank-1 tail-covariance upper envelope $\Sigma_{ij} \le (\alpha - 1)q_i q_j$ from the $\alpha$-approximate Rayleigh inequality of M-B25; (2) a universal rank-1 PSD sign-splitting spectral lemma $\lambda_{\max}(R) \le 2 + \|u\|_2^2$ (sharp at $u = 0$); and (3) optimal variational threshold-averaging with the globally optimal density $\mathrm{d}\nu(\theta) \propto \theta^{-2}\,\mathrm{d}\theta$ on $[\theta_1, \frac{1}{2}]$. All algebraic identities, PSD certificates, and asymmetric benchmarks are machine-verified under dual-engine audit: a standalone zero-float Python~3 verifier (\texttt{EXIT 0}, 4/4 suites, 0-Diff) and a zero-import pure-\texttt{Init} Lean~4.37.1 formal kernel (7/7 public theorems, 0 Mathlib, 0 warnings, 0 \texttt{sorryAx}, 0 \texttt{Lean.ofReduceBool}).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Lorentzian polynomials; strongly log-concave distributions; spectral independence; Glauber dynamics; negative dependence; Lean~4 formalization.\\
+\noindent\textbf{MSC 2020:} 60C05, 68W20, 05B35, 15A45, 60J10.
+
+\section{Introduction}
+
+Let $f(x_1,\dots,x_N) = \sum_{S \subseteq [N]} c_S \prod_{i \in S} x_i$ be a multiaffine polynomial with nonnegative coefficients. Under an arbitrary positive external field $u \in \R_{>0}^N$, $f$ induces a probability distribution $\mu = \mu_{f,u}$ on $2^{[N]}$ via $\mu(S) \propto c_S \prod_{i \in S} u_i$. We say $f \in \SLC_N$ is \emph{strongly log-concave}~\cite{Gurvits2009,AnariLGO2024} if every partial derivative $\partial^T f$ is log-concave on $\R_{>0}^N$, and $f \in \Lma_d^{N,\mathrm{ma}}$ is \emph{homogeneous multiaffine Lorentzian of degree $d$}~\cite{BrandenHuh2020} if $f$ is homogeneous of degree $d$ and strongly log-concave.
+
+Let $p_i := \Prob_\mu(i \in S)$, $q_i := 1 - p_i$, $P := \diag(p_i)$, $D := \diag(p_i q_i)$, and $\Sigma_{ij} := \Cov_\mu(\mathbf{1}_{i \in S}, \mathbf{1}_{j \in S})$. Assuming without loss of generality that $0 < p_i < 1$ for all $i \in [N]$ (since deterministic coordinates contribute zero rows/columns), the \emph{pairwise influence matrix} of Anari--Liu--Oveis Gharan~\cite{AnariLiuOveisGharan2020} is
+\[
+  I_\mu \;:=\; D^{-1}\Sigma - I \;=\; D^{-1/2}(R - I)D^{1/2},
+  \qquad R \;:=\; D^{-1/2}\Sigma D^{-1/2},
+\]
+where $R \succeq 0$ is the symmetric positive semidefinite Pearson correlation matrix ($R_{ii} = 1$). Since $I_\mu$ is similar to $R - I$, we have $\lambda_{\max}(I_\mu) = \lambda_{\max}(R) - 1$.
+
+While real-stable (Rayleigh) distributions satisfy $I_\mu \preceq 0$ ($\lambda_{\max}(I_\mu) \le 0$) and dual-stable distributions satisfy $\lambda_{\max}(I_\mu) \le 1$, general Lorentzian and strongly log-concave distributions exhibit unbounded positive correlations as $d$ grows. In our companion papers:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{M-B29} constructed explicit $S_k$-symmetric witnesses $H_{d,k,m} \in \Lma_d^{N,\mathrm{ma}}$ and $g_k(x) = \sum_{r=0}^k (k-r)! e_r(x) \in \SLC_k$ achieving $\lambda_{\max}(I_\mu) = \Omega(\sqrt{d})$ (asymptotically $\approx 0.227\sqrt{d}$ on $\Lma_d^{N,\mathrm{ma}}$ and $\approx 0.454\sqrt{k}$ on $\SLC_k$), and proved that all $S_N$-symmetric $\SLC_N$ polynomials obey $\lambda_{\max}(I_\mu) = O(\sqrt{N})$.
+  \item \textbf{M-B30} established the first completely non-symmetric, dimension-free universal bound on $\Lma_d^{N,\mathrm{ma}}$: $\lambda_{\max}(I_\mu) \le (3 - 2\sqrt{2})d + O(1)$ (and $O(N)$ on $\SLC_N$), leaving an exponential-in-$\sqrt{d}$ vs.\ exponential-in-$d$ gap between the $\Omega(\sqrt{d})$ lower bound and $O(d)$ upper bound for general non-symmetric distributions.
+\end{itemize}
+
+\subsection{Main Results}
+
+We close this exponent gap completely, proving that the symmetric $\Theta(\sqrt{d})$ law is in fact the \emph{universal} ceiling across all completely non-symmetric Lorentzian and strongly log-concave distributions.
+
+\begin{theorem}[Exact Tail-Covariance and Rank-1 Pearson Domination]\label{thm:tail}
+Let $\mu$ be any distribution on $2^{[N]}$ satisfying the $\alpha$-approximate Rayleigh inequality $\Prob(00)\Prob(11) \le \alpha\,\Prob(10)\Prob(01)$ for every pair $i \neq j$ with $\alpha \ge 1$. Then for all $i \neq j$,
+\begin{equation}\label{eq:tail_cov}
+  \Sigma_{ij} \;\le\; (\alpha - 1)\, q_i q_j,
+  \qquad\qquad
+  R_{ij} \;\le\; (\alpha - 1)\,\sqrt{\frac{q_i}{p_i}}\,\sqrt{\frac{q_j}{p_j}}.
+\end{equation}
+In particular, \eqref{eq:tail_cov} holds with $\alpha = 2 - \frac{2}{d}$ on $\Lma_d^{N,\mathrm{ma}}$ ($d \ge 2$) and with $\alpha = 2$ on $\SLC_N$.
+\end{theorem}
+
+\begin{theorem}[Universal Rank-1 PSD Sign-Splitting Spectral Lemma]\label{thm:psd_split}
+Let $R \in \R^{m \times m}$ be any symmetric positive semidefinite matrix ($R \succeq 0$) with $R_{ii} = 1$ for all $i \in [m]$ and $R_{ij} \le u_i u_j$ for all $i \neq j$, where $u = (u_1,\dots,u_m) \in \R_{\ge 0}^m$. Then
+\begin{equation}\label{eq:psd_split}
+  \lambda_{\max}(R) \;\le\; 2 + \|u\|_2^2.
+\end{equation}
+Moreover, \eqref{eq:psd_split} is sharp at $u = 0$, attained by $R = \bigl(\begin{smallmatrix}1 & -1\\ -1 & 1\end{smallmatrix}\bigr)$ with $\lambda_{\max}(R) = 2$.
+\end{theorem}
+
+\begin{theorem}[Universal $O(\sqrt{d})$ Spectral Independence for Non-Symmetric $\Lma_d^{N,\mathrm{ma}}$ and $\SLC_N$]\label{thm:main}
+Let $\mu$ be any distribution on $2^{[N]}$ satisfying $\Sigma \preceq P$ and the $\alpha$-approximate Rayleigh inequality ($\alpha \ge 1$), and let $\bar{d} := \E_\mu[|S|] = \sum_{i=1}^N p_i$ and $c := (\alpha - 1)\bar{d}$. Then
+\begin{equation}\label{eq:general_sqrt}
+  \lambda_{\max}(I_\mu) \;\le\; \sqrt{2c} + 3.
+\end{equation}
+Specializing to multiaffine Lorentzian and strongly log-concave distributions under arbitrary positive external fields $u \in \R_{>0}^N$ and arbitrary ambient dimension $N$:
+\begin{align}
+  \lambda_{\max}(I_{\mu_{f,u}}) &\;\le\; \sqrt{2(d - 2)} + 3
+  \qquad (\forall\, d \ge 2,\;\forall\, N \ge d,\;\forall\, f \in \Lma_d^{N,\mathrm{ma}}), \label{eq:L_bound} \\
+  \lambda_{\max}(I_{\mu_{g,u}}) &\;\le\; \sqrt{2\,\E_{\mu_{g,u}}[|S|]} + 3 \;\le\; \sqrt{2N} + 3
+  \qquad (\forall\, N \ge 2,\;\forall\, g \in \SLC_N). \label{eq:SLC_bound}
+\end{align}
+\end{theorem}
+
+\begin{corollary}[Sub-Exponential Glauber Mixing for Non-Symmetric $\SLC_N$]\label{cor:mixing}
+Because $\Lma_d^{N,\mathrm{ma}}$ and $\SLC_N$ are closed under arbitrary pinings and positive external fields, Theorem~\ref{thm:main} holds hereditarily under all conditionings: after fixing a subset of variables, the remaining conditional distribution on $k$ unpinned variables (or residual degree $k$) is $(\sqrt{2k} + 3)$-spectrally independent. By the local-to-global spectral independence framework~\cite{AnariLiuOveisGharan2020,ChenLiuVigoda2021}, where the harmonic product $\sum_{k=1}^d \eta_k / k = \sum_{k=1}^d (\sqrt{2k}+3)/k = 2\sqrt{2d} + 3\ln d + O(1)$ governs contraction, single-site Glauber dynamics mixes in $N^{O(\sqrt{d})}$ time on arbitrary non-symmetric degree-$d$ $\SLC_N$ distributions (exponentially faster in $d$ than M-B30's $N^{O(d)}$) and in sub-exponential $\exp(O(\sqrt{N}\log N))$ time on general non-symmetric $\SLC_N$.
+\end{corollary}
+
+\section{Proofs of Theorems~\ref{thm:tail}, \ref{thm:psd_split}, and \ref{thm:main}}
+
+\subsection{Step 1: Exact Tail-Covariance Domination}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Fix distinct $i, j \in [N]$ and write the $2\times 2$ joint marginal probabilities as
+\[
+  a = \Prob(i \notin S, j \notin S), \quad
+  b = \Prob(i \in S, j \notin S), \quad
+  c = \Prob(i \notin S, j \in S), \quad
+  e = \Prob(i \in S, j \in S),
+\]
+so $a, b, c, e \ge 0$, $a + b + c + e = 1$, $q_i = 1 - p_i = a + c$, and $q_j = 1 - p_j = a + b$. By the $\alpha$-approximate Rayleigh hypothesis $ae \le \alpha bc$ (proved for $\Lma_d^{N,\mathrm{ma}}$ with $\alpha = 2 - \frac{2}{d}$ and for $\SLC_N$ with $\alpha = 2$ in M-B25~\cite{BrandenHuh2020}):
+\[
+  \Sigma_{ij} = e - (b + e)(c + e) = ae - bc \;\le\; (\alpha - 1)bc \;\le\; (\alpha - 1)(a + c)(a + b) = (\alpha - 1)q_i q_j
+\]
+(formalized over $\Z$ in \texttt{MB31A.thm1}). Dividing both sides by $\sqrt{p_i q_i p_j q_j} > 0$ gives $R_{ij} \le (\alpha - 1)\sqrt{q_i/p_i}\sqrt{q_j/p_j}$.
+\end{proof}
+
+\subsection{Step 2: Universal Rank-1 PSD Sign-Splitting Lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:psd_split}]
+Let $v \in \R^m$ be any unit vector ($\|v\|_2 = 1$). Decompose $v = v_+ - v_-$ into nonnegative vectors with disjoint supports $S_+ := \{i : v_i > 0\}$ and $S_- := \{i : v_i < 0\}$, and set $t := \|v_+\|_2^2 \in [0, 1]$ so $\|v_-\|_2^2 = 1 - t$. Because $R \succeq 0$, the induced seminorm $\|x\|_R := \sqrt{x^\top R x}$ satisfies the triangle inequality:
+\begin{equation}\label{eq:tri}
+  v^\top R v = \|v_+ - v_-\|_R^2 \;\le\; \bigl(\|v_+\|_R + \|v_-\|_R\bigr)^2.
+\end{equation}
+On $S_+$, every product $v_i v_j$ is nonnegative, so $R_{ij} \le u_i u_j$ ($i \neq j$) and $R_{ii} = 1$ give
+\[
+  \|v_+\|_R^2
+  = \sum_{i \in S_+} v_i^2 + \sum_{\substack{i, j \in S_+ \\ i \neq j}} v_i v_j R_{ij}
+  \;\le\; \|v_+\|_2^2 + \Bigl(\sum_{i \in S_+} v_i u_i\Bigr)^2
+  \;\le\; t\bigl(1 + \|u_{S_+}\|_2^2\bigr),
+\]
+where the last step applies Cauchy--Schwarz (formalized for arbitrary support lists in \texttt{MB31A.thm3}). Analogously, $\|v_-\|_R^2 \le (1-t)(1 + \|u_{S_-}\|_2^2)$. Put $A := 1 + \|u_{S_+}\|_2^2$ and $B := 1 + \|u_{S_-}\|_2^2$; since $S_+ \cap S_- = \emptyset$, we have $A + B \le 2 + \|u\|_2^2$. Substituting into \eqref{eq:tri} and applying Cauchy--Schwarz once more (formalized in \texttt{MB31A.thm2}) gives
+\[
+  v^\top R v \;\le\; \bigl(\sqrt{tA} + \sqrt{(1-t)B}\bigr)^2 \;\le\; (t + (1-t))(A + B) \;\le\; 2 + \|u\|_2^2.
+\]
+Taking the supremum over $\|v\|_2 = 1$ proves \eqref{eq:psd_split}. At $u = 0$, $R = \bigl(\begin{smallmatrix}1 & -1\\ -1 & 1\end{smallmatrix}\bigr) \succeq 0$ has $R_{12} = -1 \le 0$ and $\lambda_{\max}(R) = 2 = 2 + \|u\|_2^2$.
+\end{proof}
+
+\subsection{Step 3: Optimal Variational Threshold-Averaging}
+
+\begin{lemma}[Block Spectral Subadditivity for PSD Matrices]\label{lem:block}
+If $R \succeq 0$ is partitioned as $R = \bigl(\begin{smallmatrix}R_{LL} & R_{LH}\\ R_{HL} & R_{HH}\end{smallmatrix}\bigr)$, then $\lambda_{\max}(R) \le \lambda_{\max}(R_{LL}) + \lambda_{\max}(R_{HH})$.
+\end{lemma}
+
+\begin{proof}
+For any unit vector $v = (v_L, v_H)$, the triangle inequality in $\|\cdot\|_R$ and Cauchy--Schwarz yield
+$v^\top R v \le (\|v_L\|_R + \|v_H\|_R)^2 \le (\sqrt{\lambda_{\max}(R_{LL})}\|v_L\|_2 + \sqrt{\lambda_{\max}(R_{HH})}\|v_H\|_2)^2 \le \lambda_{\max}(R_{LL}) + \lambda_{\max}(R_{HH})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For any threshold $\theta \in (0, \frac{1}{2}]$, partition $[N] = L_\theta \sqcup H_\theta$ where $L_\theta := \{i : q_i \ge \theta\}$ and $H_\theta := \{i : q_i < \theta\}$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Light block $L_\theta$:} For every $i \in L_\theta$, $q_i \ge \theta \implies p_i \le \frac{1}{\theta} p_i q_i = \frac{1}{\theta} D_{ii}$. Since $\Sigma \preceq P$ (for any strongly log-concave $f$, $\Hess\log f(x) \preceq 0 \implies \diag(x)(\Hess\log f(x))\diag(x) = \Sigma - P \preceq 0$), restricting to $L_\theta$ gives $\Sigma_{L_\theta} \preceq P_{L_\theta} \preceq \frac{1}{\theta} D_{L_\theta}$, hence $\lambda_{\max}(R_{L_\theta}) \le \frac{1}{\theta}$.
+  \item \textbf{Heavy block $H_\theta$:} By Theorem~\ref{thm:tail}, $R_{ij} \le u_i u_j$ ($i \neq j$) with $u_i := \sqrt{(\alpha - 1)q_i / p_i}$. Applying Theorem~\ref{thm:psd_split} to the principal submatrix $R_{H_\theta}$ yields
+  \[
+    \lambda_{\max}(R_{H_\theta})
+    \;\le\; 2 + (\alpha - 1)\sum_{i \in H_\theta} \frac{q_i}{p_i}
+    \;=\; 2 + (\alpha - 1)\sum_{i=1}^N p_i\,\frac{q_i}{(1 - q_i)^2}\,\mathbf{1}_{\{q_i < \theta\}}.
+  \]
+\end{itemize}
+By Lemma~\ref{lem:block}, for \emph{every} $\theta \in (0, \frac{1}{2}]$,
+\begin{equation}\label{eq:pointwise_theta}
+  \lambda_{\max}(R) \;\le\; \frac{1}{\theta} + 2 + (\alpha - 1)\sum_{i=1}^N p_i\,\frac{q_i}{(1 - q_i)^2}\,\mathbf{1}_{\{q_i < \theta\}}.
+\end{equation}
+
+\textbf{Case 1: $c \le \frac{1}{2}$.} Setting $\theta = \frac{1}{2}$ deterministically in \eqref{eq:pointwise_theta}, every $i \in H_{1/2}$ has $q_i < \frac{1}{2} \implies \frac{q_i}{(1-q_i)^2} < 2$. Hence $\lambda_{\max}(I_\mu) = \lambda_{\max}(R) - 1 \le 2 + 2 + 2c - 1 = 3 + 2c \le 3 + \sqrt{2c}$ since $2c \le \sqrt{2c}$ whenever $0 \le c \le \frac{1}{2}$.
+
+\textbf{Case 2: $c > \frac{1}{2}$.} Fix any $\theta_1 \in (0, \frac{1}{2})$ and average \eqref{eq:pointwise_theta} over $\theta \in [\theta_1, \frac{1}{2}]$ against the probability measure $\mathrm{d}\nu(\theta) := \frac{\theta^{-2}\,\mathrm{d}\theta}{1/\theta_1 - 2}$:
+\begin{itemize}[leftmargin=1.5em]
+  \item The inverse-threshold expectation is
+  \[
+    \E_\nu\bigl[\theta^{-1}\bigr]
+    = \frac{\int_{\theta_1}^{1/2} \theta^{-3}\,\mathrm{d}\theta}{1/\theta_1 - 2}
+    = \frac{\frac{1}{2}(1/\theta_1^2 - 4)}{1/\theta_1 - 2}
+    = \frac{1}{2\theta_1} + 1.
+  \]
+  \item The survival function $S(q) := \Prob_\nu(\theta > q)$ equals $1$ for $0 \le q \le \theta_1$, $\frac{1/q - 2}{1/\theta_1 - 2}$ for $\theta_1 \le q \le \frac{1}{2}$, and $0$ for $q \ge \frac{1}{2}$.
+\end{itemize}
+We claim that $h(q) := \frac{q}{(1-q)^2}\,S(q) \le \frac{\theta_1}{(1-\theta_1)^2}$ for all $q \in [0, 1]$. This follows without calculus from two exact polynomial identities (formalized over $\Z$ in \texttt{MB31A.thm4} and \texttt{MB31A.thm5}):
+\begin{align*}
+  0 \le q \le \theta_1:\quad
+  &\frac{\theta_1}{(1-\theta_1)^2} - \frac{q}{(1-q)^2}
+  = \frac{(\theta_1 - q)(1 - q\theta_1)}{(1-\theta_1)^2(1-q)^2} \;\ge\; 0, \\
+  \theta_1 \le q \le \frac{1}{2}:\quad
+  &\frac{\theta_1}{(1-\theta_1)^2} - \frac{q}{(1-q)^2}\cdot\frac{1/q - 2}{1/\theta_1 - 2}
+  = \frac{\theta_1}{1 - 2\theta_1}\cdot\frac{(q - \theta_1)\bigl(q(1-\theta_1) + \theta_1(1-q)\bigr)}{(1-\theta_1)^2(1-q)^2} \;\ge\; 0.
+\end{align*}
+Substituting both bounds into the $\nu$-expectation of \eqref{eq:pointwise_theta} and using $\sum_{i=1}^N p_i = \bar{d}$ gives
+\[
+  \lambda_{\max}(I_\mu) = \lambda_{\max}(R) - 1
+  \;\le\; \frac{1}{2\theta_1} + 2 + c\,\frac{\theta_1}{(1 - \theta_1)^2}.
+\]
+Because $c > \frac{1}{2}$, we have $s := \sqrt{2c} > 1$, so $\theta_1 := \frac{1}{s + 1} \in (0, \frac{1}{2})$ is admissible. With $1 - \theta_1 = \frac{s}{s + 1}$ and $c = s^2/2$ (formalized in \texttt{MB31A.thm6}), both terms match identically:
+\[
+  \frac{1}{2\theta_1} = \frac{s + 1}{2},
+  \qquad
+  c\,\frac{\theta_1}{(1 - \theta_1)^2} = \frac{s^2}{2}\cdot\frac{s + 1}{s^2} = \frac{s + 1}{2},
+\]
+and summing gives $\lambda_{\max}(I_\mu) \le (s + 1) + 2 = \sqrt{2c} + 3$.
+
+Finally, on $\Lma_d^{N,\mathrm{ma}}$ ($d \ge 2$), $\alpha = 2 - \frac{2}{d}$ and $\bar{d} = d$ give $c = (\alpha - 1)\bar{d} = d - 2$, yielding \eqref{eq:L_bound}; on $\SLC_N$, $\alpha = 2$ gives $c = \E_\mu[|S|] \le N$, yielding \eqref{eq:SLC_bound}.
+\end{proof}
+
+\begin{remark}[Global Variational Optimality of $\mathrm{d}\nu(\theta) \propto \theta^{-2}\,\mathrm{d}\theta$]
+In the asymptotic regime $c \to \infty$ (where $q \to 0$ so $q/(1-q)^2 \sim q$), minimizing $\E_\nu[\theta^{-1}] + c\sup_{q>0}[q S(q)]$ over all probability measures $\nu$ on $(0, \infty)$ subject to $M := \sup_{q>0}[q S(q)]$ requires choosing $S(q)$ as large as possible in $\E_\nu[\theta^{-1}] = \theta_1^{-1} - \int_{\theta_1}^\infty S(q)q^{-2}\,dq$, namely $S^*(q) = \min(1, M/q)$. Thus $\mathrm{d}\nu^*(\theta) = M\theta^{-2}\,\mathrm{d}\theta$ on $[M, \infty)$ is the \emph{unique} globally optimal variational measure, achieving $\min_M (\frac{1}{2M} + cM) = \sqrt{2c}$.
+\end{remark}
+
+\section{Crossover Analysis, Benchmarks, and Dual-Engine Machine Audit}\label{sec:audit}
+
+In M-B30, the universal non-symmetric linear bound had leading slope $(3 - 2\sqrt{2})d \approx 0.17157\,d$ (certified over $\Z$ via $2828^2 < 8 \cdot 1000^2 < 2829^2$, i.e.\ $\frac{171}{1000} < 3 - 2\sqrt{2} < \frac{172}{1000}$). Theorem~\ref{thm:main} strictly beats M-B30's linear leading term for every $d \ge 100$ (for example, at $d = 2k^2 + 2$, $\sqrt{2(d-2)} + 3 = 2k + 3 < \frac{171}{1000}d$ for all $k \ge 7$; formalized in \texttt{MB31A.thm7}).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact integer crossover between M-B31A ($\sqrt{2(d-2)}+3$) and M-B30 linear leading slope $(3-2\sqrt{2})d$ at $d = 2k^2 + 2$ (certified in Suites~3--4).}
+\label{tab:mb31a}
+\footnotesize
+\begin{tabular}{@{}rrrrcl@{}}
+\toprule
+$d = 2k^2+2$ & $k$ & M-B31A ($2k+3$) & M-B30 ($\ge 0.171\,d$) & Beats M-B30? & Notes / Certified Witness \\
+\midrule
+$4$ & $1$ & $5$ & $0.684$ & No & $H_{4,3,3}$ asym.\ field ($\bar d = 4$) \\
+$10$ & $2$ & $7$ & $1.710$ & No & --- \\
+$20$ & $3$ & $9$ & $3.420$ & No & --- \\
+$52$ & $5$ & $13$ & $8.892$ & No & --- \\
+$100$ & $7$ & $17$ & $17.100$ & \textbf{Yes} & First exact crossover \\
+$202$ & $10$ & $23$ & $34.542$ & \textbf{Yes} & $1.50\times$ tighter \\
+$5002$ & $50$ & $103$ & $855.342$ & \textbf{Yes} & $8.30\times$ tighter \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All algebraic steps, exact rational PSD certificates (including the sharp $u=0$ extremal witness and an $8\times 8$ Pythagorean Gram matrix), and completely non-symmetric external-field witnesses ($H_{3,3,2}$ in $\Lma_3^{5,\mathrm{ma}}$, $H_{4,3,3}$ in $\Lma_4^{6,\mathrm{ma}}$, and $g_5$ in $\SLC_5$) are independently machine-audited (December 22, 2026):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Pure-Python-3 Zero-Float Verifier} (\code{verify_mb31a_universal_sqrt_d_si_v1_20261222.py}, SHA-256 \code{c740665b...835e70}): 100\% Python~3 stdlib over exact \texttt{int} and \texttt{fractions.Fraction}. Independent replay: \texttt{EXIT 0}, 4/4 suites passed, 0-Diff \code{canonical_payload_sha256} = \code{def072d738fb9df40aef536047beba6462f9385092cb6f9d59c39f9d1534110f}.
+  \item \textbf{Zero-Import Pure-\texttt{Init} Lean~4.37.1 Kernel} (\code{MB31A_Universal_Sqrt_d_SI_Kernel_V2.lean}, SHA-256 \code{753b54cc...1d36743}): 0 imports, 0 Mathlib. Independent replay: \texttt{EXIT 0}, \textbf{7/7 public theorems} (standard axioms only), 0 warnings, 0 \texttt{sorryAx}, 0 \texttt{Lean.ofReduceBool}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{AnariLiuOveisGharan2020} N.~Anari, K.~Liu, and S.~Oveis Gharan, \emph{Spectral independence in high-dimensional expanders and applications to the hardcore model}, FOCS 2020 / SIAM J.\ Comput.\ (2024).
+\bibitem{AnariLGO2024} N.~Anari, K.~Liu, S.~Oveis Gharan, and C.~Vinzant, \emph{Log-concave polynomials II: High-dimensional walks and an FPRAS for counting bases of a matroid}, Ann.\ of Math.\ \textbf{199} (2024), 259--299.
+\bibitem{BrandenHuh2020} P.~Br\"and\'en and J.~Huh, \emph{Lorentzian polynomials}, Ann.\ of Math.\ \textbf{192} (2020), 821--891.
+\bibitem{ChenLiuVigoda2021} Z.~Chen, K.~Liu, and E.~Vigoda, \emph{Optimal mixing of Glauber dynamics: Entropy factorization via high-dimensional expansion}, STOC 2021.
+\bibitem{Gurvits2009} L.~Gurvits, \emph{On multivariate Newton-like inequalities}, Advances in Combinatorial Mathematics, Springer, 2009, 61--78.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\SLC}{\mathrm{SLC}}
+\newcommand{\DSLC}{\mathrm{DSLC}}
+\newcommand{\IKMB}{\mathcal{I}^{\mathrm{KMB}}}
+\newcommand{\ISLD}{\mathcal{I}^{\mathrm{SLD}}}
+\newcommand{\IGM}{\mathcal{I}^{\mathrm{GM}}}
+\newcommand{\boxthree}{\boxplus_3}
+
+\title{\textbf{Non-Commutative and Quantum Lorentzian Geometry:\\
+Universal $\frac{1}{2}$ Quantum POVM Fisher Cap, Exact Factor-of-2 Free-Fermion\\
+KMB-vs-SLD Compression ($\frac{1}{4}$ vs.\ $\frac{1}{2}$), $\DSLC_k$ Quantum Birth--Death\\
+$\frac{1}{2k}$ Decoherence Floor, and One-Line SOS Proof of Degree-3 Finite Free Stam}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 23, 2026 \quad (Series II Preprint M-C3 V2.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We lift the quantitative Lorentzian and dual-stable theory (\textbf{M-B18}--\textbf{M-B36}, \textbf{M-C2}) into the non-commutative and quantum domain, proving four exact operator-algebraic theorems:
+(1) \emph{Universal $\frac{1}{2}$ Non-Commuting Quantum POVM Fisher Cap:} For every $d \ge 2$, $N \ge 2$, arbitrary completely non-commuting POVM $\{A_1,\dots,A_N\}$ ($A_i \succeq 0$, $\sum_i A_i = I_d$), and state $\rho > 0$, a four-line operator Popoviciu argument proves $\IGM_\rho \preceq \IKMB_\rho \preceq \ISLD_\rho \preceq \frac{1}{2} I_N$, yielding the non-commutative Umegaki transport--entropy inequality $\|\Tr(\sigma A) - \Tr(\rho_\theta A)\|_2^2 \le D(\sigma\|\rho_\theta)$.
+(2) \emph{Exact Factor-of-2 Free-Fermion KMB-vs-SLD Compression \& $4:2:1$ Hierarchy:} For every $N$-mode free-fermion state $\rho = e^{\sum H_{ij} c_i^\dagger c_j}/Z$ with $1$-RDM $K = (I_N + e^{-H_1})^{-1}$, the Kubo--Mori integral $\frac{\mathrm{d}K}{\mathrm{d}t} = \int_0^1 K^{1-s}(I-K)^s V K^s(I-K)^{1-s}\,\mathrm{d}s$ and Fermi--Dirac slope cap $\phi'(E) \le \frac{1}{4}$ prove $\IKMB_\rho(n_1,\dots,n_N) \preceq \frac{1}{4} I_N$ (strictly half of SLD's $\frac{1}{2}$ ceiling), establishing constant-$\frac{1}{2}$ fermionic transport--entropy $\|\Delta p\|_2^2 \le \frac{1}{2} D(\sigma\|\rho)$ and completing an exact $4:2:1$ classical-to-quantum hierarchy ($\SLC$: $2$ $>$ $\DSLC$/POVM: $1$ $>$ Free-Fermion KMB: $\frac{1}{2}$). In $N = 2$ modes, Hermite--Hadamard convexity proves the exact matrix domination $\IKMB \preceq D_{\mathrm{prod}} = \diag(K_{ii}(1-K_{ii}))$, whereas $\ISLD$ saturates $2 D_{\mathrm{prod}}$ on $H_1 = \beta\sigma_x$.
+(3) \emph{Quantum Birth--Death Lindbladian on $\DSLC_k$:} Lifting the $S_k$-symmetric $\DSLC_k$ birth--death chain (\textbf{M-B31}) to a detailed-balance quantum Lindbladian $\mathcal{L}_{\mathrm{QBD}}$, we prove via a one-line rational identity that every off-diagonal coherence $|a\rangle\langle b|$ ($0 \le a < b \le k$) decays at rate $\gamma_{\mathrm{deco}}(a,b) \ge \frac{1}{2k}$ uniformly over all external fields $t > 0$ (sharp as $t \to \infty$), locking full non-commutative quantum spectral gap $\gamma_{\mathrm{QBD}}^{\mathrm{full}}(\mu) \ge \frac{1}{2k}$.
+(4) \emph{One-Line SOS Proof \& Rigidity of Degree-3 Finite Free Stam:} Bridging \textbf{M-B36}, we derive $\frac{1}{\Phi_3(x^3 - ax + b)} = \frac{4a^3 - 27b^2}{18 a^2}$ and reduce the finite free Stam surplus under $\boxthree$ to an explicit three-term sum of squares, proving $\frac{1}{\Phi_3(p \boxthree q)} \ge \frac{1}{\Phi_3(p)} + \frac{1}{\Phi_3(q)}$ with equality iff $b_1 = b_2 = 0$.
+
+All algebraic certificates passed independent dual-engine machine audit: standalone zero-float Python~3 verifier (4/4 suites, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (8/8 public theorems, \code{EXIT 0}, 0 Mathlib, 0 \code{sorryAx}, 0 \code{ofReduceBool}).
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 81P45, 46L54, 47D07, 94A17, 15A45, 68V20.\\
+\textbf{Keywords:} quantum Fisher information, Kubo--Mori--Bogoliubov metric, free fermions, quantum POVM, Lindbladian decoherence, finite free Stam inequality, dual-stable Lorentzian cones, Lean~4 formalization.
+
+\section{Universal $\frac{1}{2}$ Non-Commuting Quantum POVM Fisher Cap}
+
+For a positive definite density matrix $\rho \in \C^{d \times d}$ ($\Tr\rho = 1$) and Hermitian observables $A_1, \dots, A_N$, let $\tilde{A}_i := A_i - \Tr(\rho A_i) I_d$. The three canonical Petz monotone quantum Fisher metrics are the geometric-mean (Wigner--Yanase--Dyson) $\IGM_{ij} = \Tr(\rho^{1/2}\tilde{A}_i \rho^{1/2}\tilde{A}_j)$, logarithmic-mean (Kubo--Mori--Bogoliubov) $\IKMB_{ij} = \int_0^1 \Tr(\rho^{1-s}\tilde{A}_i \rho^s \tilde{A}_j)\,\mathrm{d}s$, and arithmetic-mean (symmetric logarithmic derivative) $\ISLD_{ij} = \frac{1}{2}\Tr(\rho\{\tilde{A}_i, \tilde{A}_j\})$, which obey $\IGM_\rho \preceq \IKMB_\rho \preceq \ISLD_\rho$ by $\sqrt{xy} \le \frac{x-y}{\log x - \log y} \le \frac{x+y}{2}$.
+
+\begin{theorem}[Universal $\frac{1}{2}$ Quantum POVM Fisher Cap \& Constant-$1$ Transport--Entropy]\label{thm:mc3-povm}
+For every $d \ge 2$, $N \ge 2$, arbitrary completely non-commuting POVM $\{A_1,\dots,A_N\}$ ($A_i \succeq 0$, $\sum_{i=1}^N A_i = I_d$), and state $\rho > 0$:
+\begin{equation}\label{eq:povm-cap}
+  \IGM_\rho \;\preceq\; \IKMB_\rho \;\preceq\; \ISLD_\rho \;\preceq\; \frac{1}{2}\, I_N.
+\end{equation}
+Consequently, for every quantum exponential family $\rho_\theta = e^{H_0 + \sum_i \theta_i A_i}/Z(\theta)$ and every quantum state $\sigma$, the Umegaki relative entropy $D(\sigma\|\rho_\theta) = \Tr(\sigma(\log\sigma - \log\rho_\theta))$ obeys
+\[
+  \bigl\|\Tr(\sigma A) - \Tr(\rho_\theta A)\bigr\|_2^2 \;\le\; D(\sigma \,\|\, \rho_\theta).
+\]
+\end{theorem}
+
+\begin{proof}
+For any $v \in \R^N$, set $B := \sum_{i=1}^N v_i A_i$, $v_- := \min_i v_i$, and $v_+ := \max_i v_i$. Since $A_i \succeq 0$ and $\sum_i A_i = I_d$, operator convexity yields $v_- I_d \preceq B \preceq v_+ I_d$. Hence $(B - v_- I_d)(v_+ I_d - B) \succeq 0$ and $\mu := \Tr(\rho B) \in [v_-, v_+]$. Expanding gives
+\[
+  v^\top \ISLD_\rho v \;=\; \Tr(\rho B^2) - \mu^2 \;\le\; (\mu - v_-)(v_+ - \mu) \;\le\; \frac{(v_+ - v_-)^2}{4} \;\le\; \frac{v_+^2 + v_-^2}{2} \;\le\; \frac{1}{2}\|v\|_2^2,
+\]
+where the algebraic steps are certified in \code{thm1_quantum_povm_popoviciu_half_cap_universal}. Since $\nabla^2 \log Z(\theta) = \IKMB_{\rho_\theta} \preceq \frac{1}{2} I_N$, Fenchel duality against Gibbs' variational principle $D(\sigma\|\rho_\theta) = \sup_v\{\langle \Tr(\sigma A), v\rangle - (\log Z(\theta+v) - \log Z(\theta))\}$ yields $\|\Tr(\sigma A) - \Tr(\rho_\theta A)\|_2^2 \le D(\sigma\|\rho_\theta)$.
+\end{proof}
+
+\section{Free-Fermion Factor-of-2 KMB--SLD Compression \& $4:2:1$ Ladder}
+
+Let $\rho = \exp(\sum_{i,j=1}^N (H_1)_{ij} c_i^\dagger c_j) / Z$ be an $N$-mode fermionic Gaussian state on the $2^N$-dimensional Fock space with Hermitian $H_1 \in \C^{N \times N}$, number operators $n_i = c_i^\dagger c_i$, and $1$-particle density matrix $K = (I_N + e^{-H_1})^{-1} = U \diag(p_1,\dots,p_N) U^\dagger$ ($p_a = \phi(E_a) = (1 + e^{-E_a})^{-1}$).
+
+\begin{theorem}[Exact Factor-of-2 Free-Fermion KMB Compression \& $2$-Mode Domination]\label{thm:mc3-ff}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal $\frac{1}{4}$ KMB Cap (All $N \ge 1$):} For every $H_1 = H_1^\dagger$ and every Hermitian perturbation $V$,
+\begin{align*}
+  \IKMB_\rho(V, V) &\;=\; \int_0^1 \Tr\!\bigl(V K^{1-s}(I-K)^s V K^s(I-K)^{1-s}\bigr)\,\mathrm{d}s \\
+  &\;=\; \sum_{a,b=1}^N \frac{\phi(E_a) - \phi(E_b)}{E_a - E_b}\, |\tilde{V}_{ab}|^2 \;\le\; \frac{1}{4}\|V\|_F^2.
+\end{align*}
+Setting $V = \diag(v)$ yields $\IKMB_\rho(n_1,\dots,n_N) \preceq \frac{1}{4} I_N$ (strictly half of SLD's $\frac{1}{2}$ ceiling, attained as $\beta\to\infty$ on $H_1 = \beta\sigma_x$ where $\lambda_{\max}(\ISLD) = \frac{1+\tanh^2\beta}{4} \to \frac{1}{2}$ while $\lambda_{\max}(\IKMB) = \frac{\tanh\beta}{4\beta} \to 0$) and the constant-$\frac{1}{2}$ fermionic transport--entropy inequality $\|\Delta p\|_2^2 \le \frac{1}{2} D(\sigma\|\rho)$.
+\item \textbf{Exact $2$-Mode Hermite--Hadamard Domination:} For every $N = 2$ free-fermion state, $\IKMB_\rho(n_1, n_2) \preceq D_{\mathrm{prod}} = \diag(K_{11}(1-K_{11}), K_{22}(1-K_{22}))$, whereas $\ISLD$ saturates $2 D_{\mathrm{prod}}$ on $H_1 = \beta\sigma_x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The free-fermion log-partition function is $\psi_Q(H_1) = \log\det(I_N + e^{H_1})$. Differentiating $K(t) = (I_N + e^{-(H_1+tV)})^{-1}$ via $\frac{\mathrm{d}}{\mathrm{d}t} e^{-(H_1+tV)} = -\int_0^1 e^{-sH_1} V e^{-(1-s)H_1}\,\mathrm{d}s$ and $K e^{-H_1} = I - K$ yields the integral identity, whose $(a,b)$ kernel is the Fermi--Dirac divided difference $L_{ab} = \frac{\phi(E_a) - \phi(E_b)}{E_a - E_b} \le \sup_E \phi'(E) = \frac{1}{4}$ (\code{thm3_fermi_dirac_quarter_slope_cap_universal}).
+(ii) For $N = 2$ with $c = |U_{11}|^2$, $s = 1 - c$, and $m = \frac{p_1+p_2}{2}$, direct algebra gives $D_{\mathrm{prod}} - \IKMB = c s \begin{pmatrix} M_1 & -M_2 \\ -M_2 & M_1 \end{pmatrix}$ with $M_1 - M_2 = (p_1-p_2)^2 \ge 0$ and $M_1 + M_2 = 4(m(1-m) - L_{12})$. Because $(\operatorname{logit})'(p) = \frac{1}{p(1-p)}$ is strictly convex on $(0, 1)$, Hermite--Hadamard gives $L_{12} \le m(1-m)$, forcing $D_{\mathrm{prod}} - \IKMB \succeq 0$ (\code{thm2_free_fermion_2mode_kmb_domination_universal}).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Exact $4:2:1$ Classical-to-Quantum Fisher Cap and Transport--Entropy Hierarchy (\textbf{M-C2} \& \textbf{M-C3}).}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Regime & Cap $C$ & Transport--Entropy $\|\Delta p\|_2^2 \le 2C\,D$ & Extremal Attainment \\
+\midrule
+Classical non-symmetric $\SLC_N$ & $1$ & $2\,\DKL(\nu\|\mu_\theta)$ & $g_k(tx)$ ($k\to\infty$), $H_{d,d,m}$ \\
+$\DSLC_N$ \& Non-commuting POVM & $\frac{1}{2}$ & $1\,D(\sigma\|\rho_\theta)$ & $x_1 + x_2$, orthogonal proj. \\
+Free-Fermion KMB $\IKMB_\rho(n_1,\dots,n_N)$ & $\frac{1}{4}$ & $\frac{1}{2}\,D(\sigma\|\rho_\theta)$ & $\beta = 0$ ($\rho = 2^{-N} I$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{conjecture}[All-$N$ Free-Fermion Matrix Domination]
+For every $N \ge 3$ and every free-fermion state $\rho$, $\IKMB_\rho(n_1,\dots,n_N) \preceq D_{\mathrm{prod}}$. (Across $3{,}000$ clean-precision random tests at $N = 2, 3, 4$, $\max \lambda_{\max}(D_{\mathrm{prod}}^{-1/2} \IKMB D_{\mathrm{prod}}^{-1/2}) = 0.999982 < 1$.)
+\end{conjecture}
+
+\section{$\DSLC_k$ Quantum Birth--Death Decoherence \& Degree-3 Finite Free Stam}
+
+\begin{theorem}[Exact $\frac{1}{2k}$ Quantum Birth--Death Decoherence Floor on $\DSLC_k$]\label{thm:mc3-qbd}
+For every $k \ge 1$, every $S_k$-symmetric $\mu \in \DSLC_k$ (characterized in \textbf{M-B31} by $q_{r-1}/q_r \ge \max(\frac{r}{r+1}, \frac{k-r}{k-r+1})$), and every external field $t > 0$, consider the detailed-balance quantum birth--death Lindbladian $\mathcal{L}_{\mathrm{QBD}}$ on $\C^{(k+1)\times(k+1)}$ with jump rates $b_r = \frac{k-r}{k}\frac{q_r}{1+q_r}$ and $d_r = \frac{r}{k}\frac{1}{1+q_{r-1}}$. Then every off-diagonal quantum coherence $|a\rangle\langle b|$ ($0 \le a < b \le k$) is an exact eigenvector of $\mathcal{L}_{\mathrm{QBD}}$ with decoherence rate
+\[
+  \gamma_{\mathrm{deco}}(a, b) \;=\; \frac{(b_a + d_a) + (b_b + d_b)}{2} \;\ge\; \frac{1}{2k},
+\]
+sharp on $(k-1, k)$ as $t \to \infty$. Combined with the classical birth--death Ricci bound $\gamma_{\mathrm{BD}} \ge \frac{1}{2k}$ (\textbf{M-B31}), the full non-commutative Lindbladian spectral gap satisfies $\gamma_{\mathrm{QBD}}^{\mathrm{full}}(\mu) \ge \frac{1}{2k}$.
+\end{theorem}
+
+\begin{proof}
+Drop the nonnegative terms $d_a$ and $b_b$ to obtain $2k\,\gamma_{\mathrm{deco}}(a,b) \ge (k-a)\frac{q_a}{1+q_a} + b\frac{1}{1+q_{b-1}}$. Set $q := q_a > 0$ and $c := q_{b-1}/q_a$. If $c \le 1$, then $k-a \ge 1$ and $b \ge 1$ immediately give $\frac{q}{1+q} + \frac{1}{1+cq} \ge \frac{q}{1+q} + \frac{1}{1+q} = 1$. If $c > 1$, telescoping the $\DSLC_k$ ratio bound $q_r/q_{r-1} \le \min(\frac{r+1}{r}, \frac{k-r+1}{k-r})$ from $r = a+1$ to $b-1$ yields $c \le \min\bigl(\frac{b}{a+1}, \frac{k-a}{k-b+1}\bigr) \le \min(b, k-a)$. Hence
+\[
+  2k\,\gamma_{\mathrm{deco}}(a,b) - 1 \;\ge\; \frac{cq}{1+q} + \frac{c}{1+cq} - 1 \;=\; \frac{(c-1)(c q^2 + q + 1)}{(1+q)(1+cq)} \;\ge\; 0,
+\]
+formally certified in \code{thm4_qbd_dslc_decoherence_floor_universal}.
+\end{proof}
+
+\begin{theorem}[One-Line SOS Proof \& Rigidity of Degree-3 Finite Free Stam Inequality]\label{thm:mc3-stam}
+For every centered real-rooted cubic $p(x) = x^3 - a x + b$ ($\Delta = 4a^3 - 27b^2 > 0$, $a > 0$), its finite free Fisher information $\Phi_3(p) := \sum_{i=1}^3 \bigl(\sum_{j\neq i} \frac{1}{r_i - r_j}\bigr)^2$ obeys the exact inverse identity
+\[
+  \frac{1}{\Phi_3(p)} \;=\; \frac{4a^3 - 27 b^2}{18 a^2} \;=\; \frac{2}{9}\, a - \frac{3}{2}\,\frac{b^2}{a^2}.
+\]
+Under Marcus--Spielman--Srivastava finite free additive convolution $p \boxthree q$ (\textbf{M-B36}), $(a_1, b_1) \boxthree (a_2, b_2) = (a_1 + a_2, b_1 + b_2)$, and the Stam surplus obeys the exact positive sum-of-squares identity
+\begin{align*}
+  \frac{2}{3}\, a_1^2 a_2^2 (a_1+a_2)^2 \!\left(\frac{1}{\Phi_3(p \boxthree q)} - \frac{1}{\Phi_3(p)} - \frac{1}{\Phi_3(q)}\right)
+  &= a_1 a_2 (a_2 b_1 - a_1 b_2)^2 \\
+  &\quad + a_2(a_1+a_2)(a_2 b_1)^2 + a_1(a_1+a_2)(a_1 b_2)^2 \ge 0,
+\end{align*}
+with equality if and only if $b_1 = b_2 = 0$ (exact symmetric-cubic rigidity).
+\end{theorem}
+
+\begin{proof}
+With $r_1 + r_2 + r_3 = 0$, $p'(r_i) = 3r_i^2 - a$ and $\sum_{j\neq i}\frac{1}{r_i - r_j} = \frac{p''(r_i)}{2p'(r_i)} = \frac{3 r_i}{3 r_i^2 - a}$. Summing squares via symmetric functions of $(r_1, r_2, r_3)$ gives $\Phi_3(p) = \frac{18 a^2}{4a^3 - 27 b^2}$. Subtracting $\frac{1}{\Phi_3(p)} + \frac{1}{\Phi_3(q)}$ from $\frac{1}{\Phi_3(p \boxthree q)}$ cancels the linear $\frac{2}{9}a$ terms and yields the exact three-square identity (\code{thm5_finite_free_stam_d3_sos_universal}) and rigidity (\code{thm6_finite_free_stam_d3_rigidity_universal}).
+\end{proof}
+
+\begin{remark}[Dual-Engine Audit Record \& Epistemic Scope]
+Independent machine replay (2026-12-23) confirmed: (a) \code{verify_mc3_quantum_lorentzian_kmb_lindblad_stam_v1_20261223.py}: \code{EXIT 0}, 4/4 suites, exact 0-Diff \code{canonical_payload_sha256} \code{b19d8ea448e400f476baf0161f5512b7f908d5c34666d152b286c082521b0672}; (b) Lean~4.37.1 kernel (box-audited \code{V1_patched}, folded cleanly into \code{MC3_Quantum_Lorentzian_KMB_Lindblad_Stam_Kernel_V2.lean}): \code{EXIT 0}, 8/8 public theorems (\code{thm7}, \code{thm8} zero-axiom), 0 imports (pure \code{Init}), 0 Mathlib, 0 warnings, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{CarlenMaas2017} E.~A.~Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.\ Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+\bibitem{Marcus2021} A.~W.~Marcus, \emph{Polynomial convolutions and (finite) free probability}, Preprint (2021).
+\bibitem{Ma2026MB31} N.~Ma, \emph{Universal $\frac{1}{2}$-fractional log-concavity, exact $2$-entropic independence, and discrete Ricci curvature $\kappa \ge \frac{1}{2k}$ for $\DSLC$ distributions}, QNS Preprint M-B31 V1 (2026).
+\bibitem{Ma2026MB36} N.~Ma, \emph{Exact classification and unital rigidity of multiaffine stability-preserving convolutions: multivariate lift of finite free additive convolution}, QNS Preprint M-B36 V1 (2026).
+\bibitem{Ma2026MC2} N.~Ma, \emph{Boolean stochastic localization information--curvature master equations, Fisher--Shannon deficit supermartingale law, and dimension-free proximal entropy contraction}, QNS Preprint M-C2 V1 (2026).
+\end{thebibliography}
+\end{document}

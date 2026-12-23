@@ -1,0 +1,577 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\DeclareUrlCommand\code{\def\UrlFont{\small\ttfamily}}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Lcone}{\mathrm{L}}
+\newcommand{\Dcone}{\mathrm{D}}
+\newcommand{\RScone}{\mathrm{RS}}
+\newcommand{\SC}{\mathrm{SC}}
+\newcommand{\Bl}{\mathrm{Bl}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\title{\textbf{Exact Converse to G\"uler's Self-Concordance Theorem,\\
+Sectional Curvature Rigidity of Cubic Hessian Manifolds,\\
+and the Monge--Amp\`ere--Fisher Bridge on Lorentzian Cones}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 22, 2026 \quad (Version 1.0.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+G\"uler (1997) proved that for every degree-$d$ hyperbolic polynomial $f$, the canonical logarithmic barrier $-\log f$ is $2$-self-concordant in the sense of Nesterov and Nemirovskii. Since Br\"and\'en and Huh (2020) introduced Lorentzian polynomials $\Lcone_d^N$, where $-\log f$ remains strictly convex on $\R_{>0}^N$, a fundamental geometric question has remained open: does $2$-self-concordance---or even finite self-concordance and nonpositive Hessian sectional curvature---persist on Lorentzian or dual-stable Lorentzian cones $\Dcone_d^N$, and does $2$-self-concordance characterize hyperbolicity?
+
+We resolve all three questions completely via elementary, unconditional algebraic identities:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Pointwise Converse to G\"uler's Theorem at Degree $d = 3$ (All $N \ge 2$).}
+A homogeneous cubic $f \in \R[x_1,\dots,x_N]$ with $f(e) > 0$ is hyperbolic in direction $e$ (and for $f \in \Lcone_3^N$, real-stable $f \in \RScone_3^N$) \emph{if and only if} $-\log f$ is pointwise $2$-self-concordant at the single point $e$ with $D^2(-\log f)(e) \succeq 0$. The proof rests on a Cayley-invariant identity expressing $4(D^2)^3 - (D^3)^2$ directly in terms of the cubic discriminant $4H^3 - G^2$, yielding an explicit quantitative violation direction $h_*$ whenever $\Delta < 0$ and a universal sum-of-squares certificate whenever $\Delta \ge 0$.
+
+\item \textbf{Sharp Degree-$d \ge 4$ Phase Transition ($a_*(d) \equiv 3/4$) and $\Omega(N^{3/2})$ Self-Concordance Blow-Up on $\Dcone_3^N$.}
+For every $d \ge 3$ and $a \in (0,1]$, the bivariate Lorentzian family $g_{d,a}(x,y) = y^{d-2}(\binom{d}{2} x^2 + d x y + a y^2) \in \Lcone_d^2$ is hyperbolic if and only if $a \le \frac{d}{2(d-1)}$, yet $-\log g_{d,a}$ is globally $2$-self-concordant on $\R_{>0}^2$ if and only if $a \le \frac{3}{4}$---universally independent of $d$. Consequently, G\"uler's converse fails strictly on $\R_{>0}^2$ for every $d \ge 4$ across the entire non-hyperbolic interval $a \in (\frac{d}{2(d-1)}, \frac{3}{4}]$. Conversely, finite self-concordance fails universally on both $\Lcone_d^N$ and the dual-stable cone $\Dcone_3^N$: the point blow-up volume polynomials $V^{(3)}_{m,k} \in \Dcone_3^{m+k}$ of $\Bl_1(\PP^3)$ cross $\SC = 2$ sharply at $(m,k)=(8,8)$ vs.\ $(8,9)$ ($N_*(3)=17$) and explode as $\SC(V^{(3)}_{m,m}) \ge \frac{m^{3/2}(1-6/m)}{4\sqrt{3}} = \Omega(N^{3/2}) \to +\infty$.
+
+\item \textbf{Riemannian Sectional Curvature Rigidity of Cubic Hessian Manifolds.}
+On any non-degenerate $N = 3$ cubic Hessian manifold $(\Omega, -\nabla^2\log f)$, the $SO(2)$-harmonic decomposition $C(\theta) = A\cos(\theta-\alpha) + B\cos(3\theta)$ of the tangent cubic gives the exact curvature law $K = -\frac{1}{3} - \frac{1}{18}A^2 + \frac{1}{2}B^2$. For every $N=3$ hyperbolic cubic, this forces the sharp universal pinching $-\frac{3}{8} \le K \le 0$ without invoking Helton--Vinnikov determinantal representations (both endpoints attained sharply by $xyz$ and $x(xy - z^2)$). By contrast, non-hyperbolic cubics $f_c(x,y,z) = (x+y+z)^3 - c(x^3+y^3+z^3) \in \Lcone_3^3$ explode positively as $K_{f_c}(1,1,1) = \frac{3(1-c)}{8c} \to +\infty$; the $(N-1)$-point blow-ups $x_0^d - \sum_{i=1}^{N-1} x_i^d$ are globally isometric to $(\R, \frac{4}{d}d\tau^2) \times (\HH^{N-1}, \frac{4(d-1)}{d}g_{\HH^{N-1}})$ of constant curvature $K \equiv -\frac{d}{4(d-1)}$ for all $d \ge 2, N \ge 3$; and for every $d \ge 4$ even the linear-form product $h_d(x,y,z) = xyz(x+y+z)^{d-3} \in \RScone_d^3$ has strictly positive curvature $K_{h_d}(1,1,1) = \frac{d-3}{3d} > 0$.
+
+\item \textbf{Exact Monge--Amp\`ere--Fisher Master Bridge and Primal--Dual Information Isometry.}
+For every degree-$d$ ($d \ge 2$) homogeneous polynomial $f$, $\det(-\nabla^2_x \log f(x)) = \frac{(-1)^{N-1}}{(d-1)f(x)^N}\det(\nabla^2_x f(x))$. On multiaffine cones $\Lcone_d^{N,\mathrm{ma}}$ and $\Dcone_d^N$ in exponential coordinates $x = e^\theta$, $X(-\nabla^2_x\log f)X = P(\theta) - \mathcal{I}(\theta)$ identifies the Hessian metric directly with the Fisher information metric $\mathcal{I}(\theta)$, yielding exact primal--dual Fisher isometry $\mathcal{I}_{f^*}(-\theta) = \mathcal{I}_f(\theta)$, the complementary sum $g^{\mathrm{H}}_f + g^{\mathrm{H}}_{f^*} = I - 2\mathcal{I} \succeq 0$, the sharp universal spectral cap $\lambda_{\max}(\mathcal{I}(\theta)) \le \frac{1}{2}$ on $\Dcone_d^N$, and harmonic-mean domination $\mathcal{I}(\theta) \preceq 2\mathcal{I}_{\mathrm{prod}}(\theta)$.
+\end{enumerate}
+All core algebraic identities, sum-of-squares certificates, curvature formulas, and determinant witnesses are independently dual-audited by a standalone zero-float pure-Python-3 verifier (4/4 suites, 0-Diff deterministic SHA-256) and a zero-import pure-\code{Init} Lean~4.37.1 kernel (10/10 theorems, \code{EXIT 0}, 0 warnings, 0 \code{sorryAx}).
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 53B12, 90C51, 52A40, 26C10, 14C17, 68V20.\\
+\textbf{Keywords:} hyperbolic polynomials, Lorentzian polynomials, dual-stable Lorentzian cones, self-concordant barriers, Hessian manifolds, Amari--Chentsov skewness tensor, sectional curvature, Fisher information geometry, Lean~4 formalization.
+
+\tableofcontents
+
+% =============================================================================
+\section{Introduction and Summary of Main Results}
+% =============================================================================
+
+Let $f \in \R[x_1,\dots,x_N]$ be a homogeneous polynomial of degree $d \ge 2$ that is positive on an open cone $\Omega \subseteq \R^N$ (in particular $\Omega = \R_{>0}^N$). By Euler's homogeneity theorem, $\nabla^2 f(x)\cdot x = (d-1)\nabla f(x)$ and $x^\top \nabla f(x) = d f(x)$. Whenever $\nabla^2 f(x)$ has Lorentzian signature $(1, N-1)$ (at most one positive eigenvalue), the logarithmic potential $\phi(x) := -\log f(x)$ has positive semidefinite Hessian
+\begin{equation}\label{eq:hessian-metric}
+g(x) \;:=\; \nabla^2\phi(x) \;=\; -\nabla^2\log f(x) \;=\; \frac{\nabla f(x)\nabla f(x)^\top}{f(x)^2} - \frac{\nabla^2 f(x)}{f(x)} \;\succeq\; 0,
+\end{equation}
+because decomposing any $v \in \R^N$ as $v = \alpha x + u$ with $u^\top \nabla f(x) = 0$ yields $u^\top \nabla^2 f(x) x = (d-1) u^\top \nabla f(x) = 0$ and hence
+\begin{equation}\label{eq:radial-split}
+v^\top g(x) v \;=\; d\,\alpha^2 \;-\; \frac{u^\top \nabla^2 f(x) u}{f(x)} \;\ge\; 0.
+\end{equation}
+Thus every strictly Lorentzian polynomial $f \in \Lcone_d^N$~\cite{BrandenHuh2020} equips $\R_{>0}^N$ with a canonical Riemannian Hessian manifold structure $(\R_{>0}^N, g)$~\cite{Shima2007}, whose third derivative tensor
+\begin{equation}\label{eq:skewness-tensor}
+T(x)[h_1,h_2,h_3] \;:=\; D^3\phi(x)[h_1,h_2,h_3] \;=\; D^3(-\log f)(x)[h_1,h_2,h_3]
+\end{equation}
+simultaneously plays two classical roles:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item In interior-point optimization~\cite{NesterovNemirovskii1994,Guler1997}, $T$ controls the \emph{self-concordance parameter}
+\begin{equation}\label{eq:sc-def}
+\SC_\Omega(f) \;:=\; \sup_{\substack{x \in \Omega,\; h \in \R^N \\ g(x)[h,h] > 0}}
+\frac{\bigl|D^3(-\log f)(x)[h,h,h]\bigr|}{\bigl(D^2(-\log f)(x)[h,h]\bigr)^{3/2}}.
+\end{equation}
+A barrier $-\log f$ is \emph{$2$-self-concordant} (standard self-concordant) on $\Omega$ iff $\SC_\Omega(f) \le 2$.
+\item In Hessian and information geometry~\cite{Shima2007,AmariNagaoka2000}, $T$ is the \emph{Amari--Chentsov skewness tensor}, which uniquely determines the Levi-Civita Riemann curvature tensor of $(\Omega, g)$ via
+\begin{equation}\label{eq:hessian-riemann}
+R_{hijk} \;=\; -\frac{1}{4} g^{pq}\bigl(T_{hip} T_{jkq} - T_{hjp} T_{ikq}\bigr),
+\end{equation}
+so that the Riemannian sectional curvature of any linearly independent tangent $2$-plane $\operatorname{span}\{u,v\}$ is
+\begin{equation}\label{eq:hessian-sectional}
+K(u,v) \;=\; \frac{\|T(u,v)\|_{g^{-1}}^2 \;-\; \langle T(u,u), T(v,v)\rangle_{g^{-1}}}{4\bigl(g(u,u)g(v,v) - g(u,v)^2\bigr)}.
+\end{equation}
+\end{itemize}
+
+In his landmark paper, G\"uler~\cite{Guler1997} proved that every \emph{hyperbolic} polynomial $f$ (in particular every real-stable homogeneous polynomial $f \in \RScone_d^N$) satisfies $\SC_{\Omega_f}(f) \le 2$ (attained sharply as $\SC = 2$ on the boundary whenever $d \ge 1$). In the three decades since~\cite{Guler1997}, and especially after Br\"and\'en--Huh~\cite{BrandenHuh2020} established the strict hierarchy
+\[
+\RScone_d^N \;\subsetneq\; \Dcone_d^N \;\subsetneq\; \Lcone_d^{N,\mathrm{ma}} \;\subsetneq\; \Lcone_d^N \qquad (d \ge 3),
+\]
+where $\Dcone_d^N := \{f \in \Lcone_d^{N,\mathrm{ma}} : f^*(x) := (\prod_{i=1}^N x_i)f(x_1^{-1},\dots,x_N^{-1}) \in \Lcone_{N-d}^{N,\mathrm{ma}}\}$ is the dual-stable Lorentzian cone~\cite{Ma2026MB33A,Ma2026MB31}, four fundamental geometric questions have stood open:
+\begin{enumerate}[label=(Q\arabic*),leftmargin=2.4em,itemsep=2pt]
+\item Does $2$-self-concordance of $-\log f$ imply hyperbolicity (a converse to G\"uler's theorem)?
+\item Does $-\log f$ admit a finite universal self-concordance constant on $\Lcone_d^N$, or at least on the dual-stable cone $\Dcone_d^N$?
+\item What are the exact Riemannian sectional curvature bounds of the Hessian metric $-\nabla^2\log f$ on hyperbolic versus non-hyperbolic Lorentzian cones, and where does nonpositive curvature ($K \le 0$) break?
+\item How does the Hessian metric $-\nabla^2_x\log f(x)$ couple explicitly to the Fisher information metric $\mathcal{I}(\theta) = \nabla^2_\theta \log f(e^\theta)$ under primal--dual inversion $f \leftrightarrow f^*$?
+\end{enumerate}
+
+Remarkably, Questions~(Q1) and~(Q3) exhibit the \emph{exact same sharp degree-$3 \leftrightarrow 4$ phase transition}, while Question~(Q2) reveals that even dual-stable algebraic-geometric volume polynomials experience $\Omega(N^{3/2})$ self-concordance blow-up, and Question~(Q4) yields an exact Monge--Amp\`ere--Fisher determinant and spectral-contraction bridge. Table~\ref{tab:degree-dichotomy} summarizes the complete geometric landscape proved in Theorems~\ref{thm:cubic-converse}--\ref{thm:monge-ampere-fisher}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Complete degree-$d$ geometric phase diagram for $-\log f$ on $\RScone_d^N \subset \Dcone_d^N \subset \Lcone_d^N$.}
+\label{tab:degree-dichotomy}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lp{3.9cm}p{4.3cm}p{5.2cm}@{}}
+\toprule
+Degree $d$ & G\"uler $2$-SC Converse & Finite $\SC$ on $\Lcone_d^N$ / $\Dcone_d^N$ & Sectional Curvature $K$ ($N=3$) \\
+\midrule
+$d = 2$ & Trivial ($\RScone_2^N = \Lcone_2^N$) & $\SC \le 2$ everywhere & $K \equiv -\frac{1}{2}$ (Lorentz cone $\HH^2$) \\
+$d = 3$ & \textbf{Exact pointwise IFF} (Thm.~\ref{thm:cubic-converse}) & Fails: $\SC = +\infty$ on $\Lcone_3^2$, $\Omega(N^{3/2})$ on $\Dcone_3^N$ & \textbf{$\RScone_3^3$: exact $[-\frac{3}{8}, 0]$}; $\Lcone_3^3$: $\to +\infty$ \\
+$d \ge 4$ & \textbf{Fails strictly on $\R_{>0}^2$} (Thm.~\ref{thm:deg4-transition}) & Fails: $\SC = +\infty$ on $\Lcone_d^2$ ($a=1$) & \textbf{Fails even on $\RScone_d^3$}: $K_{h_d} = \frac{d-3}{3d} > 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Theorem 1: Exact Pointwise Converse to G\"uler's Theorem at Degree \texorpdfstring{$d = 3$}{d = 3}}\label{sec:thm1}
+% =============================================================================
+
+\begin{theorem}[Exact Pointwise Converse to G\"uler's Theorem for All Cubic Forms]\label{thm:cubic-converse}
+Let $N \ge 2$, let $f \in \R[x_1,\dots,x_N]$ be any homogeneous polynomial of degree $3$, and let $e \in \R^N$ be any single point with $f(e) > 0$. The following statements are equivalent:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item $f$ is hyperbolic in direction $e$, i.e., for every $h \in \R^N$ the binary cubic $(u,v) \mapsto f(u e + v h)$ has only real zeros in $\RP^1$.
+\item $-\log f$ is pointwise $2$-self-concordant at the single point $e$, meaning that for every $h \in \R^N$,
+\begin{equation}\label{eq:pointwise-2sc}
+D^2(-\log f)(e)[h,h] \;\ge\; 0 \qquad\text{and}\qquad \bigl|D^3(-\log f)(e)[h,h,h]\bigr| \;\le\; 2\,\bigl(D^2(-\log f)(e)[h,h]\bigr)^{3/2}.
+\end{equation}
+\end{enumerate}
+Moreover, along any direction $h \in \R^N$ where $p(t) := f(e + t h)/f(e) = 1 + 3 a_1 t + 3 a_2 t^2 + a_3 t^3$ has positive Hessian invariant $H := a_1^2 - a_2 > 0$ and skew invariant $G := a_3 - 3 a_1 a_2 + 2 a_1^3$, setting the explicit shifted direction $h_* := h + (\sgn(G)\sqrt{H} - a_1)e$ (with $\sgn(0) := 1$) yields the exact closed-form identity
+\begin{equation}\label{eq:thm1-violation}
+4\bigl(D^2(-\log f)(e)[h_*,h_*]\bigr)^3 - \bigl(D^3(-\log f)(e)[h_*,h_*,h_*]\bigr)^2
+\;=\; 36\bigl(2 H^{3/2} - |G|\bigr)\bigl(16 H^{3/2} + |G|\bigr),
+\end{equation}
+which is strictly negative if and only if the cubic discriminant $\Delta(p) = 27(4H^3 - G^2)$ is strictly negative; in that case
+\begin{equation}\label{eq:thm1-ratio}
+\frac{\bigl|D^3(-\log f)(e)[h_*,h_*,h_*]\bigr|}{\bigl(D^2(-\log f)(e)[h_*,h_*]\bigr)^{3/2}}
+\;=\; 2 \;+\; \frac{2}{9}\left(\frac{|G|}{H^{3/2}} - 2\right) \;>\; 2.
+\end{equation}
+In particular, a Lorentzian cubic $f \in \Lcone_3^N$ is real-stable ($f \in \RScone_3^N$) if and only if $-\log f$ is pointwise $2$-self-concordant at any single interior point $e \in \R_{>0}^N$.
+\end{theorem}
+
+\begin{proof}
+Fix $h \in \R^N$ and normalize $f(e) = 1$, writing $p(t) := f(e + t h) = 1 + 3 a_1 t + 3 a_2 t^2 + a_3 t^3$. For any $s \in \R$, consider the shifted tangent vector $h_s := h + s e \in \R^N$. By degree-$3$ homogeneity,
+\[
+q_s(t) \;:=\; f(e + t h_s) \;=\; f\bigl((1 + s t)e + t h\bigr) \;=\; 1 + 3 b_1 t + 3 b_2 t^2 + b_3 t^3,
+\]
+where $b_1 = a_1 + s$, $b_2 = a_2 + 2 a_1 s + s^2$, and $b_3 = a_3 + 3 a_2 s + 3 a_1 s^2 + s^3$. Define the classical Cayley invariants $H := a_1^2 - a_2$, $G := a_3 - 3 a_1 a_2 + 2 a_1^3$, and shifted parameter $w := s + a_1$. Then $b_1 = w$, $b_2 = w^2 - H$, and $b_3 = w^3 - 3 H w + G$. Differentiating $-\log q_s(t)$ at $t = 0$ gives
+\begin{align*}
+D^2(-\log f)(e)[h_s, h_s] &= 9 b_1^2 - 6 b_2 \;=\; 3(3 b_1^2 - 2 b_2) \;=\; 3\bigl(w^2 + 2 H\bigr), \\
+D^3(-\log f)(e)[h_s, h_s, h_s] &= -6\bigl(9 b_1^3 - 9 b_1 b_2 + b_3\bigr) \;=\; -6\bigl(w^3 + 6 H w + G\bigr).
+\end{align*}
+Hence for every $s \in \R$ we obtain the exact \emph{Cayley self-concordance master identity} (formalized in Lean~4 as \code{MB35.thm1_cayley_sc_master_identity}):
+\begin{equation}\label{eq:cayley-master}
+4\bigl(D^2(-\log f)(e)[h_s, h_s]\bigr)^3 - \bigl(D^3(-\log f)(e)[h_s, h_s, h_s]\bigr)^2
+\;=\; 36\Bigl[3\bigl(w^2 + 2 H\bigr)^3 - \bigl(w^3 + 6 H w + G\bigr)^2\Bigr].
+\end{equation}
+Recall that the homogeneous binary cubic $f(u e + v h) = u^3 + 3 a_1 u^2 v + 3 a_2 u v^2 + a_3 v^3$ has all roots real in $\RP^1$ if and only if its discriminant satisfies $\Delta = 27(4 H^3 - G^2) \ge 0$ (including the degenerate case $a_3 = 0$, where $4 H^3 - G^2 = a_2^2(3 a_1^2 - 4 a_2)$, which is $\ge 0$ iff $a_2 = 0$ or the quadratic $u^2 + 3 a_1 u v + 3 a_2 v^2$ has real roots). We analyze all cases of $(H, G)$:
+
+\medskip
+\noindent\textbf{Necessity (ii) $\Rightarrow$ (i).} Suppose~\eqref{eq:pointwise-2sc} holds at $e$.
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item If $H < 0$, taking $w = 0$ ($s = -a_1$) gives $D^2(-\log f)(e)[h_s, h_s] = 6 H < 0$, contradicting~\eqref{eq:pointwise-2sc}.
+\item If $H = 0$ and $G \ne 0$, taking $w \ne 0$ gives $D^2 = 3 w^2 > 0$ and $|D^3| / (D^2)^{3/2} = \frac{2}{\sqrt{3}}|w^3 + G|/|w|^3 \to +\infty$ as $w \to 0$, contradicting~\eqref{eq:pointwise-2sc}.
+\item If $H = 0$ and $G = 0$, then $a_2 = a_1^2$ and $a_3 = a_1^3$, so $f(u e + v h) = (u + a_1 v)^3$ has a triple real root.
+\item If $H > 0$, set $w = \sgn(G)\sqrt{H}$ (i.e., $h_s = h_*$). Then $w^2 + 2 H = 3 H$ and $|w^3 + 6 H w + G| = |G| + 7 H^{3/2}$, giving $D^2 = 9 H > 0$, $|D^3| = 6(|G| + 7 H^{3/2})$, and
+\[
+3(3 H)^3 - \bigl(|G| + 7 H^{3/2}\bigr)^2 \;=\; 81 H^3 - \bigl(|G| + 7 H^{3/2}\bigr)^2 \;=\; \bigl(2 H^{3/2} - |G|\bigr)\bigl(16 H^{3/2} + |G|\bigr),
+\]
+which establishes~\eqref{eq:thm1-violation} and~\eqref{eq:thm1-ratio}. Since~\eqref{eq:pointwise-2sc} forces the right-hand side of~\eqref{eq:thm1-violation} to be nonnegative, we obtain $|G| \le 2 H^{3/2}$, i.e., $4 H^3 - G^2 \ge 0$, so all roots are real.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Sufficiency (i) $\Rightarrow$ (ii).} Suppose $f(u e + v h)$ has only real roots for every $h \in \R^N$, so $4 H^3 - G^2 \ge 0$, hence $H \ge 0$ and $|G| \le 2 H^{3/2}$. For $H = 0$ we must have $G = 0$, giving $D^2 = 3 w^2 \ge 0$ and $3(w^2)^3 - (w^3)^2 = 2 w^6 \ge 0$. For $H > 0$, write $h_0 := \sqrt{H} > 0$, so $G \in [-2 h_0^3, 2 h_0^3]$, and set $Q(G) := 3(w^2 + 2 h_0^2)^3 - (w^3 + 6 h_0^2 w + G)^2$. Since $Q(G)$ is a quadratic in $G$ with leading term $-G^2$, it satisfies the exact concavity identity (Lean~4 \code{MB35.thm3_cubic_real_rooted_2sc_sufficiency})
+\[
+4 h_0^3\, Q(G) \;=\; (2 h_0^3 - G)\,Q(-2 h_0^3) \;+\; (2 h_0^3 + G)\,Q(2 h_0^3) \;+\; 4 h_0^3\bigl(4 h_0^6 - G^2\bigr).
+\]
+At the two endpoints $G = \pm 2 h_0^3$, substituting $w = \pm h_0 u$ yields the exact sum-of-squares factorization
+\begin{equation}\label{eq:cubic-sos}
+3\bigl(u^2 + 2\bigr)^3 - \bigl(u^3 + 6 u + 2\bigr)^2
+\;=\; 2(u - 1)^2\Bigl[(u^2 + u + 2)^2 + (u + 2)^2 + 2\Bigr] \;\ge\; 0.
+\end{equation}
+Hence $Q(\pm 2 h_0^3) \ge 0$, and therefore $Q(G) \ge 0$ for every $w \in \R$ (in particular $w = a_1$, i.e., $s = 0$). Finally, for $f \in \Lcone_3^N$ and $e \in \R_{>0}^N$, hyperbolicity in direction $e$ is equivalent to hyperbolicity with respect to every direction in $\R_{>0}^N$ (by G\aa rding's theorem, since $\R_{>0}^N$ is contained in the connected hyperbolicity cone whenever $f$ has nonnegative coefficients and is hyperbolic at $e$), i.e., $f \in \RScone_3^N$.
+\end{proof}
+
+\begin{remark}[Strictly Interior Lorentzian Cubic Violation at $e = (1,1)$]
+Consider $f(x,y) = x^3 + 6 x^2 y + \frac{45}{4} x y^2 + y^3$. Its normalized coefficients $(1, 2, \frac{15}{4}, 1)$ satisfy the strict Lorentzian inequalities $2^2 > \frac{15}{4}$ and $(\frac{15}{4})^2 > 2$, so $f \in \operatorname{int}(\Lcone_3^2)$, yet $\Delta/27 = -\frac{483}{16} < 0$. As verified in zero-float Suite~1, pointwise $2$-self-concordance already fails strictly at $e = (1,1)$ (and at $e = (1, 10^{-3})$).
+\end{remark}
+
+% =============================================================================
+\section{Theorem 2: Universal Degree-\texorpdfstring{$d \ge 4$}{d >= 4} Phase Transition (\texorpdfstring{$a_*(d) \equiv 3/4$}{a*(d) = 3/4}) and \texorpdfstring{$\Omega(N^{3/2})$}{Omega(N3/2)} Blow-Up on \texorpdfstring{$\Dcone_3^N$}{D3N}}\label{sec:thm2}
+% =============================================================================
+
+We next show that Theorem~\ref{thm:cubic-converse} is a sharp degree-$3$ phenomenon: for every $d \ge 4$, G\"uler's converse fails strictly on $\R_{>0}^2$ across an explicit universal parameter window, while finite self-concordance fails not only on $\Lcone_d^N$ but even inside the dual-stable cone $\Dcone_3^N$.
+
+\begin{theorem}[Universal $a_*(d) \equiv \frac{3}{4}$ Phase Transition and $\Dcone_3^N$ Blow-Up]\label{thm:deg4-transition}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+\item \textbf{Exact Degree-$d \ge 3$ Dichotomy and Strict Failure of G\"uler's Converse for All $d \ge 4$.}
+For every integer $d \ge 3$ and real parameter $a \in (0, 1]$, define the bivariate Lorentzian polynomial
+\begin{equation}\label{eq:gda-def}
+g_{d,a}(x,y) \;:=\; y^{d-2}\!\left(\binom{d}{2} x^2 + d x y + a y^2\right) \;\in\; \Lcone_d^2.
+\end{equation}
+Then:
+\begin{equation}\label{eq:gda-thresholds}
+g_{d,a} \in \RScone_d^2 \iff a \le \frac{d}{2(d-1)},
+\qquad
+\SC_{\R_{>0}^2}(g_{d,a}) \le 2 \iff a \le \frac{3}{4},
+\qquad
+\SC_{\R_{>0}^2}(g_{d,1}) = +\infty.
+\end{equation}
+In particular, for every $d \ge 4$ we have $\frac{d}{2(d-1)} < \frac{3}{4}$, so every $a \in \bigl(\frac{d}{2(d-1)}, \frac{3}{4}\bigr]$ yields a strictly non-hyperbolic Lorentzian polynomial $g_{d,a} \in \Lcone_d^2 \setminus \RScone_d^2$ whose $-\log g_{d,a}$ is globally $2$-self-concordant on $\R_{>0}^2$.
+
+\item \textbf{Exact $\Omega(N^{3/2})$ Self-Concordance Blow-Up on the Dual-Stable Cone $\Dcone_3^N$.}
+For the smooth point blow-up volume polynomials $V^{(3)}_{m,k}(x,y) := e_3(x_1,\dots,x_m,y_1,\dots,y_k) - e_3(y_1,\dots,y_k) \in \Dcone_3^{m+k}$ of $\Bl_1(\PP^3)$~\cite{Ma2026MB33A}, the two-block invariant is $a_{m,k} = \frac{(m-2)(k-1)}{(m-1)k}$, giving:
+\begin{align}
+\SC_{\R_{>0}^{16}}\bigl(V^{(3)}_{8,8}\bigr) &\ge 2 \quad (a_{8,8} = \tfrac{3}{4}), \qquad
+\SC_{\R_{>0}^{17}}\bigl(V^{(3)}_{8,9}\bigr) \ge \frac{6\sqrt{3}}{(9 - \frac{128}{21})^{3/2}} = \sqrt{\frac{1000188}{226981}} > 2.099 > 2, \label{eq:bl-cross} \\
+\SC_{\R_{>0}^{2m}}\bigl(V^{(3)}_{m,m}\bigr) &\ge \frac{m^{3/2}(1 - 6/m)}{4\sqrt{3}} \;=\; \Omega\bigl(N^{3/2}\bigr) \;\longrightarrow\; +\infty \qquad (N = 2m,\; m \ge 11). \label{eq:bl-blowup}
+\end{align}
+Hence neither $\Lcone_d^N$ nor $\Dcone_d^N$ admits any finite dimension-free self-concordance constant for $d \ge 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} The binomial-normalized coefficients of $g_{d,a}$ are $(0,\dots,0, 1, 1, a)$, which are log-concave without internal zeros iff $0 \le a \le 1$, so $g_{d,a} \in \Lcone_d^2$. Its quadratic factor $\binom{d}{2}x^2 + d x y + a y^2$ has discriminant $d^2 - 2 d(d-1)a \ge 0 \iff a \le \frac{d}{2(d-1)}$, proving the first equivalence in~\eqref{eq:gda-thresholds}. If $a \le \frac{d}{2(d-1)}$, then $g_{d,a} \in \RScone_d^2$ and $\SC_{\R_{>0}^2}(g_{d,a}) \le 2$ by G\"uler's theorem~\cite{Guler1997}.
+
+Assume now $a \in [\frac{d}{2(d-1)}, 1]$. Fix any point $(x,y) \in \R_{>0}^2$ and any tangent vector $h = (h_0, h_1) \in \R^2 \setminus \{0\}$. By homogeneity, normalize $y = 1$ and write $u := x/y > 0$. Setting $\tilde{h}_0 := h_0 - u h_1$, we have $u + h_0 t = u(1 + h_1 t) + \tilde{h}_0 t$. If $\tilde{h}_0 = 0$, then $h = h_1(u, 1)$ is radial, so $g_{d,a}(u+h_0 t, 1+h_1 t) = (1+h_1 t)^d g_{d,a}(u,1)$, giving $(-\log g)'' = d h_1^2$, $(-\log g)''' = -2 d h_1^3$, and ratio $\frac{2}{\sqrt{d}} \le \frac{2}{\sqrt{3}} < 2$.
+
+If $\tilde{h}_0 \ne 0$, rescale $t$ so $\tilde{h}_0 = 1$ and let $s := h_1$. Expanding around $u$:
+\begin{align*}
+g_{d,a}\bigl(u(1+s t) + t,\, 1 + s t\bigr)
+&= (1+s t)^{d-2}\biggl[\binom{d}{2} t^2 + d\bigl(1+(d-1)u\bigr) t(1+st) \\
+&\qquad\qquad\qquad + \left(a + d u + \binom{d}{2}u^2\right)(1+st)^2\biggr].
+\end{align*}
+Rescaling $t \mapsto \bigl(1+(d-1)u\bigr) t$ reduces this (up to a positive constant factor that vanishes under $\log$) identically to the boundary jet $g_{d, a_{\mathrm{eff}}(u)}(t, 1 + s' t)$ with effective parameter (Lean~4 \code{MB35.thm4_deg_d_shift_invariance_identity})
+\begin{equation}\label{eq:shift-invariance}
+a_{\mathrm{eff}}(u) \;:=\; \frac{a + d u + \binom{d}{2} u^2}{\bigl(1 + (d-1) u\bigr)^2}
+\;=\; \frac{d}{2(d-1)} \;+\; \frac{a - \frac{d}{2(d-1)}}{\bigl(1 + (d-1) u\bigr)^2}.
+\end{equation}
+Since $a \ge \frac{d}{2(d-1)}$, as $u$ ranges over $(0,+\infty)$, $a_{\mathrm{eff}}(u)$ increases strictly to $a$ as $u \to 0^+$ and stays inside $\bigl(\frac{d}{2(d-1)}, a\bigr)$. Thus $\SC_{\R_{>0}^2}(g_{d,a}) \le 2$ holds iff the boundary jet $p(t) := g_{d,\tilde{a}}(t, 1 + s t)$ satisfies $4(D^2)^3 - (D^3)^2 \ge 0$ for all $\tilde{a} \in [\frac{d}{2(d-1)}, a]$ and all $s \in \R$.
+
+Write $\delta := 1 - \tilde{a} \in [0, \frac{d-2}{2(d-1)}]$ and $w := \tilde{a} s + 1$ (so $\tilde{a} s = w - 1$). Direct expansion of $-\log p(t) = -(d-2)\log(1+st) - \log\bigl(\tilde{a}(1+st)^2 + d t(1+st) + \binom{d}{2} t^2\bigr)$ at $t = 0$ yields the exact formulas
+\begin{align}
+\tilde{a}^2\, g_2(w) &= d\bigl(w^2 + (d-1)\delta\bigr), \label{eq:gda-g2} \\
+-\tilde{a}^3\, g_3(w) &= 2 d\left(w^3 + 3(d-1)\delta\, w + \frac{(d-1)(d-2)}{2}(3\delta - 1)\right). \label{eq:gda-g3}
+\end{align}
+Setting $t := 2 w$, $m := d - 1 \ge 2$, and multiplying $4(\tilde{a}^2 g_2)^3 - (-\tilde{a}^3 g_3)^2$ by $16/d^2$ produces the exact polynomial
+\begin{equation}\label{eq:E-master}
+E(d, \delta, t) \;:=\; d\bigl(t^2 + 4(d-1)\delta\bigr)^3 - \Bigl(t^3 + 12(d-1)\delta\, t + 4(d-1)(d-2)(3\delta - 1)\Bigr)^2.
+\end{equation}
+
+\smallskip
+\noindent\emph{Case 1: $a \le \frac{3}{4}$ ($\delta \in [\frac{1}{4}, \frac{d-2}{2(d-1)}]$).}
+Put $u_0 := 4 m \delta - m \in [0, m - 2]$. Expanding $E$ in powers of $u_0$ yields
+\[
+E \;=\; E_0 \;+\; 3 u_0 D_1 \;+\; 3 u_0^2 D_2 \;+\; (m+1) u_0^3,
+\]
+where the three pieces admit exact universal sum-of-squares identities (formalized in Lean~4 as \code{MB35.thm5_universal_deg_d_2sc_sos}):
+\begin{align*}
+E_0 &= m(t+1)^2\Bigl[(t^2 - t + m)^2 + (t - m)^2 + (m - 2)t^2 + m(m-1)\Bigr] \;\ge\; 0, \\
+2 m\, D_1 &= 2 m(m-1)(t-2)^2\bigl((t+1)^2 + 3\bigr) \\
+&\quad + (m-2)\Bigl[(2 m t - 2(m-1))^2 + 2(3 m^3 + m^2 - 4 m - 2)\Bigr] \;\ge\; 0, \\
+(3m-2)\bigl(D_1 + (m-2)D_2\bigr) &= (3m-2)(m-1)(t-2)^2\bigl((t+1)^2 + 3\bigr) \\
+&\quad + (m-2)\Bigl[\bigl((3m-2)t - 5(m-1)\bigr)^2 + 3(m-1)(m+1)^2\Bigr] \;\ge\; 0,
+\end{align*}
+since $3 m^3 + m^2 - 4 m - 2 = (m-2)(3m^2 + 7m + 10) + 18 \ge 18 > 0$ for all $m \ge 2$. When $m = 2$, $u_0 = 0$ and $E = E_0 \ge 0$. When $m \ge 3$, multiplying by $m - 2 > 0$ gives
+\[
+(m-2) E \;=\; (m-2)E_0 \;+\; 3 u_0\Bigl[(m - 2 - u_0) D_1 + u_0\bigl(D_1 + (m-2)D_2\bigr)\Bigr] \;+\; (m-2)(m+1) u_0^3 \;\ge\; 0.
+\]
+Thus $E \ge 0$ for every $t \in \R$ and every $\tilde{a} \in [\frac{d}{2(d-1)}, \frac{3}{4}]$, proving $\SC_{\R_{>0}^2}(g_{d,a}) \le 2$.
+
+\smallskip
+\noindent\emph{Case 2: $a \in (\frac{3}{4}, 1)$ ($\delta = \frac{1}{4} - \varepsilon$ with $0 < \varepsilon < \frac{1}{4}$).}
+Evaluating~\eqref{eq:E-master} at $t = -1$ ($w = -\frac{1}{2}$) yields (Lean~4 \code{MB35.thm6_universal_deg_d_strict_violation})
+\[
+E(d, \tfrac{1}{4} - \varepsilon, -1) \;=\; d\bigl(d - 4(d-1)\varepsilon\bigr)^3 - \bigl(d^2 + 12(d-1)(d-3)\varepsilon\bigr)^2 \;<\; d^4 - d^4 \;=\; 0,
+\]
+because $0 < d - 4(d-1)\varepsilon < d$ and $12(d-1)(d-3)\varepsilon \ge 0$. By continuity as $u \to 0^+$, $\SC_{\R_{>0}^2}(g_{d,a}) > 2$. Finally, at $w = 0$ ($t = 0$) in~\eqref{eq:gda-g2}--\eqref{eq:gda-g3},
+\begin{equation}\label{eq:w0-lb}
+\frac{|g_3(0)|}{g_2(0)^{3/2}} \;=\; \frac{(d-1)(d-2)(1 - 3\delta)}{\sqrt{d}\,\bigl((d-1)\delta\bigr)^{3/2}} \;\longrightarrow\; +\infty \qquad (\delta = 1 - a \to 0^+),
+\end{equation}
+and for $a = 1$ ($\delta = 0$), approaching $(0^+, 1)$ along $w = 0$ yields $g_2 \to 0^+$ while $|g_3| \to d(d-1)(d-2) > 0$, hence $\SC_{\R_{>0}^2}(g_{d,1}) = +\infty$.
+
+\medskip
+\noindent\textbf{Part (b).} Setting $x_1 = \dots = x_m = \xi > 0$ and $y_1 = \dots = y_k = \eta > 0$ restricts $V^{(3)}_{m,k} \in \Dcone_3^{m+k}$~\cite{Ma2026MB33A} to the bivariate cubic
+\[
+V^{(3)}_{m,k}(\xi\mathbf{1}_m, \eta\mathbf{1}_k) \;=\; \xi\!\left(\binom{m}{3}\xi^2 + \binom{m}{2}k\,\xi\eta + m\binom{k}{2}\eta^2\right),
+\]
+which coincides up to positive coordinate rescaling with $g_{3, a_{m,k}}(\eta, \xi)$ where
+\[
+a_{m,k} \;=\; \frac{3\binom{m}{3}\cdot m\binom{k}{2}}{\bigl(\binom{m}{2}k\bigr)^2} \;=\; \frac{(m-2)(k-1)}{(m-1)k}.
+\]
+At $d = 3$, evaluating~\eqref{eq:gda-g2}--\eqref{eq:gda-g3} at $w = -\frac{1}{2}$ gives $R(-\frac{1}{2}) = \frac{6\sqrt{3}}{(9 - 8 a_{m,k})^{3/2}}$, which equals $2$ at $(m,k) = (8,8)$ ($a_{8,8} = \frac{3}{4}$) and $\sqrt{1000188/226981} > 2$ at $(m,k) = (8,9)$ ($a_{8,9} = \frac{16}{21}$), establishing~\eqref{eq:bl-cross}. On the diagonal $m = k$, $a_{m,m} = \frac{m-2}{m}$, so $\delta = \frac{2}{m}$ and~\eqref{eq:w0-lb} gives
+\[
+\SC_{\R_{>0}^{2m}}\bigl(V^{(3)}_{m,m}\bigr) \;\ge\; \frac{2(1 - 6/m)}{\sqrt{3}\,(4/m)^{3/2}} \;=\; \frac{m^{3/2}(1 - 6/m)}{4\sqrt{3}},
+\]
+proving~\eqref{eq:bl-blowup} (and verified strictly $> 2$ for all $m \ge 11$ in Lean~4 \code{MB35.thm7_bl1_p3_d3_blowup_bounds}).
+\end{proof}
+
+\begin{remark}[Strictly Positive Interior Quartic Witness]
+Failure of G\"uler's converse at $d = 4$ is not an artifact of boundary zeros: the strictly positive, strictly interior symmetric quartic $x^4 + 8 x^3 y + \frac{93}{5} x^2 y^2 + 8 x y^3 + y^4 \in \operatorname{int}(\Lcone_4^2)$ has four non-real roots yet satisfies $\SC_{\R_{>0}^2} \approx 1.58 < 2$.
+\end{remark}
+
+% =============================================================================
+\section{Theorem 3: Sectional Curvature Rigidity of Cubic Hessian Manifolds}\label{sec:thm3}
+% =============================================================================
+
+We now prove that the Riemannian sectional curvature of $(\Omega, -\nabla^2\log f)$ obeys an exact parallel $d = 3 \leftrightarrow d \ge 4$ rigidity law, and we establish an exact hyperbolic-space isometry for multi-point blow-ups of $\PP^d$.
+
+\begin{theorem}[Sectional Curvature Rigidity, Constant-Curvature Blow-Ups, and Sign Reversal]\label{thm:curvature-rigidity}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+\item \textbf{Exact $SO(2)$-Harmonic Sectional Curvature Law ($N = 3$ Cubics).}
+Let $f \in \R[x_1,x_2,x_3]$ be any homogeneous cubic and let $e \in \R^3$ satisfy $f(e) > 0$ and $g(e) = -\nabla^2\log f(e) \succ 0$. In any $g(e)$-orthonormal basis $\{u, v\}$ of $(\nabla f(e))^\perp$, write the normalized Taylor expansion
+\[
+\frac{f(e + s u + t v)}{f(e)} \;=\; 1 - \frac{1}{2}(s^2 + t^2) + \frac{1}{6} C(s, t),
+\]
+and decompose the binary cubic $C(\cos\theta, \sin\theta) = A\cos(\theta - \alpha) + B\cos(3(\theta - \beta))$ ($A, B \ge 0$). Then the Riemannian sectional curvature of the tangent plane $\operatorname{span}\{u, v\}$ satisfies the exact $SO(2)$-invariant identity
+\begin{equation}\label{eq:harmonic-K}
+K(u, v) \;=\; -\frac{1}{3} \;-\; \frac{1}{18} A^2 \;+\; \frac{1}{2} B^2.
+\end{equation}
+
+\item \textbf{Sharp Universal Pinching $-\frac{3}{8} \le K \le 0$ for All $N = 3$ Hyperbolic Cubics.}
+If $f \in \R[x_1,x_2,x_3]$ is hyperbolic in direction $e$ with $g(e) \succ 0$, then every tangent $2$-plane $\operatorname{span}\{u, v\} = (\nabla f(e))^\perp$ satisfies
+\begin{equation}\label{eq:cubic-pinching}
+-\frac{3}{8} \;\le\; K(u, v) \;\le\; 0.
+\end{equation}
+Both endpoints are sharp: $K \equiv 0$ holds if and only if $A = 0, B = \sqrt{2/3}$ (products of three linear forms such as $f(x,y,z) = xyz$), while $K \equiv -\frac{3}{8}$ is attained identically by the hyperbolic product $f(x,y,z) = x(xy - z^2)$ (and approached asymptotically inside $\RScone_3^3$ by $x(xy + xz + yz)$ as $x \to +\infty$).
+
+\item \textbf{Global $\HH^{N-1}$ Isometry of $(N-1)$-Point Blow-Ups $\Bl_{N-1}(\PP^d)$ (All $d \ge 2, N \ge 3$).}
+On $\Omega_d^N := \{x \in \R_{>0}^N : x_0^d > \sum_{i=1}^{N-1} x_i^d\}$, the $\ell^d$-Lorentz / blow-up volume polynomial $f(x) = x_0^d - \sum_{i=1}^{N-1} x_i^d$ (linearly equivalent to the nef volume polynomial $(z_0 + \dots + z_{N-1})^d - \sum_{i=1}^{N-1} z_i^d$ of $\Bl_{N-1}(\PP^d)$) satisfies an exact global Riemannian isometry via $y_i = \frac{2}{d} x_i^{d/2}$ onto an open cone inside the product
+\begin{equation}\label{eq:blowup-isometry}
+\Bigl(\R,\; \frac{4}{d}\, d\tau^2\Bigr) \;\times\; \Bigl(\HH^{N-1},\; \frac{4(d-1)}{d}\, g_{\HH^{N-1}}\Bigr).
+\end{equation}
+In particular, every level-surface $2$-plane has exact constant negative sectional curvature
+\begin{equation}\label{eq:blowup-K}
+K \;\equiv\; -\frac{d}{4(d-1)} \qquad \Bigl(K = -\frac{1}{2}\text{ for }d=2,\quad K = -\frac{3}{8}\text{ for }d=3\Bigr),
+\end{equation}
+even though for every $d \ge 3$ the polynomial $f$ is non-hyperbolic and has $\SC(f) = +\infty$.
+
+\item \textbf{Positive Curvature Blow-Up on $\Lcone_3^3 \setminus \RScone_3^3$ and Sharp Degree-$4$ Linear-Product Sign Reversal.}
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+\item For every $c \in (0, 1]$, the strictly Lorentzian cubic $f_c(x,y,z) := (x+y+z)^3 - c(x^3+y^3+z^3) \in \Lcone_3^3$ has exact sectional curvature
+\begin{equation}\label{eq:fc-K}
+K_{f_c}(1,1,1) \;=\; \frac{3(1-c)}{8c} \;\longrightarrow\; +\infty \qquad (c \to 0^+).
+\end{equation}
+\item For every degree $d \ge 4$, the real-stable product of linear forms $h_d(x,y,z) := x y z (x+y+z)^{d-3} \in \RScone_d^3$ has strictly positive sectional curvature
+\begin{equation}\label{eq:hd-K}
+K_{h_d}(1,1,1) \;=\; \frac{d-3}{3d} \;>\; 0 \qquad \Bigl(K_{h_4}(1,1,1) = +\frac{1}{12}\Bigr).
+\end{equation}
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} By~\eqref{eq:radial-split}, $e_0 := e/\sqrt{3}$ satisfies $g(e_0, e_0) = 1$ and $g(e_0, u) = g(e_0, v) = 0$, so $\{e_0, u, v\}$ is a $g(e)$-orthonormal basis of $\R^3$. Since $g(x)$ is homogeneous of degree $-2$, Euler's theorem gives $T(e, X, Y) = D_e g(X, Y) = -2 g(X, Y)$, so $T_{011} = T_{022} = -2/\sqrt{3}$ and $T_{012} = 0$. Since $D f(e)[u] = D f(e)[v] = 0$, evaluating~\eqref{eq:skewness-tensor} on $\{u,v\}$ gives $T_{ijk} = -D^3 f(e)[e_i, e_j, e_k]/f(e) = -c_{ijk}$ for $i,j,k \in \{1,2\}$, where $C(s,t) = c_{30} s^3 + 3 c_{21} s^2 t + 3 c_{12} s t^2 + c_{03} t^3$. Substituting into~\eqref{eq:hessian-sectional} yields
+\[
+K(u, v) \;=\; \frac{1}{4}\left[\bigl(c_{21}^2 + c_{12}^2\bigr) - \left(\frac{4}{3} + c_{30} c_{12} + c_{21} c_{03}\right)\right]
+\;=\; -\frac{1}{3} + \frac{1}{4}\bigl(c_{21}^2 + c_{12}^2 - c_{30} c_{12} - c_{21} c_{03}\bigr).
+\]
+Rotating $\{u, v\}$ by angle $\beta$ leaves $K(u, v)$ invariant and brings $C(\cos\theta, \sin\theta)$ into the form $r\cos\theta + q\sin\theta + B\cos(3\theta)$ with $r^2 + q^2 = A^2$. Using $\cos(3\theta) = \cos^3\theta - 3\cos\theta\sin^2\theta$, matching coefficients gives $c_{30} = r + B$, $c_{21} = q/3$, $c_{12} = r/3 - B$, and $c_{03} = q$. Consequently (Lean~4 \code{MB35.thm8_harmonic_curvature_and_pinching_sos}),
+\[
+c_{21}^2 - c_{21} c_{03} = -\frac{2}{9} q^2, \qquad
+c_{12}(c_{12} - c_{30}) = \left(\frac{r}{3} - B\right)\left(-\frac{2r}{3} - 2B\right) = -\frac{2}{9} r^2 + 2 B^2,
+\]
+where the cross term $r B$ cancels identically, yielding $K(u, v) = -\frac{1}{3} - \frac{1}{18}A^2 + \frac{1}{2}B^2$.
+
+\medskip
+\noindent\textbf{Part (b).} Along any unit direction $h_\theta = \cos\theta\, u + \sin\theta\, v$, the univariate cubic $p_\theta(t) = 1 - \frac{1}{2} t^2 + \frac{1}{6} C(\theta) t^3$ has Cayley invariants $H = \frac{1}{6}$ and $G = \frac{1}{6} C(\theta)$. Hyperbolicity forces $4 H^3 - G^2 \ge 0$, which is equivalent to
+\begin{equation}\label{eq:C-sup-bound}
+\bigl|C(\theta)\bigr| \;=\; \bigl|A\cos(\theta - \alpha) + B\cos(3\theta)\bigr| \;\le\; \sqrt{\frac{2}{3}} \qquad \forall\,\theta \in [0, 2\pi].
+\end{equation}
+\emph{Upper bound ($K \le 0$).} Averaging~\eqref{eq:C-sup-bound} over $\theta \in \{0, \frac{2\pi}{3}, \frac{4\pi}{3}\}$ eliminates the first harmonic and yields $B = \frac{1}{3}\sum_{j=0}^2 C(\frac{2\pi j}{3}) \le \sqrt{\frac{2}{3}}$, so $B^2 \le \frac{2}{3}$ and $K = -\frac{1}{3} - \frac{1}{18} A^2 + \frac{1}{2} B^2 \le 0$, with equality iff $A = 0$ and $B = \sqrt{2/3}$.
+
+\emph{Lower bound ($K \ge -\frac{3}{8}$).} By~\eqref{eq:harmonic-K}, $K \ge -\frac{3}{8}$ is equivalent to $A^2 - 9 B^2 \le \frac{3}{4}$. Symmetrizing $C$ around $\alpha$ gives
+\[
+\frac{C(\alpha + \phi) + C(\alpha - \phi)}{2} \;=\; A\cos\phi + B\cos(3\alpha)\cos(3\phi) \;=\; (A + 3 b) x - 4 b x^3,
+\]
+where $x := \cos\phi \in [-1, 1]$ and $b := -B\cos(3\alpha)$ satisfies $|b| \le B$. By~\eqref{eq:C-sup-bound}, $|(A + 3 b)x - 4 b x^3| \le \sqrt{\frac{2}{3}}$ for all $x \in [-1, 1]$, and $A^2 - 9 B^2 \le A^2 - 9 b^2$. We check three exhaustive cases:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item If $b \le 0$, setting $x = 1$ gives $A + |b| = A - b \le \sqrt{\frac{2}{3}}$, so $A^2 - 9 B^2 \le A^2 \le \frac{2}{3} < \frac{3}{4}$.
+\item If $b > 0$ and $A \le 3 b$, then $A^2 - 9 B^2 \le A^2 - 9 b^2 \le 0 < \frac{3}{4}$.
+\item If $b > 0$ and $A \ge 9 b$, setting $x = 1$ gives $A \le \sqrt{\frac{2}{3}} + b$, whence
+\[
+A^2 - 9 B^2 \;\le\; \Bigl(\sqrt{\tfrac{2}{3}} + b\Bigr)^2 - 9 b^2 \;=\; \frac{3}{4} - 8\Bigl(b - \frac{1}{8}\sqrt{\frac{2}{3}}\Bigr)^2 \;\le\; \frac{3}{4}.
+\]
+\item If $b > 0$ and $3 b < A < 9 b$, write $A = t b$ ($t \in (3, 9)$). The interior critical point $x_* = \sqrt{\frac{t+3}{12}} \in (\frac{1}{\sqrt{2}}, 1)$ satisfies $\frac{2}{3}(A+3b)x_* = \frac{(t+3)^{3/2} b}{3\sqrt{3}} \le \sqrt{\frac{2}{3}}$, so $(t+3)^3 b^2 \le 18$. Therefore
+\[
+A^2 - 9 B^2 \;\le\; (t^2 - 9) b^2 \;\le\; \frac{18(t-3)}{(t+3)^2} \;=\; \frac{3}{4} - \frac{3(t-9)^2}{4(t+3)^2} \;<\; \frac{3}{4}.
+\]
+\end{itemize}
+Both perfect-square identities are formally certified in Lean~4 (\code{MB35.thm8_harmonic_curvature_and_pinching_sos}). Equality $K = -\frac{3}{8}$ is directly verified for $f(x,y,z) = x(xy - z^2)$ in zero-float Suite~3.
+
+\medskip
+\noindent\textbf{Part (c).} Let $\varepsilon_0 = 1$ and $\varepsilon_i = -1$ ($1 \le i \le N-1$), so $f(x) = \sum_{i=0}^{N-1} \varepsilon_i x_i^d$, $f_i = d \varepsilon_i x_i^{d-1}$, and $f_{ij} = d(d-1)\varepsilon_i x_i^{d-2}\delta_{ij}$. Under the diffeomorphism $y_i = \frac{2}{d} x_i^{d/2}$ ($dy_i = x_i^{d/2 - 1} dx_i$), we have $x_i^{d-2} dx_i^2 = dy_i^2$, $x_i^{d-1} dx_i = \frac{d}{2} y_i dy_i$, and $f(x) = \frac{d^2}{4} q(y)$ where $q(y) := y_0^2 - \sum_{i=1}^{N-1} y_i^2 > 0$. Setting $r := \sqrt{q(y)} = e^\tau$ and $\hat{y} := y / r \in \HH^{N-1}$ (with standard constant curvature $-1$ hyperbolic metric $g_{\HH^{N-1}} = -d\hat{y}_0^2 + \sum_{i=1}^{N-1} d\hat{y}_i^2$), we compute
+\begin{align*}
+ds^2 \;=\; \frac{(df)^2}{f^2} - \frac{\sum_i f_{ii} dx_i^2}{f}
+&= 4\frac{dr^2}{r^2} - \frac{4(d-1)}{d}\frac{dy_0^2 - \sum_{i\ge 1} dy_i^2}{r^2} \\
+&= 4\frac{dr^2}{r^2} - \frac{4(d-1)}{d}\left(\frac{dr^2}{r^2} - g_{\HH^{N-1}}\right)
+\;=\; \frac{4}{d}\, d\tau^2 \;+\; \frac{4(d-1)}{d}\, g_{\HH^{N-1}}.
+\end{align*}
+Scaling $g_{\HH^{N-1}}$ by $\lambda = \frac{4(d-1)}{d}$ scales all level-surface sectional curvatures to $-1/\lambda = -\frac{d}{4(d-1)}$, establishing~\eqref{eq:blowup-isometry}--\eqref{eq:blowup-K}.
+
+\medskip
+\noindent\textbf{Part (d).}
+\emph{(i)} For $f_c(x,y,z) = (x+y+z)^3 - c(x^3+y^3+z^3)$ at $e = (1,1,1)$, we have $f_c(e) = 3(9-c)$ and $\nabla^2 f_c(e) = 18\mathbf{1}\mathbf{1}^\top - 6 c I$, so on $\mathbf{1}^\perp$ the Hessian metric is $g|_{\mathbf{1}^\perp} = \frac{2c}{9-c} I$. Taking Euclidean orthonormal $u_0 = \frac{1}{\sqrt{2}}(1,-1,0)$ and $v_0 = \frac{1}{\sqrt{6}}(1,1,-2)$ in $\mathbf{1}^\perp$, the $g(e)$-orthonormal frame is $U = \sqrt{\frac{9-c}{2c}} u_0$, $V = \sqrt{\frac{9-c}{2c}} v_0$. For any $w \in \mathbf{1}^\perp$, $w_1+w_2+w_3 = 0$ eliminates the $(x+y+z)^3$ term, so $D^3 f_c(e)[w,w,w] = -6 c \sum_{i=1}^3 w_i^3$. Since $\sum_i (\cos\theta\, u_{0,i} + \sin\theta\, v_{0,i})^3 = -\frac{1}{\sqrt{6}}\sin(3\theta)$, we get $A = 0$ and $B^2 = \bigl(\frac{2c}{9-c}\bigr)^2 \bigl(\frac{9-c}{2c}\bigr)^3 \frac{1}{6} = \frac{9-c}{12c}$. Plugging into~\eqref{eq:harmonic-K} yields $K_{f_c}(1,1,1) = -\frac{1}{3} + \frac{9-c}{24c} = \frac{3(1-c)}{8c}$.
+
+\emph{(ii)} For $h_d(x,y,z) = xyz(x+y+z)^m$ ($m := d - 3 \ge 1$) at $e = (1,1,1)$, $-\log h_d = -\log x - \log y - \log z - m\log(x+y+z)$ gives $g = I + \frac{m}{9} J$ (where $J = \mathbf{1}\mathbf{1}^\top$), $g^{-1} = I - \frac{m}{3(m+3)} J$, and $T_{ijk} = -2(\delta_{ijk} + \frac{m}{27})$. On the $g$-orthogonal basis $u = (1,-1,0)$ ($g(u,u) = 2$) and $v = (1,1,-2)$ ($g(v,v) = 6$) of $\mathbf{1}^\perp$, we have $\sum u_i = \sum v_i = 0$, hence
+\[
+T(u,u) = -2(1,1,0), \qquad T(v,v) = -2(1,1,4), \qquad T(u,v) = -2(1,-1,0).
+\]
+Consequently $\|T(u,v)\|_{g^{-1}}^2 = 8$, while $\langle T(u,u), T(v,v)\rangle_{g^{-1}} = 8 - \frac{m}{3(m+3)}(-4)(-12) = 8 - \frac{16m}{m+3}$. Substituting into~\eqref{eq:hessian-sectional} yields
+\[
+K_{h_d}(1,1,1) \;=\; \frac{8 - (8 - \frac{16m}{m+3})}{4 \cdot 2 \cdot 6} \;=\; \frac{m}{3(m+3)} \;=\; \frac{d-3}{3d} \;>\; 0. \qedhere
+\]
+\end{proof}
+
+% =============================================================================
+\section{Theorem 4: Exact Monge--Amp\`ere--Fisher Bridge and Primal--Dual Isometry}\label{sec:thm4}
+% =============================================================================
+
+Finally, we connect the projective Hessian geometry of $(\R_{>0}^N, -\nabla^2\log f)$ directly to the exponential-family Fisher information geometry on multiaffine Lorentzian and dual-stable cones.
+
+\begin{theorem}[Exact Monge--Amp\`ere--Fisher Bridge and Primal--Dual Information Isometry]\label{thm:monge-ampere-fisher}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+\item \textbf{Euler--Monge--Amp\`ere Determinant Identity (All Homogeneous Polynomials).}
+For every homogeneous polynomial $f \in \R[x_1,\dots,x_N]$ of degree $d \ge 2$ and every $x \in \R^N$ with $f(x) \ne 0$,
+\begin{equation}\label{eq:euler-ma-bridge}
+\det\bigl(-\nabla^2_x \log f(x)\bigr) \;=\; \frac{(-1)^{N-1}}{(d-1)\, f(x)^N} \det\bigl(\nabla^2_x f(x)\bigr).
+\end{equation}
+
+\item \textbf{Exact Multiaffine Fisher--Hessian Bridge.}
+Let $f(x) = \sum_{|S|=d} c_S x^S$ be multiaffine with $c_S \ge 0$ (not all zero). In exponential coordinates $x_i = e^{\theta_i}$ ($X := \diag(x_1,\dots,x_N)$), let $\Phi(\theta) := \log f(e^\theta)$ be the cumulant generating function of the tilted measure $\mu_\theta(S) \propto c_S e^{\theta\cdot \mathbf{1}_S}$, with marginal vector $p(\theta) = \nabla_\theta\Phi(\theta)$, marginal matrix $P(\theta) := \diag(p_1,\dots,p_N)$, and Fisher information (covariance) matrix $\mathcal{I}(\theta) := \nabla^2_\theta\Phi(\theta) = \operatorname{Cov}_{\mu_\theta}(\mathbf{1}_S)$. Then
+\begin{equation}\label{eq:fisher-hessian}
+g^{\mathrm{H}}_f(\theta) \;:=\; X\bigl(-\nabla^2_x\log f(x)\bigr) X \;=\; P(\theta) - \mathcal{I}(\theta),
+\end{equation}
+and hence
+\begin{equation}\label{eq:fisher-ma-det}
+\det\bigl(P(\theta) - \mathcal{I}(\theta)\bigr) \;=\; \frac{(-1)^{N-1}\prod_{i=1}^N x_i^2}{(d-1)\, f(x)^N} \det\bigl(\nabla^2_x f(x)\bigr).
+\end{equation}
+For every $f \in \Lcone_d^{N,\mathrm{ma}}$, $g^{\mathrm{H}}_f(\theta) = P(\theta) - \mathcal{I}(\theta) \succeq 0$ and $\det(P(\theta) - \mathcal{I}(\theta)) \ge 0$.
+
+\item \textbf{Primal--Dual Fisher Isometry and Sharp Spectral Contraction on $\Dcone_d^N$.}
+Under primal--dual inversion $f^*(x) := (\prod_{i=1}^N x_i) f(x_1^{-1},\dots,x_N^{-1})$, the reflection $\theta \mapsto -\theta$ is an exact Riemannian isometry between the Fisher manifolds $(\R^N, \mathcal{I}_f)$ and $(\R^N, \mathcal{I}_{f^*})$:
+\begin{equation}\label{eq:fisher-isometry}
+p_{f^*}(-\theta) \;=\; \mathbf{1} - p_f(\theta), \qquad \mathcal{I}_{f^*}(-\theta) \;=\; \mathcal{I}_f(\theta).
+\end{equation}
+Consequently, for every dual-stable Lorentzian polynomial $f \in \Dcone_d^N$ and every $\theta \in \R^N$:
+\begin{align}
+g^{\mathrm{H}}_f(\theta) + g^{\mathrm{H}}_{f^*}(-\theta) &= I - 2\,\mathcal{I}(\theta) \;\succeq\; 0
+\qquad\Longrightarrow\qquad \lambda_{\max}\bigl(\mathcal{I}(\theta)\bigr) \;\le\; \frac{1}{2}, \label{eq:spectral-cap} \\
+\mathcal{I}(\theta) &\preceq\; 2\,P(\theta)\bigl(I - P(\theta)\bigr) \;=\; 2\,\mathcal{I}_{\mathrm{prod}}(\theta), \label{eq:harmonic-dom}
+\end{align}
+where $\mathcal{I}_{\mathrm{prod}}(\theta) = \diag(p_i(1-p_i))$ is the product-Bernoulli Fisher metric. Moreover, the universal spectral cap $\lambda_{\max}(\mathcal{I}(\theta)) \le \frac{1}{2}$ in~\eqref{eq:spectral-cap} is sharp (attained on $f(x) = (x_1+x_2)(x_3+x_4) \in \Dcone_2^4$ at $\theta = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} Put $H := \nabla^2_x f(x)$ and $v := \nabla_x f(x)$. By Euler's homogeneity theorem, $H x = (d-1)v$ and $v^\top x = d f(x)$. Assume first that $\det H \ne 0$; then $H^{-1} v = \frac{1}{d-1} x$, so $v^\top H^{-1} v = \frac{d}{d-1} f(x)$. Applying the matrix determinant lemma $\det(A + u w^\top) = \det(A)(1 + w^\top A^{-1} u)$ to $-\nabla^2_x\log f(x) = \frac{1}{f(x)}\bigl(-H + \frac{1}{f(x)} v v^\top\bigr)$ yields
+\begin{align*}
+\det\bigl(-\nabla^2_x\log f(x)\bigr)
+&= \frac{\det(-H)}{f(x)^N}\left(1 - \frac{1}{f(x)} v^\top H^{-1} v\right) \\
+&= \frac{(-1)^N\det H}{f(x)^N}\left(1 - \frac{d}{d-1}\right)
+\;=\; \frac{(-1)^{N-1}}{(d-1) f(x)^N}\det H.
+\end{align*}
+Multiplying both sides by $(d-1)f(x)^{2N}$ produces a polynomial identity in the coefficients of $f$ and $x$, which therefore holds unconditionally even when $\det H = 0$.
+
+\medskip
+\noindent\textbf{Part (b).} Differentiating $\Phi(\theta) = \log f(e^\theta)$ gives $\partial_{\theta_i}\Phi = x_i f_i / f = p_i(\theta)$ and
+\[
+\mathcal{I}_{ij}(\theta) \;=\; \partial_{\theta_i}\partial_{\theta_j}\Phi(\theta)
+\;=\; \delta_{ij} p_i(\theta) + \frac{x_i x_j f_{ij}}{f} - \frac{x_i x_j f_i f_j}{f^2}.
+\]
+Because $f$ is multiaffine, $f_{ii} \equiv 0$, so the identity holds for both $i = j$ and $i \ne j$ in the unified matrix form $\mathcal{I}(\theta) = P(\theta) - X(-\nabla^2_x\log f(x))X$, giving~\eqref{eq:fisher-hessian}. Taking determinants and substituting~\eqref{eq:euler-ma-bridge} immediately yields~\eqref{eq:fisher-ma-det}.
+
+\medskip
+\noindent\textbf{Part (c).} From $f^*(e^\theta) = e^{\sum_i \theta_i} f(e^{-\theta})$, we obtain $\Phi_{f^*}(\theta) = \sum_{i=1}^N \theta_i + \Phi_f(-\theta)$. Differentiating once and twice gives~\eqref{eq:fisher-isometry}. When $f \in \Dcone_d^N$, both $f$ and $f^*$ are Lorentzian, so $g^{\mathrm{H}}_f(\theta) = P(\theta) - \mathcal{I}(\theta) \succeq 0$ and $g^{\mathrm{H}}_{f^*}(-\theta) = (I - P(\theta)) - \mathcal{I}(\theta) \succeq 0$. Adding these two positive semidefinite matrices yields $I - 2\mathcal{I}(\theta) \succeq 0$, proving~\eqref{eq:spectral-cap}. Furthermore, for any $v \in \R^N$ and any decomposition $v = a + b$ with $a_i = (1-p_i)v_i$ and $b_i = p_i v_i$, applying $a^\top \mathcal{I} a \le a^\top P a$ and $b^\top \mathcal{I} b \le b^\top (I-P) b$ together with the parallel-sum identity $p_i a_i^2 + (1-p_i)b_i^2 - p_i(1-p_i)(a_i-b_i)^2 = (p_i a_i + (1-p_i)b_i)^2 \ge 0$ (Lean~4 \code{MB35.thm10_monge_ampere_fisher_primal_dual}; cf.~\cite{Ma2026MB31}) yields $v^\top \mathcal{I} v \le 2 \sum_{i=1}^N p_i(1-p_i) v_i^2$, establishing~\eqref{eq:harmonic-dom}. Finally, for $f(x) = (x_1+x_2)(x_3+x_4)$ at $\theta = 0$, $\mathcal{I}(0) = \frac{1}{4}\bigl(\begin{smallmatrix} 1 & -1 \\ -1 & 1 \end{smallmatrix}\bigr) \oplus \frac{1}{4}\bigl(\begin{smallmatrix} 1 & -1 \\ -1 & 1 \end{smallmatrix}\bigr)$ has largest eigenvalue $\frac{1}{2}$ on $(1,-1,0,0)$.
+\end{proof}
+
+% =============================================================================
+\section{Dual-Engine Machine Verification (QNS Standard B)}\label{sec:audit}
+% =============================================================================
+
+Every core algebraic identity, sum-of-squares certificate, exact curvature witness, and Monge--Amp\`ere--Fisher matrix verification in Theorems~\ref{thm:cubic-converse}--\ref{thm:monge-ampere-fisher} has been independently audited under QNS Standard~B by two zero-dependency engines:
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Engine A (Standalone Pure-Python-3 Zero-Float Exact Verifier):}
+\code{verify_mb35_lorentzian_sc_curvature_fisher_v1_20261222.py} uses only the Python~3 standard library (\code{fractions.Fraction}, \code{math}, \code{hashlib}, \code{json}) with zero floating-point arithmetic. Running twice under \code{python3 -W error} passes \textbf{4/4 suites} with bit-identical \textbf{0-Diff} determinism:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Verifier SHA-256: \code{04942a5e1b93ec6304487edfeb3bb048c078ff9415df3335baba8385896ae79e}
+\item SSOT JSON SHA-256: \code{65326af3d7a92862f7b4e9fdd64c38bc5a33222efe47b0a0f106344edb87c7f5}
+\item Canonical Payload SHA-256: \code{db7c6736db5940dae9e84226b801ffe9cc964148baf44333f3d0229fe6e86f81}
+\end{itemize}
+
+\item \textbf{Engine B (Zero-Import Pure-\code{Init} Lean~4.37.1 Formal Kernel):}
+\code{MB35_Lorentzian_SC_Curvature_Fisher_Kernel_V1.lean} (SHA-256: \code{d9d56faa44fb451fc88df7ab92c8fe172b9485afc4b084fcd6484f58dbfb79d4}) contains zero \code{import} statements (pure \code{Init}, 0 Mathlib) and compiles under Lean~4.37.1 with \code{EXIT 0}, \textbf{10/10} public theorems verified, 0 warnings, 0 \code{sorryAx}, and 0 \code{Lean.ofReduceBool}:
+\code{thm1_cayley_sc_master_identity},
+\code{thm2_cubic_violation_and_extremal_sos},
+\code{thm3_cubic_real_rooted_2sc_sufficiency},
+\code{thm4_deg_d_shift_invariance_identity},
+\code{thm5_universal_deg_d_2sc_sos},
+\code{thm6_universal_deg_d_strict_violation},
+\code{thm7_bl1_p3_d3_blowup_bounds},
+\code{thm8_harmonic_curvature_and_pinching_sos},
+\code{thm9_curvature_contrast_fc_and_hd}, and
+\code{thm10_monge_ampere_fisher_primal_dual}.
+
+\item \textbf{Independent Replay Harness:}
+\code{run_python_lean_mb35_v1_20261222.py} (SHA-256: \code{523cefe5c437b6d288a6e930e28baa060840498e9b46f899d49c029969c858a9}) executes both engines from scratch, validates 0-Diff against the pinned SSOT, audits all 10 \code{#print axioms} lines, and emits \code{dual_engine_audit_mb35_v1_20261222.json} and \code{MB35_Dual_Engine_Replay_Report_v1_20261222.md}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{AmariNagaoka2000}
+S.-i.~Amari and H.~Nagaoka,
+\emph{Methods of Information Geometry},
+Translations of Mathematical Monographs, vol.~191, Amer.\ Math.\ Soc., Providence, RI, 2000.
+
+\bibitem{BrandenHuh2020}
+P.~Br\"and\'en and J.~Huh,
+\emph{Lorentzian polynomials},
+Ann.\ of Math.\ (2) \textbf{192} (2020), no.~3, 821--891.
+
+\bibitem{Guler1997}
+O.~G\"uler,
+\emph{Hyperbolic polynomials and interior point methods for convex programming},
+Math.\ Oper.\ Res.\ \textbf{22} (1997), no.~2, 350--377.
+
+\bibitem{HeltonVinnikov2007}
+J.~W.~Helton and V.~Vinnikov,
+\emph{Linear matrix inequality representation of sets},
+Comm.\ Pure Appl.\ Math.\ \textbf{60} (2007), no.~5, 654--674.
+
+\bibitem{Ma2026MB33A}
+N.~Ma,
+\emph{Universal Dual Stability and Exact Real-Stability Phase Transitions for Point Blow-Ups $\Bl_1(\PP^d)$, Higher Hirzebruch Bundles $\PP(\mathcal{O}_{\PP^{d-1}} \oplus \mathcal{O}_{\PP^{d-1}}(a))$, and Truncated Simplices},
+QNS Preprint M-B33A V1 (2026).
+
+\bibitem{Ma2026MB31}
+N.~Ma,
+\emph{Universal $\frac{1}{2}$-Fractional Log-Concavity, Exact $2$-Entropic Independence, and Discrete Ricci Curvature $\kappa \ge \frac{1}{2k}$ for Dual Strongly Log-Concave Distributions Beyond Strongly Rayleigh},
+QNS Preprint M-B31 V1 (2026).
+
+\bibitem{NesterovNemirovskii1994}
+Y.~Nesterov and A.~Nemirovskii,
+\emph{Interior-Point Polynomial Algorithms in Convex Programming},
+SIAM Studies in Applied Mathematics, vol.~13, SIAM, Philadelphia, PA, 1994.
+
+\bibitem{Shima2007}
+H.~Shima,
+\emph{The Geometry of Hessian Structures},
+World Scientific, Hackensack, NJ, 2007.
+
+\end{thebibliography}
+
+\end{document}

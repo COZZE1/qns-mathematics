@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\DeclareUrlCommand\code{\def\UrlFont{\small\ttfamily}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spanv}{\operatorname{span}}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\Dcone}{\mathrm{D}}
+\newcommand{\Lcone}{\mathrm{L}}
+\newcommand{\MV}{\mathrm{MV}}
+
+\title{\textbf{Universal Dual Stability and Exact Real-Stability Phase Transitions for Point Blow-Ups $\Bl_1(\PP^d)$, Higher Hirzebruch Bundles $\PP(\OO_{\PP^{d-1}} \oplus \OO_{\PP^{d-1}}(a))$, and Truncated Simplices}}
+
+\author{Nanjie Ma\thanks{Independent Researcher; ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}; Email: \texttt{phoenix-mx@hotmail.com}.}}
+
+\date{December 22, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We determine the exact hierarchy between dual-stable Lorentzianity ($\Dcone_d^N$) and real stability ($\RS_d^N$) for multiaffine volume polynomials of the one-point blow-up $\Bl_1(\PP^d)$, all higher Hirzebruch projective bundles $X_{d,a} = \PP(\OO_{\PP^{d-1}} \oplus \OO_{\PP^{d-1}}(a))$ ($a \ge 1$), and homothetically truncated $d$-simplices in $\R^d$. First, we prove \emph{universal dual stability}: for every $d \ge 2$, every $N \ge d$, and every $N$-tuple of nef divisors $D_i = h_i H - e_i E$ ($0 \le e_i \le h_i$) on $\Bl_1(\PP^d)$ (equivalently, every $N$-tuple of nef divisors on $X_{d,a}$), the multiaffine volume polynomial $V^{\mathrm{ma}}(x) = e_d(h \cdot x) - e_d(e \cdot x)$ lies in the dual-stable Lorentzian cone $\Dcone_d^N$. The proof is completely elementary, combining Br\"and\'en--Huh local-to-global reduction to $N = d + 2$, a rank-$2$ Sherman--Morrison determinant identity, level-block concavity on the monotone order simplex, and coordinatewise Cauchy--Schwarz concavity. Immediate consequences include unconditional real stability at $N = d + 2$, sharp dual-stable approximate Rayleigh constants $2 - 2/\min(d, N - d)$, and universal hereditary $1$-spectral independence.
+
+Second, we completely classify real stability of the extremal binary nef family $V^{(d)}_{m,k}(u,v) = e_d(u,v) - e_d(u)$ for every $d \ge 3$ and all $m, k \ge 0$ ($N = m + k$). By the two-block Grace--Walsh--Szeg\H{o} coincidence theorem, $V^{(d)}_{m,k} \in \RS_d^N$ if and only if $p^{(d)}_{m,k}(t) = \sum_{j=0}^{d-1} \binom{m}{j}\binom{k}{d-j} t^j$ is real-rooted. We uncover an exact hypergeometric involution $(d, m, k) \mapsto (k, m - d + k, d)$ preserving $N = m + k$, $m - d$, and real stability. For threefolds ($d = 3$), this yields the exact hyperbola law
+\[
+V^{(3)}_{m,k} \in \RS_3^{m+k} \iff (m - 4)(k - 5) \le 12 \qquad (m, k \ge 3),
+\]
+also proved directly via a four-line Maclaurin--Newton Rayleigh inequality. Hence every binary nef volume polynomial of $\Bl_1(\PP^3)$ is real stable for $N \le 16$ (with exact zero Rayleigh tangency at $(7,9)$ and $(8,8)$) and shatters at the exact critical threshold $N_*(3) = 17$ (witnessed by $(7,10)$, $(8,9)$, and $(9,8)$), establishing a sharp geometric contrast between untwisted products $\PP^1 \times \PP^2$ (real stable for all $N$) and twisted projective bundles $\PP(\OO_{\PP^2} \oplus \OO_{\PP^2}(a))$ ($\subseteq \Dcone_3^N$ for all $N$, yet $\not\subseteq \RS_3^N$ for all $N \ge 17$). Finally, for all dimensions $d \ge 3$, we prove the universal binary real-stability floor $N \le d + 4$ and the exact asymptotic threshold law $N_*(d) = d + 5$ for all $d \ge 12$, alongside the complete Sturm-certified threshold table for $3 \le d \le 11$. All algebraic identities, Sturm certifications, and Sylvester inertias are verified by a zero-float pure-Python-3 verifier (4/4 suites, 0-Diff) and a zero-import pure-\texttt{Init} Lean~4.37.1 kernel (9/9 theorems).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Following the foundational work of Br\"and\'en and Huh~\cite{BH20}, the volume polynomial of any tuple of nef divisors $D_1, \dots, D_N$ on an irreducible $d$-dimensional projective variety $X$ (and, via toric geometry, the mixed volume polynomial of any $N$ convex bodies in $\R^d$) lies in the Lorentzian cone $\Lcone_d^N$. Restricting to the square-free multiaffine sector $\Lcone_d^{N,\mathrm{ma}}$ reveals a refined strict hierarchy of positivity cones:
+\[
+\RS_d^N \;\subseteq\; \Dcone_d^N \;\subseteq\; \Lcone_d^{N,\mathrm{ma}},
+\]
+where $\RS_d^N$ is the cone of homogeneous degree-$d$ multiaffine \emph{real-stable} (equivalently, \emph{Rayleigh}~\cite{Bra07}) polynomials and $\Dcone_d^N := \{f \in \Lcone_d^{N,\mathrm{ma}} : f^* \in \Lcone_{N-d}^{N,\mathrm{ma}}\}$ is the \emph{dual-stable Lorentzian cone}, defined via the multiaffine Hodge/inversion dual
+\[
+f^*(x_1, \dots, x_N) := \left(\prod_{i=1}^N x_i\right) f(x_1^{-1}, \dots, x_N^{-1}) = \sum_{|S|=d} c_S x^{[N]\setminus S}.
+\]
+A central open problem in post-Br\"and\'en--Huh algebraic and convex geometry is to characterize precisely which algebraic varieties and convex body families produce multiaffine volume polynomials inside $\RS_d^N$ versus $\Dcone_d^N \setminus \RS_d^N$ versus $\Lcone_d^{N,\mathrm{ma}} \setminus \Dcone_d^N$.
+
+In prior work in this programme, we established two complementary pillars:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item For \emph{untwisted products} of surfaces and projective lines $X = S_1 \times \cdots \times S_r \times (\PP^1)^s$ (and direct products of planar convex bodies and segments), the multiaffine product stability theorem~\cite{Ma26_MB23A} proves $\Vol^{\mathrm{ma}}(X, N) \subseteq \RS_d^N$ for \emph{all} $N \ge d$. In particular, $\PP^1 \times \PP^2 = \PP(\OO_{\PP^2} \oplus \OO_{\PP^2})$ is universally real stable for every $N$.
+\item Conversely, for $3$-dimensional zonotopes (mixed volumes of line segments in $\R^3$), real stability holds for $N \le 6$ and breaks at $N = 7$~\cite{Ma26_MB22}, while dual-stable Lorentzianity $\Dcone_d^N$ enforces sharp approximate Rayleigh constants $2 - 2/\min(d, N - d)$~\cite{Ma26_MB25} and universal hereditary $1$-spectral independence $\Sigma_{\mu_u} \preceq 2 D_{\mu_u}$~\cite{Ma26_MB29}.
+\end{enumerate}
+
+The natural next geometric testbed is the simplest \emph{non-product} smooth toric projective variety of dimension $d \ge 3$: the one-point blow-up $\Bl_1(\PP^d) \cong \PP(\OO_{\PP^{d-1}} \oplus \OO_{\PP^{d-1}}(1))$ and, more generally, the entire family of \emph{higher Hirzebruch projective bundles}
+\[
+X_{d,a} := \PP\big(\OO_{\PP^{d-1}} \oplus \OO_{\PP^{d-1}}(a)\big) \longrightarrow \PP^{d-1} \qquad (a \in \Z_{\ge 1}).
+\]
+The nef cone $\Nef(\Bl_1(\PP^d))$ is generated by the hyperplane pullback $H$ and the basepoint-free class $H - E$ (where $E$ is the exceptional divisor), with intersection numbers $H^d = 1$, $E^d = (-1)^{d-1}$, and $H^j E^{d-j} = 0$ for $1 \le j \le d - 1$. For any $N$ nef divisors $D_i = h_i H - e_i E$ ($0 \le e_i \le h_i$), the multiaffine volume polynomial is
+\begin{equation}\label{eq:bl1-vol}
+V^{\mathrm{ma}}(x_1, \dots, x_N; h, e)
+:= \sum_{S \in \binom{[N]}{d}} \left(\prod_{i\in S} h_i - \prod_{i\in S} e_i\right) x^S
+= e_d(h_1 x_1, \dots, h_N x_N) - e_d(e_1 x_1, \dots, e_N x_N).
+\end{equation}
+By the intersection ring of $X_{d,a}$ (Lemma~\ref{lem:hirzebruch}), the multiaffine volume cone of $X_{d,a}$ for \emph{every} twist $a \ge 1$ coincides identically with~\eqref{eq:bl1-vol}, and via toric Newton polytopes it coincides with the mixed volume cone of $N$ homothetically truncated $d$-simplices (frustums) $K_i = \{y \in \R_{\ge 0}^d : e_i \le \sum_{r=1}^d y_r \le h_i\}$ in $\R^d$.
+
+\subsection{Statement of Main Theorems}
+
+\begin{theorem}[Universal Dual Stability of $\Bl_1(\PP^d)$ and Higher Hirzebruch Bundles]\label{thm:dual-stable}
+Let $d \ge 2$, $N \ge d$, and $0 \le e_i \le h_i$ for all $i \in [N]$. Then the multiaffine volume polynomial $f(x) = e_d(h \cdot x) - e_d(e \cdot x)$ of $\Bl_1(\PP^d)$ (equivalently, of $X_{d,a} = \PP(\OO_{\PP^{d-1}} \oplus \OO_{\PP^{d-1}}(a))$ for any $a \ge 1$, or of $N$ truncated $d$-simplices in $\R^d$) is dual-stable Lorentzian:
+\[
+f \in \Dcone_d^N \qquad \text{(i.e., } f \in \Lcone_d^{N,\mathrm{ma}} \text{ and } f^* \in \Lcone_{N-d}^{N,\mathrm{ma}}\text{)}.
+\]
+Consequently:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=2pt]
+\item For $N = d + 2$ and every $d \ge 2$, $f \in \Dcone_d^{d+2} = \RS_d^{d+2}$ is unconditionally real stable for all continuous nef parameters $0 \le e_i \le h_i$.
+\item For all $N \ge d + 2$, $f$ satisfies the sharp dual-stable nonnegative-orthant approximate Rayleigh bound $f f_{ij} \le \bigl(2 - \frac{2}{\min(d, N-d)}\bigr) f_i f_j$ on $\R_{\ge 0}^N$~\cite{Ma26_MB25} and hereditary $1$-spectral independence $\Sigma_{\mu_u} \preceq 2 D_{\mu_u}$ under every external field $u \in \R_{>0}^N$ and every pinning~\cite{Ma26_MB29}.
+\end{enumerate}
+\end{theorem}
+
+Next, we turn to the extremal binary nef family corresponding to $m$ copies of $H - E$ (variables $u_1, \dots, u_m$) and $k$ copies of $H$ (variables $v_1, \dots, v_k$), with $N = m + k$:
+\begin{equation}\label{eq:binary-family}
+V^{(d)}_{m,k}(u_1, \dots, u_m, v_1, \dots, v_k)
+:= e_d(u, v) - e_d(u)
+= \sum_{j=0}^{d-1} e_j(u) \, e_{d-j}(v).
+\end{equation}
+
+\begin{theorem}[Exact Binary Real-Stability Classification, Hypergeometric Involution, and $d = 3$ Hyperbola Law]\label{thm:binary-d3}
+Let $d \ge 3$ and $m, k \ge 0$ with $N = m + k \ge d$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=2pt]
+\item \emph{(Grace--Walsh--Szeg\H{o} Equivalence.)} $V^{(d)}_{m,k} \in \RS_d^N$ if and only if the univariate polynomial
+\[
+p^{(d)}_{m,k}(t) := V^{(d)}_{m,k}(\underbrace{t, \dots, t}_{m}, \underbrace{1, \dots, 1}_{k}) = \sum_{j=0}^{d-1} \binom{m}{j}\binom{k}{d-j} t^j
+\]
+has only real roots.
+\item \emph{(Exact Hypergeometric Involution.)} Whenever $m \ge d \ge 2$ and $k \ge 1$, the involution
+\[
+\iota : (d, m, k) \longmapsto (d', m', k') := (k, \, m - d + k, \, d)
+\]
+preserves both $N = m + k$ and the excess $m - d$, and satisfies
+\[
+t^{d'-d} p^{(d)}_{m,k}(t) = \frac{m! \, k!}{m'! \, k'!} \, p^{(d')}_{m',k'}(t)
+\qquad (\text{as Laurent polynomials}).
+\]
+In particular, $V^{(d)}_{m,k} \in \RS_d^N \iff V^{(k)}_{m-d+k, d} \in \RS_k^N$.
+\item \emph{(Exact $d = 3$ Hyperbola Law.)} For $d = 3$ and $m, k \ge 3$,
+\[
+V^{(3)}_{m,k} \in \RS_3^{m+k} \iff (m - 4)(k - 5) \le 12.
+\]
+(For $m \le 2$ or $k \le 2$, $V^{(3)}_{m,k} \in \RS_3^{m+k}$ unconditionally.) Consequently, every binary nef volume polynomial of $\Bl_1(\PP^3)$ is real stable for $N \le 16$, achieves exact zero Rayleigh tangency at $N = 16$ for $(m,k) \in \{(7,9), (8,8)\}$, and fails real stability at $N = 17$ for $(m,k) \in \{(7,10), (8,9), (9,8)\}$.
+\item \emph{(Twisted vs.\ Untwisted Separation.)} For every $N \ge 17$ and every twist $a \ge 1$,
+\[
+\Vol^{\mathrm{ma}}\!\bigl(\PP(\OO_{\PP^2} \oplus \OO_{\PP^2}(a)), N\bigr) \subseteq \Dcone_3^N,
+\qquad
+\Vol^{\mathrm{ma}}\!\bigl(\PP(\OO_{\PP^2} \oplus \OO_{\PP^2}(a)), N\bigr) \not\subseteq \RS_3^N,
+\]
+explicitly separating the smooth toric Fano threefold $\Bl_1(\PP^3)$ (and $N$-tuples of truncated $3$-simplices in $\R^3$) from $\RS_3^N$ while remaining inside $\Dcone_3^N$.
+\end{enumerate}
+\end{theorem}
+
+Finally, let $N_*(d) := \min \{ N \ge d : \exists\, m + k = N \text{ with } V^{(d)}_{m,k} \notin \RS_d^N \}$ denote the exact binary real-stability breaking threshold of $\Bl_1(\PP^d)$.
+
+\begin{theorem}[Universal Floor $N \le d + 4$ and Exact All-Dimensional Threshold Law $N_*(d)$]\label{thm:all-d}
+For every dimension $d \ge 3$:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=2pt]
+\item \emph{(Universal Stability Floor.)} Every $(m, k)$ with $m + k \le d + 4$ satisfies $V^{(d)}_{m,k} \in \RS_d^{m+k}$. Hence $N_*(d) \ge d + 5$ for all $d \ge 3$.
+\item \emph{(Exact Asymptotic Threshold Law.)} For every $d \ge 12$, the pair $(m, k) = (d + 1, 4)$ breaks real stability with strictly negative cubic discriminant
+\[
+\Disc_{\mathrm{sc}}\bigl(p^{(d)}_{d+1,4}\bigr) = 19200 (d - 1)^2 (d - 2)\bigl(-d^3 + 8 d^2 + 19 d + 298\bigr) < 0.
+\]
+Hence $N_*(d) = d + 5$ identically for every $d \ge 12$.
+\item \emph{(Complete Finite Table for $3 \le d \le 11$.)} Exact zero-float Sturm certification establishes:
+\[
+\begin{array}{c|ccccccccc|c}
+d & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & d \ge 12 \\
+\hline
+N_*(d) & 17 & 13 & 13 & 13 & 14 & 14 & 15 & 16 & 17 & d + 5 \\
+N_*(d) - d & 14 & 9 & 8 & 7 & 7 & 6 & 6 & 6 & 6 & 5
+\end{array}
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Geometric Equivalence: Higher Hirzebruch Bundles and Truncated Simplices}
+
+\begin{lemma}[Intersection Ring Equivalence]\label{lem:hirzebruch}
+For any integers $d \ge 2$ and $a \ge 1$, let $X_{d,a} = \PP(\OO_{\PP^{d-1}} \oplus \OO_{\PP^{d-1}}(a)) \xrightarrow{\pi} \PP^{d-1}$, with tautological class $\xi = c_1(\OO_{X_{d,a}}(1))$ and fiber pullback $F = \pi^* H_{\PP^{d-1}}$. Then $\Nef(X_{d,a}) = \R_{\ge 0} \xi + \R_{\ge 0} F$, and for any $N$ nef divisors $D_i = s_i \xi + t_i F$ ($s_i, t_i \ge 0$),
+\[
+\Vol^{\mathrm{ma}}_{X_{d,a}}(x_1, \dots, x_N)
+= \frac{1}{a} \Bigl(e_d\bigl((a s + t) \cdot x\bigr) - e_d(t \cdot x)\Bigr),
+\]
+which coincides up to the positive scalar $1/a$ with~\eqref{eq:bl1-vol} upon setting $h_i = a s_i + t_i \ge t_i = e_i \ge 0$.
+\end{lemma}
+
+\begin{proof}
+By the projective bundle formula, $H^*(X_{d,a}, \Z) \cong \Z[F, \xi] / (F^d, \; \xi(\xi - a F))$. Hence $\xi^2 = a \xi F$ and inductively $\xi^j F^{d-j} = a^{j-1} \xi F^{d-1} = a^{j-1}$ for all $1 \le j \le d$, while $F^d = 0$. Expanding the mixed intersection number $(D_{i_1} \cdots D_{i_d})$ for any $S = \{i_1, \dots, i_d\} \in \binom{[N]}{d}$ yields
+\[
+\prod_{r=1}^d (s_{i_r} \xi + t_{i_r} F)
+= \sum_{\emptyset \neq A \subseteq S} a^{|A|-1} \left(\prod_{i \in A} s_i\right)\left(\prod_{i \in S \setminus A} t_i\right)
+= \frac{1}{a}\left(\prod_{i \in S} (a s_i + t_i) - \prod_{i \in S} t_i\right),
+\]
+where the $A = \emptyset$ term cancels precisely because $F^d = 0$. Since $s_i, t_i \ge 0$ and $a \ge 1$, the map $(s_i, t_i) \mapsto (h_i, e_i) = (a s_i + t_i, t_i)$ is a bijection onto $\{0 \le e_i \le h_i\}$.
+\end{proof}
+
+\begin{remark}[Convex-Geometric Realization via Truncated Simplices]
+For $a = 1$, $X_{d,1} \cong \Bl_1(\PP^d)$ is toric, and each nef divisor $D_i = h_i H - e_i E$ corresponds to the $d$-dimensional truncated simplex (frustum) $K(h_i, e_i) = \{y \in \R_{\ge 0}^d : e_i \le y_1 + \cdots + y_d \le h_i\}$. Its volume is $\frac{1}{d!}(h_i^d - e_i^d)$, so the normalized multiaffine mixed volume polynomial of $K(h_1, e_1), \dots, K(h_N, e_N)$ is identically $e_d(h \cdot x) - e_d(e \cdot x)$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:dual-stable}: Universal Dual Stability}
+
+\subsection{Step 1: Reduction to the Strict Interior at $N = d + 2$}
+
+First, $f \in \Lcone_d^{N,\mathrm{ma}}$ follows both from Br\"and\'en--Huh~\cite[Theorem~4.6]{BH20} (as a volume polynomial of $\Bl_1(\PP^d)$) and directly by local-to-global reduction: for $0 < e_i < h_i$, $\supp(f) = \binom{[N]}{d}$ is M-convex, and every $(d-2)$-fold coordinate partial of $f$ has the form $\alpha e_2(h_R x_R) - \beta e_2(e_R x_R)$ with $0 < \beta \le \alpha$, whose Hessian $\alpha h_R h_R^T - \beta e_R e_R^T - \diag(\alpha h_i^2 - \beta e_i^2) \preceq \alpha h_R h_R^T$ has at most one positive eigenvalue.
+
+For dual stability $f^* \in \Lcone_{N-d}^{N,\mathrm{ma}}$, since the Lorentzian cone $\Lcone_{N-d}^{N,\mathrm{ma}}$ is closed~\cite{BH20} and invariant under positive diagonal rescaling $x_i \mapsto x_i / h_i$, it suffices to prove $f^* \in \Lcone_{N-d}^{N,\mathrm{ma}}$ in the strict interior $h_i = 1$ and $e_i \in (0, 1)$ for all $i \in [N]$. In this regime every coefficient $1 - \prod_{i \in S} e_i$ is strictly positive, so $\supp(f^*) = \binom{[N]}{N-d}$ is trivially M-convex. By Br\"and\'en--Huh's local-to-global characterization~\cite[Theorem~2.25]{BH20}, $f^* \in \Lcone_{N-d}^{N,\mathrm{ma}}$ if and only if for every subset $T \subseteq [N]$ of size $|T| = N - d - 2$, the degree-$2$ partial $\partial^T f^*$ on the remaining $d + 2$ variables $R = [N] \setminus T$ has Hessian with at most one positive eigenvalue. Relabeling $R = \{1, \dots, d + 2\}$ with $0 < e_1 \le e_2 \le \cdots \le e_{d+2} < 1$, this Hessian is the $(d+2)\times(d+2)$ symmetric matrix $M = M(e_1, \dots, e_{d+2})$ with
+\[
+M_{uu} = 0, \qquad M_{uv} = 1 - \prod_{k \in [d+2] \setminus \{u, v\}} e_k \qquad (u \neq v).
+\]
+
+\subsection{Step 2: Two-Regime Analysis and Sherman--Morrison Reduction}
+
+Set $Q := \prod_{k=2}^{d+2} e_k \in (0, 1)$, $P := e_1 Q = \prod_{k=1}^{d+2} e_k$, and $w_u := \sqrt{P} / e_u > 0$ for $u \in [d+2]$. Then $M_{uv} = 1 - w_u w_v$ for all $u \neq v$, with $w_1 \ge w_2 \ge \cdots \ge w_{d+2} > 0$ and $w_u w_v = \prod_{k \neq u, v} e_k < 1$ for all $u \neq v$. In particular, $w_2, \dots, w_{d+2} \in (0, 1)$.
+
+\paragraph{Case 1: $e_1 \ge Q$ (equivalently $w_1 \le 1$).}
+Then $1 - w_u^2 \ge 0$ for every $u \in [d+2]$, so
+\[
+M = \mathbf{1}\mathbf{1}^T - w w^T - \diag(1 - w_1^2, \dots, 1 - w_{d+2}^2) \preceq \mathbf{1}\mathbf{1}^T.
+\]
+By Weyl's monotonicity theorem, $\lambda_2(M) \le \lambda_2(\mathbf{1}\mathbf{1}^T) = 0$, hence $n_+(M) \le 1$.
+
+\paragraph{Case 2: $e_1 < Q$ (equivalently $w_1 > 1$).}
+Set $t := e_1 / Q = w_1^{-2} \in (0, 1)$, and for $u \in \{2, \dots, d+2\}$ define
+\[
+c_u := \frac{Q}{e_u} = \prod_{\substack{2 \le k \le d+2 \\ k \neq u}} e_k \in (0, 1),
+\qquad
+b_u := 1 - c_u \in (0, 1).
+\]
+Then $w_1 = t^{-1/2}$, $w_u = t^{1/2} c_u \in (0, 1)$ for $u \ge 2$, and $w_1 w_u = c_u$. Partitioning index $1$ from $\{2, \dots, d+2\}$ yields
+\[
+M = \begin{pmatrix} 0 & b^T \\ b & \mathbf{1}\mathbf{1}^T - A \end{pmatrix},
+\qquad
+A := w'(w')^T + D, \quad D := \diag(1 - t c_2^2, \dots, 1 - t c_{d+2}^2) \succ 0,
+\]
+where $w' = (w_2, \dots, w_{d+2})^T = t^{1/2} c$. Since $A \succ 0$, congruence by $\diag(1, A^{-1/2})$ preserves Sylvester inertia and transforms $M$ into
+\[
+\widetilde{M} = \begin{pmatrix} 0 & \tilde{b}^T \\ \tilde{b} & \tilde{u}\tilde{u}^T - I_{d+1} \end{pmatrix},
+\qquad
+\tilde{b} := A^{-1/2} b, \quad \tilde{u} := A^{-1/2} \mathbf{1}.
+\]
+On $\spanv(\tilde{b}, \tilde{u})^\perp \subset \R^{d+1}$, $\widetilde{M}$ restricts to $-I$. If $\tilde{b}$ and $\tilde{u}$ are linearly dependent, the complementary block is $2 \times 2$ with $(1,1)$ entry $0$, hence determinant $-\|\tilde{b}\|^2 \le 0$ and $n_+(\widetilde{M}) \le 1$. Otherwise, choosing an orthonormal basis $(e_1, \hat{u}, \hat{v})$ of $\spanv(e_1, \tilde{b}, \tilde{u})$ with $\hat{u} = \tilde{u}/\|\tilde{u}\|$, $\widetilde{M}$ restricts to
+\[
+T = \begin{pmatrix} 0 & \beta & \gamma \\ \beta & \|\tilde{u}\|^2 - 1 & 0 \\ \gamma & 0 & -1 \end{pmatrix},
+\qquad
+\beta := \frac{\langle \tilde{b}, \tilde{u}\rangle}{\|\tilde{u}\|}, \quad \gamma := \sqrt{\|\tilde{b}\|^2 - \beta^2} > 0.
+\]
+The principal submatrix $\bigl(\begin{smallmatrix} 0 & \gamma \\ \gamma & -1 \end{smallmatrix}\bigr)$ has determinant $-\gamma^2 < 0$, so by Cauchy interlacing $T$ has at least one positive and at least one negative eigenvalue. Therefore $n_+(T) = 1 \iff \det(T) \ge 0$, where
+\[
+\det(T) = \beta^2 - \gamma^2(\|\tilde{u}\|^2 - 1) = \|\tilde{b}\|^2 + \langle \tilde{b}, \tilde{u}\rangle^2 - \|\tilde{u}\|^2 \|\tilde{b}\|^2.
+\]
+
+\begin{lemma}[Exact Sherman--Morrison Reduction]\label{lem:sm}
+Define $W_u := \frac{1 - t}{1 - t c_u^2} \in (0, 1)$ for $u \in \{2, \dots, d+2\}$ and $S_2 := (w')^T D^{-1} w' = t \sum_{u=2}^{d+2} \frac{c_u^2}{1 - t c_u^2} > 0$. Then
+\begin{equation}\label{eq:sm-identity}
+(1 - t)(1 + S_2) \det(T)
+= G(W; b) := \sum_{u=2}^{d+2} W_u b_u^2 - \sum_{2 \le u < v \le d+2} W_u W_v (b_u - b_v)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $S_0 := \mathbf{1}^T D^{-1} \mathbf{1}$, $R_1 := \mathbf{1}^T D^{-1} c$, and $R_2 := c^T D^{-1} c$, so $S_2 = t R_2$ and $S_1 := \mathbf{1}^T D^{-1} w' = t^{1/2} R_1$. By the Sherman--Morrison formula, $A^{-1} = D^{-1} - \frac{D^{-1} w'(w')^T D^{-1}}{1 + S_2}$, whence
+\[
+\|\tilde{u}\|^2 = S_0 - \frac{t R_1^2}{1 + S_2}, \qquad
+\langle \tilde{b}, \tilde{u}\rangle = \|\tilde{u}\|^2 - \frac{R_1}{1 + S_2}, \qquad
+\|\tilde{b}\|^2 = \|\tilde{u}\|^2 - \frac{2 R_1 - R_2}{1 + S_2}.
+\]
+Clearing the denominator $(1 + S_2)^2$ (formally verified in Lean~4 Theorem~\code{sherman_morrison_G_identity}) gives the exact polynomial identity
+\[
+(1 + S_2)\det(T) = (S_0 - 2 R_1 + R_2) - (1 - t)(S_0 R_2 - R_1^2).
+\]
+Since $S_0 - 2 R_1 + R_2 = \sum_{u=2}^{d+2} \frac{(1 - c_u)^2}{1 - t c_u^2} = \sum_{u=2}^{d+2} \frac{b_u^2}{1 - t c_u^2}$ and $S_0 R_2 - R_1^2 = \sum_{2 \le u < v \le d+2} \frac{(c_u - c_v)^2}{(1 - t c_u^2)(1 - t c_v^2)} = \sum_{u < v} \frac{(b_u - b_v)^2}{(1 - t c_u^2)(1 - t c_v^2)}$, multiplying both sides by $1 - t$ yields~\eqref{eq:sm-identity}.
+\end{proof}
+
+\subsection{Step 3: Order-Simplex Reduction and Coordinate Concavity}
+
+Since $e_2 \le e_3 \le \cdots \le e_{d+2}$, we have $c_2 \ge c_3 \ge \cdots \ge c_{d+2}$, and therefore $W = (W_2, \dots, W_{d+2})$ belongs to the monotone order simplex
+\[
+\Delta_\downarrow := \{ W \in \R^{d+1} : 1 \ge W_2 \ge W_3 \ge \cdots \ge W_{d+2} \ge 0 \}.
+\]
+
+\begin{lemma}[Level-Block Concavity Reduction on $\Delta_\downarrow$]\label{lem:simplex}
+For any fixed vector $b \in \R^{d+1}$, the minimum of $G(W; b)$ over $W \in \Delta_\downarrow$ is attained at one of the $d + 2$ vertices $W^{(r)} = (\underbrace{1, \dots, 1}_{r}, \underbrace{0, \dots, 0}_{d + 1 - r})$ ($0 \le r \le d + 1$).
+\end{lemma}
+
+\begin{proof}
+Let $W^* \in \Delta_\downarrow$ minimize $G(\cdot; b)$ with the minimal number of distinct values lying strictly in $(0, 1)$. Suppose for contradiction that some maximal level block $B_\ell = \{u : W^*_u = v_\ell\}$ satisfies $0 < v_\ell < 1$. For $|s|$ sufficiently small, $W^* + s \mathbf{1}_{B_\ell} \in \Delta_\downarrow$, and
+\[
+\frac{d^2}{ds^2} G(W^* + s \mathbf{1}_{B_\ell}; b) = -2 \sum_{\substack{u, v \in B_\ell \\ u < v}} (b_u - b_v)^2 \le 0.
+\]
+Thus $s \mapsto G(W^* + s \mathbf{1}_{B_\ell}; b)$ is concave (linear if $|B_\ell| = 1$). Pushing $v_\ell$ to one of its two neighboring thresholds ($\min(1, v_{\ell-1})$ or $\max(0, v_{\ell+1})$) cannot increase $G$ and strictly decreases the number of interior distinct values, contradicting minimality. Hence $W^* \in \{0, 1\}^{d+1} \cap \Delta_\downarrow = \{W^{(0)}, \dots, W^{(d+1)}\}$.
+\end{proof}
+
+\begin{proof}[Completion of Proof of Theorem~\ref{thm:dual-stable}]
+By Lemmas~\ref{lem:sm} and~\ref{lem:simplex}, it suffices to verify $G(W^{(r)}; b) \ge 0$ for every $r \in \{0, 1, \dots, d + 1\}$. For $r = 0$, $G = 0$; for $r = 1$, $G = b_2^2 \ge 0$. Fix $r \in \{2, \dots, d + 1\}$, relabel $\{2, \dots, r + 1\}$ as $\{1, \dots, r\}$, and set $\lambda := \prod_{k=r+2}^{d+2} e_k \in [0, 1]$. Then $c_u = \lambda \prod_{k \in [r]\setminus\{u\}} e_k$ for $u \in [r]$, and using $\sum_{1 \le u < v \le r} (b_u - b_v)^2 = r \sum_{u=1}^r b_u^2 - (\sum_{u=1}^r b_u)^2$, we obtain
+\[
+G(W^{(r)}; b) = \left(\sum_{u=1}^r b_u\right)^2 - (r - 1) \sum_{u=1}^r b_u^2, \qquad b_u = 1 - c_u.
+\]
+Holding $\lambda \in [0, 1]$ and $\{e_j : j \in [r] \setminus \{k\}\}$ fixed, $c_k$ is independent of $e_k$ while $c_u = e_k p_u$ is linear in $e_k$ for the $r - 1$ indices $u \in [r] \setminus \{k\}$ (with $p_u := \lambda \prod_{j \in [r]\setminus\{u,k\}} e_j$). Hence $e_k \mapsto G(W^{(r)}; b)$ is quadratic with leading coefficient
+\[
+\left(\sum_{u \neq k} p_u\right)^2 - (r - 1) \sum_{u \neq k} p_u^2 \le 0
+\]
+by Cauchy--Schwarz on $r - 1$ terms (Lean~4 Theorem~\code{cauchy_schwarz_list_concavity}). Thus $G(W^{(r)}; b)$ is coordinatewise concave on $[0, 1]^r$, so its minimum is attained at a corner $(e_1, \dots, e_r) \in \{0, 1\}^r$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Case A ($\ge 2$ zeros):} every $c_u = 0$, $b_u = 1$, so $G = r^2 - (r - 1) r = r > 0$.
+\item \emph{Case B (exactly $1$ zero, say $e_1 = 0$):} $c_1 = \lambda$ and $c_2 = \cdots = c_r = 0$, so $b = (1 - \lambda, 1, \dots, 1)$ and (Lean~4 Theorem~\code{vertex_corner_nonneg_caseB})
+\[
+G = \bigl((1 - \lambda) + (r - 1)\bigr)^2 - (r - 1)\bigl((1 - \lambda)^2 + (r - 1)\bigr)
+= (1 - \lambda)\bigl(r + (r - 2)\lambda\bigr) \ge 0.
+\]
+\item \emph{Case C ($0$ zeros):} $c_1 = \cdots = c_r = \lambda$, so $b_u = 1 - \lambda$ and $G = r(1 - \lambda)^2 \ge 0$.
+\end{itemize}
+Therefore $\det(T) \ge 0$, so $n_+(M) \le 1$ in both regimes, proving $f \in \Dcone_d^N$. Corollary~(a) follows immediately because $\Dcone_d^{d+2} = \RS_d^{d+2}$ (a degree-$2$ multiaffine polynomial is Lorentzian iff it is real stable~\cite{Bra07}), and Corollary~(b) follows directly by applying~\cite{Ma26_MB25,Ma26_MB29} to $f \in \Dcone_d^N$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:binary-d3}: Binary Real-Stability Law and \texorpdfstring{$N_*(3) = 17$}{N*(3) = 17}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary-d3}]
+\emph{(a) Two-block Grace--Walsh--Szeg\H{o} equivalence.}
+The polynomial $V^{(d)}_{m,k}(u, v) = \sum_{j=0}^{d-1} e_j(u) e_{d-j}(v)$ in $(u_1, \dots, u_m, v_1, \dots, v_k)$ is homogeneous of degree $d$, multiaffine, symmetric in $u$, and symmetric in $v$. Applying the Grace--Walsh--Szeg\H{o} coincidence theorem~\cite[Theorem~2.12]{BB09} first to the $u$-block and then to the $v$-block shows that $V^{(d)}_{m,k}$ is nonvanishing on $\mathcal{H}^{m+k}$ (where $\mathcal{H} = \{z \in \C : \Im(z) > 0\}$) if and only if its diagonalization
+\[
+P^{(d)}_{m,k}(s, w) := V^{(d)}_{m,k}(s, \dots, s, w, \dots, w) = \sum_{j=0}^{d-1} \binom{m}{j}\binom{k}{d-j} s^j w^{d-j}
+\]
+is nonvanishing on $\mathcal{H}^2$. Because $P^{(d)}_{m,k}$ is homogeneous with nonnegative real coefficients, nonvanishing on $\mathcal{H}^2$ holds if and only if $p^{(d)}_{m,k}(t) = P^{(d)}_{m,k}(t, 1)$ has only real roots.
+
+\emph{(b) Exact hypergeometric involution.}
+Set $r := d - j \in \{1, \dots, \min(d, k)\}$. For $m \ge d \ge 2$ and $k \ge 1$, letting $(d', m', k') = (k, m - d + k, d)$ preserves $m' + k' = m + k$ and $m' - d' = m - d$. Comparing coefficients of $t^{d-r}$ in $p^{(d)}_{m,k}(t)$ and $t^{d'-r}$ in $p^{(d')}_{m',k'}(t)$ gives
+\[
+\binom{m'}{d' - r}\binom{k'}{r}
+= \frac{m'! \, k'!}{(k - r)! \, (m - d + r)! \, r! \, (d - r)!}
+= \frac{m'! \, k'!}{m! \, k!} \binom{m}{d - r}\binom{k}{r},
+\]
+with a constant positive factor independent of $r$. Multiplying by $t^{d'-d}$ therefore identifies $p^{(d)}_{m,k}$ and $p^{(d')}_{m',k'}$ up to a positive constant and power of $t$, preserving all nonzero roots and hence real-rootedness.
+
+\emph{(c) Exact $d = 3$ hyperbola law and direct Rayleigh verification.}
+For $d = 3$, $p^{(3)}_{m,k}(t) = \binom{m}{2} k \, t^2 + m \binom{k}{2} t + \binom{k}{3}$. If $m \le 2$ or $k \le 2$, at least one outer coefficient vanishes and $p^{(3)}_{m,k}$ has degree $\le 1$ (after factoring out $t$), hence is trivially real-rooted. For $m, k \ge 3$, scaling by $6$ gives $A_6 = 3 m(m-1)k$, $B_6 = 3 m k(k-1)$, $C_6 = k(k-1)(k-2)$, with exact discriminant (Lean~4 Theorem~\code{d3_hyperbola_discriminant_and_N16_bound})
+\[
+B_6^2 - 4 A_6 C_6 = 3 m k^2 (k - 1)\bigl(12 - (m - 4)(k - 5)\bigr).
+\]
+Thus $p^{(3)}_{m,k}$ is real-rooted iff $(m - 4)(k - 5) \le 12$. Whenever $m, k \ge 3$ and $m + k \le 16$, we have $-3 \le (m - 4) + (k - 5) \le 7$, so
+\[
+4(m - 4)(k - 5) \le \bigl((m - 4) + (k - 5)\bigr)^2 \le 49 \implies (m - 4)(k - 5) \le 12.
+\]
+Equality $(m - 4)(k - 5) = 12$ at $N = 16$ holds precisely at $(7, 9)$ and $(8, 8)$, while at $N = 17$ strict violation $(m - 4)(k - 5) > 12$ occurs at $(7, 10)$, $(8, 9)$, and $(9, 8)$.
+
+\emph{Direct four-line Maclaurin--Newton Rayleigh proof for pair $(i, j) \in U \times U$.}
+Setting $u_i = u_j = 0$ leaves $m' = m - 2$ variables $u \in \R^{m'}$ and $k$ variables $v \in \R^k$, with
+\[
+\Delta_{ij}^{\mathrm{EE}}(u, v) = \bigl(e_1(u)^2 - e_2(u)\bigr) e_1(v)^2 + e_1(u) e_1(v) e_2(v) + \bigl(e_2(v)^2 - e_1(v) e_3(v)\bigr).
+\]
+For all real $u \in \R^{m'}$ and $v \in \R^k$, Maclaurin's inequality gives $e_1(u)^2 - e_2(u) \ge \frac{m'+1}{2m'} e_1(u)^2$ and Newton's real-root inequality gives $e_2(v)^2 - e_1(v)e_3(v) \ge \frac{k+1}{3(k-1)} e_2(v)^2$. Setting $X = e_1(u)e_1(v)$ and $Y = e_2(v)$ yields
+\[
+\Delta_{ij}^{\mathrm{EE}}(u, v) \ge \frac{m - 1}{2(m - 2)} X^2 + X Y + \frac{k + 1}{3(k - 1)} Y^2 \ge 0 \iff (m - 4)(k - 5) \le 12
+\]
+(Lean~4 Theorem~\code{d3_direct_newton_maclaurin_quadratic_form}). At the symmetric evaluation $u = (t, \dots, t)$, $v = (1, \dots, 1)$ with $t^* = -\frac{k-1}{2(m-1)}$, the exact minimum value is (Lean~4 Theorem~\code{d3_rayleigh_EE_exact_factorization})
+\[
+\Delta_{ij}^{\mathrm{EE}}(t^*) = -\frac{k^2 (k - 1)\bigl((m - 4)(k - 5) - 12\bigr)}{24(m - 1)},
+\]
+giving exact zero tangency at $(7,9)$ ($t^* = -2/3$) and $(8,8)$ ($t^* = -1/2$), and explicit negative Rayleigh witnesses $\Delta_{ij}^{\mathrm{EE}}(-3/4) = -75/4$ at $(7,10)$, $\Delta_{ij}^{\mathrm{EE}}(-4/7) = -108/7$ at $(8,9)$, and $\Delta_{ij}^{\mathrm{EE}}(-7/16) = -21/2$ at $(9,8)$.
+
+\emph{(d) Separation for all $N \ge 17$.}
+By Theorem~\ref{thm:dual-stable} and Lemma~\ref{lem:hirzebruch}, $\Vol^{\mathrm{ma}}(X_{3,a}, N) \subseteq \Dcone_3^N$ for all $N \ge 3$. For every $N \ge 17$, setting $m = 8$ and $k = N - 8 \ge 9$ gives $(m - 4)(k - 5) \ge 4 \cdot 4 = 16 > 12$, so $V^{(3)}_{8, N-8} \in \Vol^{\mathrm{ma}}(X_{3,a}, N) \setminus \RS_3^N$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:all-d}: Universal Floor and All-\texorpdfstring{$d$}{d} Phase Transition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-d}]
+\emph{(a) Universal stability floor $N \le d + 4$.}
+If $m < d$, then $e_d(u) \equiv 0$, so $V^{(d)}_{m,k} = e_d(u, v) \in \RS_d^N$. Thus assume $m \ge d$ and $m + k \le d + 4$, which forces $k \in \{0, 1, 2, 3, 4\}$.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item For $k \in \{0, 1, 2\}$, factoring out $t^{d-k}$ leaves a polynomial of degree at most $1$ in $t$, trivially real-rooted.
+\item For $k = 3$, $m \in \{d, d + 1\}$. By the hypergeometric involution Theorem~\ref{thm:binary-d3}(b), $(d, m, 3) \mapsto (3, m - d + 3, d)$, so real-rootedness is equivalent to $((m - d + 3) - 4)(d - 5) \le 12$, i.e.\ $(m - d - 1)(d - 5) \le 12$. For $m \in \{d, d + 1\}$, the left-hand side is $-(d - 5) \le 2$ or $0$, strictly below $12$ for all $d \ge 3$.
+\item For $k = 4$, $m + k \le d + 4$ forces $m = d$ (and $d \ge 4$ since $d = 3$ is already covered by Theorem~\ref{thm:binary-d3}(c)). Factoring out $t^{d-4}$ and clearing denominators by $\frac{(d-1)(d-2)(d-3)}{\binom{d}{d-4}}$ produces the cubic
+\[
+A_0 t^3 + B_0 t^2 + C_0 t + E_0
+\]
+with $A_0 = 96$, $B_0 = 72(d - 1)$, $C_0 = 16(d - 1)(d - 2)$, and $E_0 = (d - 1)(d - 2)(d - 3)$. Its exact cubic discriminant factors identically as (Lean~4 Theorem~\code{n_eq_d_plus_4_cubic_discriminant_pos})
+\[
+\Disc(A_0, B_0, C_0, E_0) = 3072 (d - 1)^2 (d - 2)\bigl(d^3 + 22 d^2 + 89 d + 212\bigr) > 0 \qquad (\forall\, d \ge 4).
+\]
+A real cubic with strictly positive discriminant has three distinct real roots. Hence $V^{(d)}_{m,k} \in \RS_d^N$ for all $m + k \le d + 4$.
+\end{itemize}
+
+\emph{(b) Exact asymptotic threshold $N_*(d) = d + 5$ for all $d \ge 12$.}
+Take $(m, k) = (d + 1, 4)$ ($N = d + 5$, $d \ge 4$). Factoring out $t^{d-4}$ and clearing denominators yields the cubic with coefficients $A_1 = 240$, $B_1 = 120(d - 1)$, $C_1 = 20(d - 1)(d - 2)$, and $E_1 = (d - 1)(d - 2)(d - 3)$, whose exact discriminant is (Lean~4 Theorem~\code{n_eq_d_plus_5_cubic_discriminant_phase_transition})
+\[
+\Disc(A_1, B_1, C_1, E_1) = 19200 (d - 1)^2 (d - 2)\bigl(-d^3 + 8 d^2 + 19 d + 298\bigr).
+\]
+Since $-d^3 + 8 d^2 + 19 d + 298 = -\bigl((d - 12)(d^2 + 4 d + 29) + 50\bigr)$, this discriminant is strictly positive for $4 \le d \le 11$ (at $d = 11$: $+144$) and strictly negative for \emph{every} $d \ge 12$ (at $d = 12$: $-50$), forcing a non-real conjugate root pair. Combining with part~(a) yields $N_*(d) = d + 5$ identically for all $d \ge 12$.
+
+\emph{(c) Complete finite table for $3 \le d \le 11$.}
+For each $3 \le d \le 11$ and every $(m, k)$ with $d \le m < N \le N_*(d)$, exact rational Sturm-chain real-root counting (zero floating-point operations; Suite~3 of the Python verifier, certifying $386$ polynomials across $3 \le d \le 15$) establishes the exact table in Theorem~\ref{thm:all-d}(c), with first failure witnesses listed in Table~\ref{tab:thresholds}. Notice the involution pairings predicted by Theorem~\ref{thm:binary-d3}(b), such as $(d, m, k) = (4, 7, 6) \leftrightarrow (6, 9, 4)$ (both yielding the exact reduced cubic $42 t^3 + 63 t^2 + 28 t + 3$ at $N = 13$).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Exact binary real-stability thresholds $N_*(d)$ for $\Bl_1(\PP^d)$ and $X_{d,a} = \PP(\OO_{\PP^{d-1}} \oplus \OO_{\PP^{d-1}}(a))$, certified by exact Sturm chains ($3 \le d \le 11$) and closed-form cubic discriminant ($d \ge 12$).}\label{tab:thresholds}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+Dimension $d$ & $N_*(d)$ & $N_*(d) - d$ & First non-real-stable pairs $(m, k)$ at $N = N_*(d)$ \\
+\midrule
+$3$ & $17$ & $14$ & $(7, 10),\; (8, 9),\; (9, 8)$ \\
+$4$ & $13$ & $9$  & $(7, 6)$ \\
+$5$ & $13$ & $8$  & $(7, 6),\; (8, 5)$ \\
+$6$ & $13$ & $7$  & $(7, 6),\; (8, 5),\; (9, 4)$ \\
+$7$ & $14$ & $7$  & $(8, 6),\; (9, 5),\; (10, 4)$ \\
+$8$ & $14$ & $6$  & $(9, 5),\; (10, 4)$ \\
+$9$ & $15$ & $6$  & $(10, 5),\; (11, 4)$ \\
+$10$ & $16$ & $6$ & $(11, 5),\; (12, 4)$ \\
+$11$ & $17$ & $6$ & $(12, 5),\; (13, 4)$ \\
+$d \ge 12$ & $d + 5$ & $5$ & $(d + 1, 4)$ \;(exact cubic $\Disc < 0$ for all $d \ge 12$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dual-Engine Machine Audit and Open Problems}
+
+\subsection{Standard B Dual-Engine Machine Verification Summary}
+
+All finite and universal algebraic claims in Theorems~\ref{thm:dual-stable}--\ref{thm:all-d} have been independently verified by two orthogonal engines (replayed via \code{run_python_lean_mb33a_v1_20261222.py}, EXIT~0):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Standalone Pure-Python-3 Zero-Float Verifier} (\code{verify_mb33a_blowup_hirzebruch_rs_v1_20261222.py}): zero third-party packages, zero floating-point operations; passes 4/4 suites with exact Bunch--Kaufman Sylvester inertia (14 continuous/boundary dual matrices for $2 \le d \le 8$), exact Sherman--Morrison checks, 16 Hirzebruch bundle identities, 221 $(m,k)$ pairs for $d = 3$, 5 exact Rayleigh witnesses, 6 hypergeometric involution checks, 386 exact Sturm real-root certificates ($3 \le d \le 15$), 42 cubic discriminant checks, and $N = 17$ separation audits. Dual replay confirms 0-Diff determinism with
+\begin{center}
+\footnotesize\texttt{canonical\_payload\_sha256 = a4e42b6a276a9794304d93faa1fb6ba69e88d33b41b9f55ab236d5268a514c21}.
+\end{center}
+\item \textbf{Zero-Import Pure-\texttt{Init} Lean~4.37.1 Kernel} (\code{MB33A_Blowup_Hirzebruch_RS_Kernel_V1.lean}): compiles with EXIT~0, 0 warnings, 0 Mathlib imports, 0~\texttt{sorryAx}, and 0~\texttt{Lean.ofReduceBool}, certifying 9/9 universal theorems: \code{sherman_morrison_G_identity}, \code{vertex_corner_nonneg_caseB}, \code{cauchy_schwarz_list_concavity}, \code{d3_hyperbola_discriminant_and_N16_bound}, \code{d3_rayleigh_EE_exact_factorization}, \code{d3_direct_newton_maclaurin_quadratic_form}, \code{n_eq_d_plus_4_cubic_discriminant_pos}, \code{n_eq_d_plus_5_cubic_discriminant_phase_transition}, and \code{hypergeometric_involution_and_flagship_witnesses}.
+\end{enumerate}
+
+\subsection{Continuous Interior Threshold and Multi-Point Blow-Ups (Open Problems)}
+
+Theorem~\ref{thm:dual-stable}(a) proves real stability for \emph{all continuous} nef divisors $0 \le e_i \le h_i$ on $\Bl_1(\PP^d)$ at $N = d + 2$, whereas Theorems~\ref{thm:binary-d3} and~\ref{thm:all-d} classify the \emph{extremal binary} family $e_i \in \{0, h_i\}$ for all $N$. Extensive adversarial numerical optimization over continuous $e \in [0, 1]^N$ for $d = 3$ and $6 \le N \le 16$ (including local BFGS/Powell perturbations around the exact $N = 16$ tangency points $(8,8)$ and $(7,9)$) produced zero Rayleigh violations. Likewise, preliminary probing on multi-point blow-ups $\Bl_r(\PP^3)$ ($r = 2, 3, 4$) showed zero dual-stability violations at $N = 5$ and zero hyperbolicity violations on $3$-block slices for $N \le 16$ before breaking at $N = 17$. Under Standard~B, we state both cleanly as open problems:
+
+\begin{conjecture}[Continuous Nef Real Stability Below $N_*(d)$]\label{conj:cont}
+For every $d \ge 3$ and every $N < N_*(d)$ (in particular, every $N \le 16$ when $d = 3$), the multiaffine volume polynomial $e_d(h \cdot x) - e_d(e \cdot x)$ is real stable for \emph{all} continuous nef parameters $0 \le e_i \le h_i$.
+\end{conjecture}
+
+\begin{conjecture}[Multi-Point Blow-Ups $\Bl_r(\PP^d)$]\label{conj:multi}
+For every $r \ge 2$ and $d \ge 3$, characterize the subcone of nef divisors on $\Bl_r(\PP^d)$ whose multiaffine volume polynomials $e_d(h \cdot x) - \sum_{q=1}^r e_d(e_q \cdot x)$ remain inside $\Dcone_d^N$, and determine whether the real-stability threshold of $\Bl_2(\PP^3)$ equals $N_*(3) = 17$.
+\end{conjecture}
+
+\begin{thebibliography}{9}
+\bibitem{BB09}
+J.~Borcea and P.~Br\"and\'en,
+\emph{The Lee--Yang and P\'olya--Schur programs. I. Linear operators preserving stability},
+Invent.\ Math.\ \textbf{177} (2009), 541--569.
+
+\bibitem{Bra07}
+P.~Br\"and\'en,
+\emph{Polynomials with the half-plane property and matroid theory},
+Adv.\ Math.\ \textbf{216} (2007), 302--320.
+
+\bibitem{BH20}
+P.~Br\"and\'en and J.~Huh,
+\emph{Lorentzian polynomials},
+Ann.\ of Math.\ (2) \textbf{192} (2020), 821--891.
+
+\bibitem{Ma26_MB22}
+N.~Ma,
+\emph{Zonotopal mixed volumes in $\R^3$: real stability for $N \le 6$ and explicit Rayleigh breaking at $N = 7$},
+QNS Programme Preprint M-B22 (2026).
+
+\bibitem{Ma26_MB23A}
+N.~Ma,
+\emph{Multiaffine product real stability for convex body products and smooth projective products $S_1 \times \cdots \times S_r \times (\PP^1)^s$},
+QNS Programme Preprint M-B23A (2026).
+
+\bibitem{Ma26_MB25}
+N.~Ma,
+\emph{Exact nonnegative-orthant approximate Rayleigh constants for multiaffine Lorentzian and dual-stable Lorentzian cones: $2 - 2/d$ and $2 - 2/\min(d, N - d)$},
+QNS Programme Preprint M-B25 (2026).
+
+\bibitem{Ma26_MB29}
+N.~Ma,
+\emph{Universal $1$-spectral independence of dual-stable Lorentzian and dual strongly log-concave measures versus $\Theta(\sqrt{d})$ blow-up and $O(k^{-3/2})$ Glauber mixing collapse on one-sided Lorentzian cones},
+QNS Programme Preprint M-B29 (2026).
+\end{thebibliography}
+
+\end{document}

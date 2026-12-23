@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\DeclareUrlCommand\code{\def\UrlFont{\footnotesize\ttfamily}}
+\emergencystretch=1.5em
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\Nef}{\operatorname{Nef}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ccut}{\mathcal{C}_{\mathrm{cut}}}
+\newcommand{\Dcone}{\mathrm{D}}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\Lma}{\mathrm{L}}
+
+\title{\textbf{Universal Dual Stability of Multi-Point Projective Blowups $\Bl_r(\PP^d)$ via Disjoint-Event Diagonal Dominance, Exact Golden-Ratio Nef Sharpness, and Real-Stability Phase Transition at $N = 17$}}
+
+\author{Nanjie Ma\thanks{Independent Researcher (Quantum Narrative School). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+
+\date{December 23, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove via a three-line pure-combinatorial disjoint-event diagonal-dominance argument that for \emph{every} dimension $d \ge 2$, \emph{every} number of blown-up points $r \ge 1$, and \emph{every} number of divisors $N \ge d$, the multiaffine volume polynomial of any $N$-tuple of nef divisors in the disjoint-cut truncated-simplex cone
+\[
+  \Ccut(d, r) := \Bigl\{hH - \sum_{a=1}^r e_a E_a \;:\; e_a \ge 0,\; \sum_{a=1}^r e_a \le h\Bigr\}
+  \;\subseteq\; \Nef\bigl(\Bl_r(\PP^d)\bigr)
+\]
+is unconditionally \emph{dual-stable} (belongs to $\Dcone_d^N$). Because $\Ccut(d, 1) = \Nef(\Bl_1(\PP^d))$ and $\Ccut(d, 2) = \Nef(\Bl_2(\PP^d))$, this yields universal dual stability across 100\% of $\Nef(\Bl_1(\PP^d))$ and $\Nef(\Bl_2(\PP^d))$ in all dimensions $d \ge 2$, as well as 100\% of $\Nef(\Bl_r(\PP^2))$ for all $r \ge 1$, directly implying universal $1$-spectral independence and $O(N^2)$ Glauber dynamics mixing for their associated volume distributions. Our proof rests on a pure combinatorial Simplex-Matrix PSD Lemma ($M_{uu} = (1-q_u)^2$, $M_{uv} = q_u q_v + r_{uv}$ for $\sum q_u + \sum_{u<v} r_{uv} \le 1$), certified in one line by diagonal congruence $D^{-1} M D^{-1}$ and the identity $(q_v + r_{uv})(1-q_v) - (q_u q_v + r_{uv}) = q_v(1 - q_u - q_v - r_{uv}) \ge 0$, which furnishes an explicit all-positive sum-of-squares certificate $zz^\top - W H^* \succeq 0$ for the $(d+2)\times(d+2)$ dual Hessian $H^*$. We further establish: (i) exact $0/1$ sharpness of the Nef disjoint-cut hypothesis via explicit $0/1$ matrices at $(d, r) = (3,2), (3,3), (3,5), (4,3)$ that preserve $H^*_{uv} \ge 0$ yet break $\Dcone_d^{d+2}$, including the exact 5-cycle $A(C_5)$ with golden-ratio eigenvalue $\lambda_2 = \frac{\sqrt{5}-1}{2}$ and inertia $(3, 0, 2)$; (ii) strict separation $\Vol(\Bl_2(\PP^3), 17) \subseteq \Dcone_3^{17} \setminus \RS_3^{17}$ via an exact rational 3-block Rayleigh obstruction $\Delta_{01} = -\frac{4899}{625} < 0$; and (iii) 2-divisor 3-fold rigidity showing that Khovanskii--Teissier log-concavity forbids realizing the non-dual-stable obstruction $H_{3,3,2}$ on any 2-divisor $(3,2)$-block of any smooth projective 3-fold. All results are machine-verified under dual-engine audit: a standalone zero-float Python~3 verifier (\texttt{EXIT 0}, 4/4 suites, 0-Diff) and a zero-import pure-\texttt{Init} Lean~4.37.1 kernel (8/8 public theorems, 0 Mathlib, 0 warnings, 0 \texttt{sorryAx}, 0 \texttt{Lean.ofReduceBool}).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Lorentzian polynomials; dual stability; projective blowups; volume polynomials; diagonal dominance; spectral independence; Lean~4 formalization.\\
+\noindent\textbf{MSC 2020:} 14C17, 14E05, 52A39, 05B35, 60C05.
+
+\section{Introduction}
+
+Let $X$ be a smooth projective variety of dimension $d$ and let $D_1,\dots,D_N \in \Nef(X)$ be nef divisors. The multiaffine volume polynomial
+\[
+  f_{X; D_1,\dots,D_N}(x_1,\dots,x_N)
+  \;:=\; \sum_{|S| = d} (D_{i_1}\cdots D_{i_d}) \prod_{k \in S} x_k
+\]
+is Lorentzian ($f \in \Lma_d^{N,\mathrm{ma}}$) by the Hodge index theorem and the theory of Lorentzian polynomials~\cite{BrandenHuh2020}. A central structural question in our companion series (M-B18--M-B35B) asks which algebraic-geometric volume polynomials lie inside the \emph{dual-stable Lorentzian cone}
+\[
+  \Dcone_d^N \;:=\; \bigl\{f \in \Lma_d^{N,\mathrm{ma}} \;:\; f^*(x_1,\dots,x_N) := x_1\cdots x_N\, f(x_1^{-1},\dots,x_N^{-1}) \in \Lma_{N-d}^{N,\mathrm{ma}}\bigr\},
+\]
+which strictly contains the real-stable cone $\RS_d^N$ yet still guarantees universal $1$-spectral independence, $2$-entropic independence, and $O(N^2)$ Glauber dynamics mixing (M-B29--M-B31).
+
+In M-B33A, we proved that the single-point blowup $\Bl_1(\PP^d)$ satisfies $\Vol(\Bl_1(\PP^d), N) \subseteq \Dcone_d^N$ for all $d \ge 2$ and $N \ge d$, while failing real stability $\RS_3^N$ at the exact threshold $N_*(3) = 17$. Passing to \emph{multi-point blowups} $\Bl_r(\PP^d)$ ($r \ge 2$) introduces interacting exceptional divisors $E_1,\dots,E_r$ with intersection ring $H^d = 1$, $E_a^d = (-1)^{d-1}$, and all mixed intersections vanishing, so the multiaffine volume coefficients take the form
+\begin{equation}\label{eq:bl_vol}
+  c_S \;=\; \prod_{k \in S} h_k - \sum_{a=1}^r \prod_{k \in S} e_{k,a}
+  \qquad (|S| = d).
+\end{equation}
+Because a sum of $r \ge 2$ negative rank-1 terms destroys the $r = 1$ inertia shortcuts (where at most one diagonal entry can turn negative), it was previously open whether multi-point blowups $\Bl_r(\PP^d)$ stay inside $\Dcone_d^N$ or break dual stability.
+
+\subsection{Main Results}
+
+By Br\"and\'en--Huh local-to-global characterization~\cite{BrandenHuh2020}, $f^* \in \Lma_{N-d}^{N,\mathrm{ma}}$ holds for all $N \ge d + 2$ if and only if every $(d+2)$-variable restriction ($m := d + 2$) has a dual $m\times m$ Hessian $H^*$ with at most one positive eigenvalue ($\lambda_2(H^*) \le 0$). Normalizing $h_k = 1$ (since $h_k = 0$ forces $e_{k,a} = 0$, reducing $N$) yields
+\begin{equation}\label{eq:Hstar}
+  H^*_{uv} \;=\; 1 - \sum_{a=1}^r \prod_{k \notin \{u,v\}} e_{k,a} \quad (u \neq v),
+  \qquad H^*_{uu} = 0,
+\end{equation}
+together with the boundary scalar and vector
+\begin{equation}\label{eq:Wz}
+  W \;:=\; 1 - \sum_{a=1}^r \prod_{k=1}^m e_{k,a},
+  \qquad
+  z_u \;:=\; 1 - \sum_{a=1}^r \prod_{k \neq u} e_{k,a} \quad (1 \le u \le m).
+\end{equation}
+
+\begin{theorem}[Pure Combinatorial Simplex-Matrix PSD Lemma]\label{thm:simplex_psd}
+Let $m \ge 2$, and let $q_1,\dots,q_m \ge 0$ and symmetric $r_{uv} = r_{vu} \ge 0$ ($r_{uu} = 0$) satisfy the simplex inequality
+\begin{equation}\label{eq:simplex}
+  \sum_{u=1}^m q_u + \sum_{1 \le u < v \le m} r_{uv} \;\le\; 1.
+\end{equation}
+Define the $m \times m$ symmetric matrix $M$ by $M_{uu} := (1 - q_u)^2$ and $M_{uv} := q_u q_v + r_{uv}$ ($u \neq v$). Then $M \succeq 0$ via an explicit all-positive sum-of-squares decomposition.
+\end{theorem}
+
+\begin{theorem}[Universal All-$(d, r, N)$ Dual Stability on $\Ccut(d, r)$]\label{thm:universal_D}
+For every $d \ge 2$, every $r \ge 1$, and every $N \ge d$, let $D_1,\dots,D_N \in \Ccut(d, r)$ on $\Bl_r(\PP^d)$, where $\Ccut(d, r) := \{hH - \sum_{a=1}^r e_a E_a : e_a \ge 0,\; \sum_{a=1}^r e_a \le h\}$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item For every $d \ge 3$ ($m = d + 2 \ge 5$), every $(d+2)$-subset satisfies the explicit rank-1 PSD certificate $zz^\top - W H^* \succeq 0$ with $W \ge 0$, hence $\lambda_2(H^*) \le 0$.
+  \item For $d = 2$, every Lorentzian quadratic is real-stable and inversion-closed, so $\Vol(\Bl_r(\PP^2), N) \subseteq \RS_2^N \subseteq \Dcone_2^N$ holds on 100\% of $\Nef(\Bl_r(\PP^2))$ for all $r \ge 1$.
+  \item Consequently, $\Vol(\Bl_r(\PP^d)|_{\Ccut}, N) \subseteq \Dcone_d^N$ for all $d \ge 2$, $r \ge 1$, $N \ge d$. In particular, since $\Ccut(d, 1) = \Nef(\Bl_1(\PP^d))$ and $\Ccut(d, 2) = \Nef(\Bl_2(\PP^d))$, \emph{100\% of $\Nef(\Bl_1(\PP^d))$ and $\Nef(\Bl_2(\PP^d))$} are unconditionally dual-stable in every dimension $d \ge 2$, guaranteeing universal $1$-spectral independence and $O(N^2)$ Glauber mixing.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharpness of Nef Disjoint-Cut Geometry: Exact $0/1$ Golden-Ratio Obstructions]\label{thm:sharp}
+Dropping the pairwise Nef constraint $e_{i,a} + e_{i,b} \le h_i$ while preserving nonnegativity of every multiaffine coefficient ($H^*_{uv} \ge 0$) breaks $\Dcone_d^{d+2}$ immediately via explicit $0/1$ matrices $E \in \{0, 1\}^{m \times r}$ at $(d, r) = (3, 2), (3, 3), (3, 5)$, and $(4, 3)$. In particular, at $(d, r) = (3, 5)$, the $5 \times 5$ matrix $E$ with rows complementing the five non-edges of $C_5$ produces $H^* = A(C_5)$ with exact Sylvester inertia $(3, 0, 2)$ and golden-ratio eigenvalue $\lambda_2(H^*) = \frac{\sqrt{5}-1}{2} > 0$.
+\end{theorem}
+
+\begin{theorem}[Strict Separation $\Bl_2(\PP^3) \subseteq \Dcone_3^{17} \setminus \RS_3^{17}$ and 2-Divisor 3-Fold Rigidity]\label{thm:sep}
+\begin{enumerate}[label=(\roman*)]
+  \item On $\Bl_2(\PP^3)$ at $N = 17$, the genuinely 3-block nef configuration $(5H, 3F_1, 9F_2)$ (where $F_a = H - E_a$) lies in $\Dcone_3^{17}$ by Theorem~\ref{thm:universal_D} yet strictly violates real stability $\RS_3^{17}$: for pair $(0, 1) \in H \times H$ at $(u, v, w) = (-\frac{13}{5}, -\frac{9}{5}, 1)$, the exact Rayleigh discriminant equals $\Delta_{01} = -\frac{4899}{625} < 0$.
+  \item For \emph{any} smooth projective 3-fold $X$ and \emph{any} two nef divisors $D_A, D_B \in \Nef(X)$, the 5-tuple $(D_A, D_A, D_A, D_B, D_B)$ always lies in $\Dcone_3^5$; in particular, the non-dual-stable Lorentzian obstruction $H_{3,3,2} \in \Lma_3^{5,\mathrm{ma}} \setminus \Dcone_3^5$ cannot be realized by any 2-divisor $(3,2)$-block on any smooth projective 3-fold.
+\end{enumerate}
+\end{theorem}
+
+\section{Three-Line Proof of Theorems~\ref{thm:simplex_psd} and~\ref{thm:universal_D}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:simplex_psd}]
+If some $q_u = 1$, then \eqref{eq:simplex} forces $q_v = 0$ ($v \neq u$) and $r_{ab} = 0$ for all $a, b$, so $M_{uu} = 0$, $M_{uv} = 0$ ($v \neq u$), and $M$ reduces to the $(m-1)\times(m-1)$ identity matrix on $[m]\setminus\{u\}$, which is manifestly PSD.
+
+Assume therefore that $q_u < 1$ for all $u \in [m]$, and set $D := \diag(1 - q_1,\dots,1 - q_m) \succ 0$. Under the diagonal congruence $\widetilde{M} := D^{-1} M D^{-1}$, we have $\widetilde{M}_{uu} = 1$ and $\widetilde{M}_{uv} = \frac{q_u q_v + r_{uv}}{(1-q_u)(1-q_v)} \ge 0$ ($u \neq v$). For every pair $u \neq v$, direct expansion gives the one-line master identity (formalized over $\Z$ in \texttt{MB33B.thm1}):
+\begin{equation}\label{eq:dd_key}
+  (q_v + r_{uv})(1 - q_v) - (q_u q_v + r_{uv})
+  \;=\; q_v(1 - q_u - q_v - r_{uv}) \;\ge\; 0,
+\end{equation}
+where nonnegativity follows directly from \eqref{eq:simplex}. Dividing \eqref{eq:dd_key} by $(1-q_u)(1-q_v) > 0$ yields $\widetilde{M}_{uv} \le \frac{q_v + r_{uv}}{1 - q_u}$ for every $v \neq u$. Summing over $v \neq u$ and invoking \eqref{eq:simplex} once more (formalized in \texttt{MB33B.thm2}) gives
+\[
+  \sum_{v \neq u} \widetilde{M}_{uv}
+  \;\le\; \frac{1}{1 - q_u}\sum_{v \neq u} (q_v + r_{uv})
+  \;\le\; \frac{1 - q_u}{1 - q_u} \;=\; 1 \;=\; \widetilde{M}_{uu}.
+\]
+Thus $\widetilde{M}$ is symmetric diagonally dominant with nonnegative entries: for every $x \in \R^m$, writing $\delta_u := 1 - \sum_{v \neq u} \widetilde{M}_{uv} \ge 0$, we obtain the explicit sum-of-squares certificate (formalized in \texttt{MB33B.thm3})
+\[
+  x^\top \widetilde{M} x
+  \;=\; \sum_{u=1}^m \delta_u x_u^2 + \sum_{1 \le u < v \le m} \widetilde{M}_{uv}(x_u + x_v)^2 \;\ge\; 0.
+\]
+Hence $\widetilde{M} \succeq 0$, and therefore $M = D\widetilde{M} D \succeq 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal_D}]
+For $d = 2$, every multiaffine Lorentzian quadratic is real-stable~\cite{BrandenHuh2020}, and real stability is preserved under inversion $f \mapsto f^*$, proving (ii).
+
+Now assume $d \ge 3$, so $m := d + 2 \ge 5$, and fix any $m$-tuple of normalized divisors $e_{k,a} \ge 0$ with $\sum_{a=1}^r e_{k,a} \le 1$ ($k = 1,\dots,m$). Define independent random variables $X_1,\dots,X_m \in \{0, 1,\dots,r\}$ with
+\[
+  \Prob(X_k = a) := e_{k,a} \quad (1 \le a \le r),
+  \qquad
+  \Prob(X_k = 0) := 1 - \sum_{a=1}^r e_{k,a} \ge 0.
+\]
+Consider the following events on $\{0, 1,\dots,r\}^m$:
+\begin{itemize}[leftmargin=1.5em]
+  \item $\mathcal{A}_0 := \{\exists\, a \ge 1 : X_k = a \text{ for all } k \in [m]\}$, with probability $p_0 := \sum_{a=1}^r \prod_{k=1}^m e_{k,a}$;
+  \item $\mathcal{A}_u := \{\exists\, a \ge 1 : X_k = a \;\forall k \neq u,\text{ and } X_u \neq a\}$, with probability $q_u := \sum_{a=1}^r (1 - e_{u,a})\prod_{k \neq u} e_{k,a}$;
+  \item $\mathcal{A}_{uv} := \{\exists\, a \ge 1 : X_k = a \;\forall k \notin \{u, v\},\text{ and } X_u \neq a,\; X_v \neq a\}$ ($u < v$), with probability $r_{uv} := \sum_{a=1}^r (1 - e_{u,a})(1 - e_{v,a})\prod_{k \notin \{u, v\}} e_{k,a}$.
+\end{itemize}
+Because $m \ge 5$, any two subsets of $[m]$ of size $\ge m - 2$ intersect in at least $m - 4 \ge 1$ coordinate! Therefore, if a configuration $X$ has at least $m - 2$ coordinates equal to a nonzero color $a \ge 1$, the color $a$ is \emph{uniquely determined}, and the set of disagreeing coordinates $\{k : X_k \neq a\}$ has size $0$, $1$, or $2$ uniquely. Hence the $1 + m + \binom{m}{2}$ events $\{\mathcal{A}_0\} \cup \{\mathcal{A}_u\} \cup \{\mathcal{A}_{uv}\}$ are \emph{pairwise mutually exclusive}, forcing
+\begin{equation}\label{eq:disjoint_prob}
+  p_0 + \sum_{u=1}^m q_u + \sum_{1 \le u < v \le m} r_{uv} \;\le\; 1.
+\end{equation}
+Comparing with \eqref{eq:Hstar}--\eqref{eq:Wz}, we have the exact identities
+\[
+  W = 1 - p_0,
+  \qquad z_u = W - q_u,
+  \qquad H^*_{uv} = W - q_u - q_v - r_{uv} \quad (u \neq v).
+\]
+If $W = 0$, then $p_0 = 1$, forcing $q_u = r_{uv} = 0$ and $H^* = 0$ trivially. If $W > 0$, define $\hat{q}_u := q_u/W \ge 0$ and $\hat{r}_{uv} := r_{uv}/W \ge 0$; by \eqref{eq:disjoint_prob} (formalized in \texttt{MB33B.thm5}), $\sum_u \hat{q}_u + \sum_{u<v} \hat{r}_{uv} \le 1$. Moreover, by \texttt{MB33B.thm4},
+\[
+  W^{-2}(zz^\top - W H^*)_{uv}
+  = \begin{cases}
+    (1 - \hat{q}_u)^2, & u = v, \\
+    \hat{q}_u\hat{q}_v + \hat{r}_{uv}, & u \neq v.
+  \end{cases}
+\]
+By Theorem~\ref{thm:simplex_psd}, $zz^\top - W H^* \succeq 0$. Consequently, for every $x \in z^\perp$, $W\, x^\top H^* x \le (z^\top x)^2 = 0$, so $H^*|_{z^\perp} \preceq 0$ and Cauchy interlacing yields $\lambda_2(H^*) \le 0$.
+\end{proof}
+
+\begin{remark}[Geometric Boundary of Cremona Rays $Q_r = (2, 1,\dots,1)$]
+On $\Bl_r(\PP^d)$ for $r \ge 3$, the Cremona ray $Q_r = 2H - \sum_{a=1}^r E_a$ lies in $\Nef(\Bl_r(\PP^d)) \setminus \Ccut(d, r)$ when $r \le 2^d$. Remarkably, the stronger rank-1 certificate $zz^\top - W H^* \succeq 0$ breaks strictly on $Q_r$ at $(d=2, r=3)$ and $(d=3, r=6)$ (even though $\lambda_2(H^*) \le 0$ still holds on all tested rays of $\Bl_{3..8}(\PP^3)$), sharply delineating the exact domain of the disjoint-event SOS certificate.
+\end{remark}
+
+\section{Sharpness Obstructions and Separation Proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+For $(d, r) = (3, 5)$, let $E \in \{0, 1\}^{5 \times 5}$ have columns $a = 1,\dots,5$ placing zeros on the five non-edges $\{0,2\}, \{1,3\}, \{2,4\}, \{3,0\}, \{4,1\}$ of $C_5$ and ones elsewhere (row sums equal $3 > 1$, violating pairwise Nef). Then $\prod_{k \notin \{u,v\}} e_{k,a} = 1$ if and only if $\{u, v\}$ is the $a$-th non-edge of $C_5$, so $H^* = A(C_5)$. On the 2-dimensional subspace $\operatorname{span}(v_1, v_2)$ with $v_1 = (1,1,1,1,1)$ and $v_2 = (2,1,-2,-2,1)$, direct integer evaluation (certified zero-axiom in \texttt{MB33B.thm6}) gives $v_1^\top H^* v_1 = 10 > 0$, $v_2^\top H^* v_2 = 8 > 0$, and $v_1^\top H^* v_2 = 0$, proving $n_{\mathrm{pos}}(H^*) \ge 2$ (in fact inertia $(3, 0, 2)$ and $\lambda_2 = \frac{\sqrt{5}-1}{2}$). Smaller $0/1$ witnesses at $(3,2)$, $(3,3)$, and $(4,3)$ are certified in Suite~2 of our verifier.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sep}]
+(i) For $(5H, 3F_1, 9F_2)$ on $\Bl_2(\PP^3)$ ($N = 17$), fixing pair $(0, 1) \in H \times H$ leaves $(3H, 3F_1, 9F_2)$. Setting $x_i = u = -\frac{13}{5}$ on the $3$ remaining $H$-variables, $x_j = v = -\frac{9}{5}$ on the $3$ $F_1$-variables, and $x_k = w = 1$ on the $9$ $F_2$-variables, the power sums give $e_1(h\cdot x) = s_1$, $e_2(h\cdot x) = \frac{1}{2}(s_1^2 - s_2)$, $e_3(h\cdot x) = \frac{1}{6}(s_1^3 - 3s_1 s_2 + 2s_3)$, and $e_3(e_1\cdot x) = v^3$, $e_3(e_2\cdot x) = \binom{9}{3}w^3 = 84w^3$. Clearing denominators by $5^4 = 625$ (certified zero-axiom in \texttt{MB33B.thm7}) gives $625\,\Delta_{01} = -4899 < 0$, violating real stability while lying in $\Dcone_3^{17}$ by Theorem~\ref{thm:universal_D}.
+
+(ii) For $(D_A, D_A, D_A, D_B, D_B)$ on any smooth projective 3-fold $X$, put $v_3 := D_A^3$, $v_2 := D_A^2 D_B$, $v_1 := D_A D_B^2 \ge 0$. By Khovanskii--Teissier log-concavity, $v_1 v_3 \le v_2^2$. The $5\times 5$ dual Hessian $H^*_5$ has $S_3 \times S_2$ symmetry with three odd eigenvalues $-v_1, -v_1, -v_3 \le 0$ and $2\times 2$ even block $M_{\mathrm{even}} = \bigl(\begin{smallmatrix}2v_1 & \sqrt{6}v_2\\ \sqrt{6}v_2 & v_3\end{smallmatrix}\bigr)$, whose determinant satisfies (formalized in \texttt{MB33B.thm8})
+\[
+  \det(M_{\mathrm{even}}) = 2(v_1 v_3 - 3v_2^2) \;\le\; -4v_2^2 \;\le\; 0.
+\]
+Hence $M_{\mathrm{even}}$ has at most one positive eigenvalue, so $H^*_5$ has $n_{\mathrm{pos}} \le 1$.
+\end{proof}
+
+\section{Dual-Engine Machine Audit}\label{sec:audit}
+
+All algebraic identities, disjoint-event SOS certificates, $0/1$ sharpness witnesses, and $N=17$ Rayleigh obstructions passed independent dual-engine audit on December 23, 2026:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Pure-Python-3 Zero-Float Verifier} (\code{verify_mb33b_multipoint_blowup_dual_stability_v1_20261222.py}, SHA-256 \code{d7847c01...adfeb66}): 100\% Python~3 stdlib over \texttt{int}/\texttt{Fraction}. Independent replay: \texttt{EXIT 0}, 4/4 suites, 0-Diff \code{canonical_payload_sha256} = \code{c7799e10ee72b53f39e29be6b112d6c4fc2c04c102eee55c57dce04d8fbe720d}.
+  \item \textbf{Zero-Import Pure-\texttt{Init} Lean~4.37.1 Kernel} (\code{MB33B_Multipoint_Blowup_Dual_Stability_Kernel_V1.lean}, SHA-256 \code{169febfe...f0c419e}): 0 imports, 0 Mathlib. Independent replay: \texttt{EXIT 0}, \textbf{8/8 public theorems} (\texttt{thm6}, \texttt{thm7} zero-axiom; 6 standard axioms only), 0 warnings, 0 \texttt{sorryAx}, 0 \texttt{Lean.ofReduceBool}.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of exact zero-float certificates and sharpness witnesses (Suites~1--4).}
+\label{tab:mb33b}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccll@{}}
+\toprule
+Witness / Family & $(d, r)$ & $m$ & Exact Certified Invariant & Role \\
+\midrule
+$\Bl_2(\PP^3)$ interior / corner & $(3, 2)$ & $5$ & $\sum\text{prob} = \frac{4477}{6000},\, 1$; $M \succeq 0$ & Full $\Nef(\Bl_2(\PP^3)) \subseteq \Dcone_3^N$ \\
+$\Bl_{3,4}(\PP^3)$, $\Bl_{2,3}(\PP^4)$, $\Bl_2(\PP^5)$ & $(3$--$5, 2$--$4)$ & $5$--$7$ & $n_{\mathrm{pos}}(H^*) = 1$, $zz^\top - WH^* \succeq 0$ & Universal $\Ccut(d, r) \subseteq \Dcone_d^N$ \\
+$0/1$ Nef violation $(3,2),(3,3),(4,3)$ & $(3$--$4, 2$--$3)$ & $5$--$6$ & $H^*_{uv} \in \{0,1\}$, $n_{\mathrm{pos}}(H^*) = 2$ & Sharpness of Nef geometry \\
+$0/1$ 5-cycle $A(C_5)$ & $(3, 5)$ & $5$ & Inertia $(3,0,2)$, $\lambda_2 = \frac{\sqrt{5}-1}{2}$ & Golden-ratio obstruction \\
+$\Bl_2(\PP^3)$ 3-block $(5H, 3F_1, 9F_2)$ & $(3, 2)$ & $N=17$ & $\Delta_{01} = -4899/625 < 0$ & Strict $\Dcone_3^{17} \setminus \RS_3^{17}$ \\
+Any 3-fold 2-divisor $(3,2)$-block & $(3, -)$ & $5$ & $\det M_{\mathrm{even}} \le -4v_2^2 \le 0$ & $H_{3,3,2}$ non-realizable \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{BrandenHuh2020} P.~Br\"and\'en and J.~Huh, \emph{Lorentzian polynomials}, Ann.\ of Math.\ \textbf{192} (2020), 821--891.
+\bibitem{Lazarsfeld2004} R.~Lazarsfeld, \emph{Positivity in Algebraic Geometry I}, Springer, 2004.
+\bibitem{Schneider2014} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd ed., Cambridge Univ.\ Press, 2014.
+\end{thebibliography}
+
+\end{document}

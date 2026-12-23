@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathptmx}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!60!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\Lma}{\mathrm{L}}
+\newcommand{\Dcone}{\mathrm{D}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\vspace{-1.0em}\Large\bfseries Sharp Triangular Hyperfield Representation of One-Sided Multiaffine Lorentzian Cubics: $\mathbb{P}\mathrm{L}_3^{6,\mathrm{ma}} \subseteq \bigcup_M \mathrm{Gr}_M^{\mathrm{str}}(\mathbb{T}_{\log_3 12})$ and 2-Term $\mathbb{T}_2$-Rigidity}
+
+\author{Nanjie Ma\\[3pt]\small Independent Researcher \quad$\cdot$\quad \texttt{phoenix-mx@hotmail.com} \quad$\cdot$\quad ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+We resolve Open Question~6.2(2) of \cite{MaMB19} by proving that every one-sided multiaffine Lorentzian cubic $f \in \Lma_3^{6,\mathrm{ma}}$ unconditionally satisfies all $4$-term strong Pl\"ucker relations over the triangular hyperfield $\T_{q_*}$ at the globally sharp critical exponent $q_* := \log_3 12 \approx 2.26186$:
+\[
+\PP\Lma_3^{6,\mathrm{ma}} \;\subseteq\; \bigcup_{M} \Gr_M^{\mathrm{str}}(\T_{\log_3 12}).
+\]
+The proof combines three elementary algebraic mechanisms, requiring no symmetry, density, or interiority assumptions:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+\item \textbf{5-Line 2-Term $\T_2$-Rigidity on Degenerate Strata:} Whenever $b_2 = 0$ (for arbitrary $c_2 \ge 0$) or $c_2 = 0$ (for arbitrary $b_2 \ge 0$), a $4\times 4$ directional Gram determinant on $H_4(f)$ factors as $(D U_1 - U_2 V_1)^2 \le 0$ and couples with a $3\times 3$ Gram minor on $H_2(f)$ to enforce the strictly stronger $\T_2$-Pl\"ucker inequality $\sqrt{AD} \le \sqrt{b_0 c_0} + \sqrt{b_1 c_1}$ (sharp at $AD = 4 b_0 c_0 < 2^{q_*} b_0 c_0$).
+\item \textbf{4-Line Reduction to a $3\times 3$ Rank-1 Perturbation Eigenvalue:} On the full $3$-term stratum ($A, b_i, c_i > 0$), torus rescaling sets $A=b_0=b_1=b_2=1$ and $c_i = r_i^2$. Combining three $4\times 4$ Heron bounds $v_i \le (s_j+s_k)^2$ from $H_0, H_1, H_2$ with the $3\times 3$ directional Gram bound on $H_4(f)$ at the explicit test vector $x_i = 1/r_i$ yields $D \le S \cdot \lambda_{\max}(A(r))$, where $S = r_0+r_1+r_2$ and $A(r) = S I_3 - 2\diag(r) + \sqrt{r}\sqrt{r}^\top$.
+\item \textbf{Secular $e_2$-Cancellation and 1D Zero-Float Certification:} By the matrix determinant lemma, the $\T_{q_*}$ bound reduces to $\sum_{i=0}^2 \frac{a}{a+y_i} \ge 1$ ($a = \frac{1-S^2}{2S}$), where the $e_2(y)$ term cancels identically to yield $S^2 + 2 S^{3/2}(t_0 t_1 t_2)^{\alpha/2} \le 1$ ($\alpha = q_*/2$). Strict convexity of $t \mapsto t^\alpha$ reduces this to a 1D inequality $F(u) \le 1$ on $[0, 1/2]$, which is certified globally without floating-point arithmetic via exact rational powers and strict concavity $F''(u) < 0$ on $[27/100, 39/100]$.
+\end{enumerate}
+All algebraic determinant factorizations, Rayleigh and secular $e_2$-cancellation identities, rational exponent brackets, and 1D interval bounds are certified by a zero-float Python~3 verifier (SHA-256 \texttt{5b7be88c...bd56}, \texttt{exit 0} in $0.052$\,s), accompanied by a zero-import pure-\texttt{Init} Lean~4 kernel (\texttt{MB20\_L36\_Tlog3\_12\_Kernel\_V1.lean}, $6$ public theorems).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+In the triangular hyperfield framework $\T_q$ ($q \in (0,\infty]$) developed by Baker, Huh, Kummer, and Lorscheid \cite{BHKL2025,BHKL2026}, a nonnegative vector $c = (c_S)_{S \in \binom{[N]}{d}}$ with M-convex support $M = \supp(c)$ defines a \emph{strong representation} of $M$ over $\T_q$ (written $[c] \in \Gr_M^{\mathrm{str}}(\T_q)$) if every Grassmann--Pl\"ucker relation $\sum_{j=0}^{k-1} \pm p_j = 0$ satisfies the $L^{1/q}$-triangle inequality
+\begin{equation}\label{eq:Tq}
+p_r^{1/q} \;\le\; \sum_{j \ne r} p_j^{1/q} \qquad \text{for every } r \in \{0,\dots,k-1\}.
+\end{equation}
+For degree-$3$ multiaffine Lorentzian polynomials $f(x_0,\dots,x_5) = \sum_{S \in \binom{[6]}{3}} c_S x^S \in \Lma_3^{6,\mathrm{ma}}$ \cite{BH2020}, every Grassmann--Pl\"ucker relation is a $4$-term relation indexed by a partition $[6] = \{0,1,2\} \sqcup \{3\} \sqcup \{4,5\}$ with terms
+\[
+A := c_{012},\quad D := c_{345},\quad b_0 := c_{123},\quad b_1 := c_{023},\quad b_2 := c_{013},\quad c_0 := c_{045},\quad c_1 := c_{145},\quad c_2 := c_{245}.
+\]
+When $f$ is \emph{dual-stable} ($f \in \Dcone_3^6$, meaning both $f$ and its complementation dual $f^*$ are Lorentzian), \cite{MaMB18,MaMB19} proved that $\PP\Dcone_3^6 \subseteq \bigcup_M \Gr_M^{\mathrm{str}}(\T_2)$ unconditionally.
+For the \emph{one-sided} cone $\Lma_3^{6,\mathrm{ma}}$, however, $\T_2$-strong representation fails: \cite{MaMB19} established the sharp rescaled square-root Ptolemy bound
+\begin{equation}\label{eq:MB19-L36}
+\sqrt{A \cdot D} \;\le\; \frac{2}{\sqrt{3}}\bigl(\sqrt{b_0 c_0} + \sqrt{b_1 c_1} + \sqrt{b_2 c_2}\bigr),
+\end{equation}
+which attains $AD / (b_0 c_0) = 12$ at the symmetric point $b_0 c_0 = b_1 c_1 = b_2 c_2$, forcing any containing triangular hyperfield $\T_q$ to satisfy $3^q \ge 12$, i.e., $q \ge q_* := \log_3 12 \approx 2.26186$.
+Note that \eqref{eq:MB19-L36} alone does \emph{not} imply $\T_{q_*}$ inclusion: on the $2$-term stratum $b_2 c_2 = 0$ with $b_0 c_0 = b_1 c_1 = 1$, \eqref{eq:MB19-L36} gives only $AD \le 16/3 \approx 5.333$, whereas $\T_{q_*}$ requires $AD \le 2^{q_*} \approx 4.796$.
+In this paper we bridge that gap completely and prove that $q_* = \log_3 12$ is indeed the exact global threshold for $\Lma_3^{6,\mathrm{ma}}$.
+
+\begin{theorem}[2-Term Degenerate $\T_2$-Rigidity on One-Sided $\Lma_3^{6,\mathrm{ma}}$]\label{thm:2term}
+Let $f \in \Lma_3^{6,\mathrm{ma}}$ satisfy $c_2 = c_{245} = 0$ (for arbitrary $b_2 \ge 0$) or $b_2 = c_{013} = 0$ (for arbitrary $c_2 \ge 0$). Then $f$ satisfies the sharp $\T_2$-strong Pl\"ucker inequality
+\begin{equation}\label{eq:2term-T2}
+\sqrt{A \cdot D} \;\le\; \sqrt{b_0 c_0} + \sqrt{b_1 c_1}.
+\end{equation}
+Equality is attained asymptotically at $b_0 c_0 = b_1 c_1 = 1$, $AD = 4 < 2^{\log_3 12}$.
+\end{theorem}
+
+\begin{theorem}[Sharp Triangular Hyperfield Inclusion for $\Lma_3^{6,\mathrm{ma}}$]\label{thm:main}
+Let $q_* := \log_3 12 \approx 2.26185951$. For every one-sided multiaffine Lorentzian cubic $f \in \Lma_3^{6,\mathrm{ma}}$, every $4$-term Grassmann--Pl\"ucker relation satisfies
+\begin{equation}\label{eq:main-Tq}
+(A \cdot D)^{1/q_*} \;\le\; (b_0 c_0)^{1/q_*} + (b_1 c_1)^{1/q_*} + (b_2 c_2)^{1/q_*}.
+\end{equation}
+Equivalently, $\PP\Lma_3^{6,\mathrm{ma}} \subseteq \bigcup_M \Gr_M^{\mathrm{str}}(\T_{\log_3 12})$, and the exponent $q_* = \log_3 12$ is globally sharp.
+\end{theorem}
+
+\begin{corollary}[All-Dimension 4-Term $\T_{\log_3 12}$-Strong Pl\"ucker Bound on $\Lma_d^{N,\mathrm{ma}}$]\label{cor:all-d}
+Since $\Lma_d^{N,\mathrm{ma}}$ is minor-closed under restriction and contraction \cite{BH2020}, every $f \in \Lma_d^{N,\mathrm{ma}}$ ($d \ge 3, N \ge d+3$) satisfies all $4$-term $\T_{\log_3 12}$-strong Pl\"ucker relations unconditionally.
+\end{corollary}
+
+\section{Proof of Theorem~\ref{thm:2term}: 5-Line 2-Term \texorpdfstring{$\T_2$}{T2}-Rigidity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2term}]
+By permuting $\{0,1,2\} \leftrightarrow \{3,4,5\}$ and relabeling indices, the case $b_2 = 0$ reduces to $c_2 = c_{245} = 0$.
+If $A = 0$ or $D = 0$, \eqref{eq:2term-T2} is trivial; assume $A > 0$ and $D > 0$.
+Fix arbitrary $x_0, x_1 > 0$, set $u := x_0 e_0 + x_1 e_1$, and define
+\[
+U_1 := c_{024} x_0 + c_{124} x_1,\qquad U_2 := c_0 x_0 + c_1 x_1,\qquad V_1 := c_{234},\qquad W := c_{034} x_0 + c_{134} x_1.
+\]
+\textbf{Step 1 ($4\times 4$ Gram minor of $H_4(f)$).}
+Restricting $H_4(f) = \nabla^2(\partial_{x_4} f)$ to the ordered quadruple $(u, e_2, e_3, e_5)$ and using $c_2 = c_{245} = 0$ gives the symmetric matrix
+\[
+G_4 = \begin{pmatrix}
+2 c_{014} x_0 x_1 & U_1 & W & U_2 \\
+U_1 & 0 & V_1 & 0 \\
+W & V_1 & 0 & D \\
+U_2 & 0 & D & 0
+\end{pmatrix}.
+\]
+Direct Laplace expansion yields the exact square, independent of $2 c_{014} x_0 x_1$ and $W$:
+\[
+\det G_4 = (D U_1 - U_2 V_1)^2.
+\]
+Since $f \in \Lma_3^{6,\mathrm{ma}}$, $n_+(G_4) \le 1$ by Cauchy interlacing, while $D > 0$ ensures the trailing $2\times 2$ block $\left(\begin{smallmatrix} 0 & D \\ D & 0 \end{smallmatrix}\right)$ has eigenvalues $\pm D$. Hence $G_4$ has at least one positive and one negative eigenvalue, so $\det G_4 \le 0$. Thus $D U_1 = U_2 V_1$ identically for all $x_0, x_1 > 0$.
+
+\textbf{Step 2 ($3\times 3$ Gram minor of $H_2(f)$ and optimal scaling).}
+Restricting $H_2(f) = \nabla^2(\partial_{x_2} f)$ to $(u, e_3, e_4)$ gives
+\[
+G_3 = \begin{pmatrix}
+2 A x_0 x_1 & b_1 x_0 + b_0 x_1 & U_1 \\
+b_1 x_0 + b_0 x_1 & 0 & V_1 \\
+U_1 & V_1 & 0
+\end{pmatrix}, \qquad
+\det G_3 = 2 V_1 \bigl[(b_1 x_0 + b_0 x_1) U_1 - A x_0 x_1 V_1\bigr] \ge 0.
+\]
+If $V_1 = 0$, then $D U_1 = 0 \implies c_{024}=c_{124}=0$; applying the same argument to $H_5(f)$ either gives $c_{235} > 0$ (yielding the identical bound with $4 \leftrightarrow 5$) or forces $c_{025}=c_{125}=c_{234}=c_{235}=0$, contradicting M-convex basis exchange from $\{0,1,2\}$ to $\{3,4,5\}$ at index $2$ unless $b_0=b_1=0$ (which would contradict $D>0$ via M-convexity). Thus without loss of generality $V_1 > 0$. Substituting $U_1 = (V_1/D) U_2$ into $\det G_3 \ge 0$ and cancelling $2 V_1^2 / D > 0$ gives
+\[
+A \cdot D \;\le\; \left(\frac{b_0}{x_0} + \frac{b_1}{x_1}\right)(c_0 x_0 + c_1 x_1) \qquad (\forall\, x_0, x_1 > 0).
+\]
+Choosing $x_i(\varepsilon) = \sqrt{(b_i+\varepsilon)/(c_i+\varepsilon)}$ and letting $\varepsilon \downarrow 0$ yields $\sqrt{AD} \le \sqrt{b_0 c_0} + \sqrt{b_1 c_1}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}: 4-Line Reduction, Secular \texorpdfstring{$e_2$}{e2}-Cancellation, and 1D Certification}
+
+\subsection{Step 1: 4-Line Reduction to a \texorpdfstring{$3\times 3$}{3x3} Rank-1 Perturbation Eigenvalue}
+
+By Theorem~\ref{thm:2term} (and the $1$-term rigidity $AD = b_0 c_0$ of \cite{MaMB19}), whenever any $b_i = 0$ or $c_i = 0$, we already have $\sqrt{AD} \le \sqrt{b_0 c_0}+\sqrt{b_1 c_1}+\sqrt{b_2 c_2}$, which implies \eqref{eq:main-Tq} since $q_* > 2$.
+Assume henceforth $A, D, b_i, c_i > 0$ for all $i \in \{0,1,2\}$.
+Positive diagonal torus rescaling $x_j \mapsto \lambda_j x_j$ preserves $\Lma_3^{6,\mathrm{ma}}$ and all Pl\"ucker ratios; using $4$ degrees of freedom we normalize without loss of generality to
+\[
+A = b_0 = b_1 = b_2 = 1, \qquad c_i = p_i = r_i^2 > 0 \quad (i = 0,1,2).
+\]
+Denote $u_0 := c_{124} = s_0^2$, $u_1 := c_{024} = s_1^2$, $u_2 := c_{014} = s_2^2$ (with $s_i \ge 0$) and $v_i := c_{i34} \ge 0$.
+
+\begin{lemma}[4-Line Rank-1 Eigenvalue Upper Bound]\label{lem:rank1}
+Under the normalization $A = b_0 = b_1 = b_2 = 1$ and $c_i = r_i^2 > 0$,
+\begin{equation}\label{eq:rank1-bound}
+D \;\le\; S \cdot \lambda_{\max}\bigl(A(r)\bigr), \qquad
+A(r) := S I_3 - 2\diag(r_0, r_1, r_2) + \sqrt{r}\sqrt{r}^\top, \qquad S := r_0 + r_1 + r_2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textbf{(1) Heron bounds from $H_0, H_1, H_2$.}
+For each $i \in \{0,1,2\}$ with $\{i,j,k\} = \{0,1,2\}$, the $4\times 4$ principal submatrix of $H_i(f)$ on $\{j, k, 3, 4\}$ has block form $\left(\begin{smallmatrix} B & w_i \\ w_i^\top & 0 \end{smallmatrix}\right)$ where $B = J_3 - I_3$ (inertia $(1,0,2)$, $\det B = 2 > 0$) and $w_i = (s_k^2, s_j^2, v_i)^\top$.
+Since $f \in \Lma_3^{6,\mathrm{ma}}$, $\det \le 0 \iff w_i^\top B^{-1} w_i \ge 0 \iff 2(s_j^2 s_k^2 + s_j^2 v_i + s_k^2 v_i) - (s_j^4 + s_k^4 + v_i^2) \ge 0$, which yields
+\begin{equation}\label{eq:heron-v}
+v_i \;\le\; (s_j + s_k)^2 \qquad \text{for all } \{i,j,k\} = \{0,1,2\}.
+\end{equation}
+\textbf{(2) Directional $3\times 3$ Gram bound on $H_4(f)$.}
+For any $x = (x_0, x_1, x_2) \in \R_{>0}^3$, restricting $H_4(f)$ to $(x, e_3, e_5)$ gives the $3\times 3$ Gram matrix
+\[
+G_4^{(x)} = \begin{pmatrix}
+2(s_2^2 x_0 x_1 + s_1^2 x_0 x_2 + s_0^2 x_1 x_2) & v_0 x_0 + v_1 x_1 + v_2 x_2 & r_0^2 x_0 + r_1^2 x_1 + r_2^2 x_2 \\
+v_0 x_0 + v_1 x_1 + v_2 x_2 & 0 & D \\
+r_0^2 x_0 + r_1^2 x_1 + r_2^2 x_2 & D & 0
+\end{pmatrix}.
+\]
+Its nonnegativity $\det G_4^{(x)} \ge 0$ yields, after cancelling $2D > 0$,
+\[
+D \;\le\; \frac{v_0 x_0 + v_1 x_1 + v_2 x_2}{s_2^2 x_0 x_1 + s_1^2 x_0 x_2 + s_0^2 x_1 x_2}\,(r_0^2 x_0 + r_1^2 x_1 + r_2^2 x_2).
+\]
+\textbf{(3) Monotone substitution of \eqref{eq:heron-v} at $x_i := 1/r_i$.}
+Because $x_i = 1/r_i > 0$, substituting \eqref{eq:heron-v} strictly preserves the inequality and simplifies the second factor to $S = r_0 + r_1 + r_2$:
+\[
+D \;\le\; S \cdot \frac{r_1 r_2 (s_1 + s_2)^2 + r_0 r_2 (s_0 + s_2)^2 + r_0 r_1 (s_0 + s_1)^2}{r_0 s_0^2 + r_1 s_1^2 + r_2 s_2^2}.
+\]
+\textbf{(4) Exact Rayleigh identification.}
+Expanding the numerator and substituting $t_i := \sqrt{r_i}\, s_i$ gives
+\[
+\frac{\sum_{i=0}^2 (S - r_i) t_i^2 + 2\sum_{i<j} \sqrt{r_i r_j}\, t_i t_j}{t_0^2 + t_1^2 + t_2^2}
+= \frac{t^\top A(r)\, t}{\|t\|_2^2} \;\le\; \lambda_{\max}\bigl(A(r)\bigr).
+\]
+\end{proof}
+
+\subsection{Step 2: Secular \texorpdfstring{$e_2$}{e2}-Cancellation and Reduction to 1D}
+
+\begin{lemma}[Secular $e_2$-Cancellation]\label{lem:secular}
+Let $\alpha := q_*/2 = \frac{1}{2}\log_3 12 > 1$. The inequality $S \cdot \lambda_{\max}(A(r)) \le (r_0^{1/\alpha} + r_1^{1/\alpha} + r_2^{1/\alpha})^{2\alpha}$ holds for all $r \in \R_{>0}^3$ if and only if for every $t = (t_0, t_1, t_2) \in \Delta_2$ ($t_i > 0, \sum t_i = 1$) with $S_t := \sum_{i=0}^2 t_i^\alpha$,
+\begin{equation}\label{eq:simplex-master}
+S_t^2 + 2 S_t^{3/2} (t_0 t_1 t_2)^{\alpha/2} \;\le\; 1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By homogeneity, normalize $t_i := r_i^{1/\alpha} / \sum_j r_j^{1/\alpha} \in \Delta_2$, so $y_i := t_i^\alpha$ plays the role of $r_i$, $S_t = \sum y_i \in (0, 1)$, and the target bound is $\lambda_{\max}(A(y)) \le L := 1/S_t$.
+Notice $L - S_t = (1 - S_t^2)/S_t > 0$, so $D_{\mathrm{mat}} := (L - S_t) I_3 + 2\diag(y)$ is positive definite.
+By the matrix determinant lemma, $A(y) \preceq L I_3 \iff \sqrt{y}^\top D_{\mathrm{mat}}^{-1} \sqrt{y} \le 1$, i.e.,
+\[
+\sum_{i=0}^2 \frac{y_i}{2a + 2 y_i} \;\le\; 1, \qquad a := \frac{1 - S_t^2}{2 S_t} > 0.
+\]
+Clearing the positive denominator $2(a+y_0)(a+y_1)(a+y_2)$, the $a\,e_2(y)$ term cancels identically:
+\[
+2(a+y_0)(a+y_1)(a+y_2) - \sum_{\mathrm{cyc}} y_0(a+y_1)(a+y_2) = 2 a^3 + a^2 S_t - y_0 y_1 y_2 \;\ge\; 0.
+\]
+Substituting $a = \frac{1-S_t^2}{2S_t}$ gives $2 a^3 + a^2 S_t = \frac{(1-S_t^2)^2}{4 S_t^3}$, so the inequality is equivalent to $(1 - S_t^2)^2 \ge 4 S_t^3 (t_0 t_1 t_2)^\alpha$, which is \eqref{eq:simplex-master}.
+\end{proof}
+
+\begin{lemma}[Strict Convexity Reduction to 1D]\label{lem:1D-red}
+To prove \eqref{eq:simplex-master} on $\Delta_2$, it suffices to prove $F(u) \le 1$ on $u \in (0, 1/2)$, where
+\begin{equation}\label{eq:Fu}
+F(u) := S(u)^2 + 2 S(u)^{3/2}\bigl((1 - 2u) u^2\bigr)^{\alpha/2}, \qquad S(u) := (1 - 2u)^\alpha + 2 u^\alpha.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any fixed product $e_3 = t_0 t_1 t_2 \in (0, 1/27]$, maximizing $S_t = \sum t_i^\alpha$ subject to $t_0 + t_1 + t_2 = 1$ and $t_0 t_1 t_2 = e_3$ at an interior point gives the Lagrange condition $\alpha t_i^{\alpha - 1} = \lambda + \mu / t_i$, i.e., $t_i^\alpha = \frac{\lambda}{\alpha} t_i + \frac{\mu}{\alpha}$.
+Because $\alpha > 1$, the map $t \mapsto t^\alpha$ is strictly convex on $(0,\infty)$, so its graph intersects any affine line in at most two points. Hence at least two of $t_0, t_1, t_2$ must be equal, reducing to $t = (1-2u, u, u)$ with $u \in (0, 1/2)$.
+\end{proof}
+
+\subsection{Step 3: Zero-Float Certification of \texorpdfstring{$F(u) \le 1$}{F(u) <= 1} on \texorpdfstring{$[0, 1/2]$}{[0, 1/2]}}
+
+At $u = 1/3$, $3^\alpha = 2\sqrt{3}$ gives $S(1/3) = 3^{1-\alpha} = \sqrt{3}/2$, $S(1/3)^2 = 3/4$, and $2 S(1/3)^{3/2} (1/27)^{\alpha/2} = 1/4$, so $F(1/3) = 1$ and $F'(1/3) = 0$ by symmetry.
+Our zero-float Python verifier (\texttt{verify\_mb20\_L36\_Tlog3\_12\_v1\_20261222.py}, \texttt{exit 0} in $0.052$\,s, payload SHA-256 \texttt{5b7be88c...bd56}) certifies $F(u) \le 1$ across $[0, 1/2]$ using only exact Python \texttt{int} and \texttt{fractions.Fraction} arithmetic (Figure~\ref{fig:mb20}(a)):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Rational bracket for $\alpha$:} $3^{52} < 12^{23}$ and $12^{61} < 3^{138}$ certify $\alpha \in \bigl(\frac{26}{23}, \frac{69}{61}\bigr)$ (also zero-axiom \texttt{decide}-checked in Lean~4).
+\item \textbf{Analytic near-zero zone $(0, 1/50]$:} Using $(1-2u)^\alpha \le 1-2u$ and $S(u) \le 1$, $F(u) < 1$ follows from $u + \frac{3}{2} u^{3/23} < 1$, certified by the single integer inequality $75^{23} < 50^3 \cdot 49^{23}$ (Lean~4 zero-axiom \texttt{decide}).
+\item \textbf{Outer zones $[1/50, 27/100]$ ($40$ intervals) and $[39/100, 1/2]$ ($20$ intervals):} Exact monotonicity of $S(u)$ and $P(u) = ((1-2u)u^2)^{\alpha/2}$ on each side of $u = 1/3$, evaluated with $\alpha_{\mathrm{lo}} = 26/23$, certifies $\max F \le 0.998968 < 1$ on the left and $\max F \le 0.997489 < 1$ on the right.
+\item \textbf{Strict concavity zone $[27/100, 39/100]$ ($24$ intervals of width $1/200$):} Exact rational interval bounds on $S, S', S'', P, P', P''$ certify $F''(u) \le -0.330533 < 0$ everywhere on $[27/100, 39/100]$. Since $F(1/3) = 1$ and $F'(1/3) = 0$, this proves $F(u) \le 1$ on $[27/100, 39/100]$ with unique maximum at $u = 1/3$.
+\end{enumerate}
+This completes the proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:all-d}. \hfill $\square$
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_mb20.pdf}
+\caption{\textbf{(a)} Global 1D secular potential $F(u) \le 1$ on $[0, 1/2]$ with the four zero-float certified regions: analytic near-zero $(0, 1/50]$, rational interval upper bounds on $[1/50, 27/100]$ and $[39/100, 1/2]$, and strict concavity $F''(u) < -0.33 < 0$ on $[27/100, 39/100]$ locking the unique interior maximum $F(1/3) = 1$. \textbf{(b)} Slice $p = (1, 1, t)$ comparing the 20-dimensional $\Lma_3^{6,\mathrm{ma}}$ BFGS maxima, the rank-1 eigenvalue bound $S\cdot\lambda_{\max}(A(r))$, the $\T_{\log_3 12}$ ceiling $(2+t^{1/q_*})^{q_*}$, and the M-B19 bound $\frac{4}{3}(2+\sqrt{t})^2$, showing the $2$-term $\T_2$-rigidity endpoint $D = 4$ and the sharp symmetric apex $D = 12$.}\label{fig:mb20}
+\end{figure}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BH2020}
+P.~Br\"and\'en and J.~Huh, \emph{Lorentzian polynomials}, Ann.\ of Math.\ (2) \textbf{192} (2020), no.~3, 821--891.
+
+\bibitem{BHKL2025}
+M.~Baker, J.~Huh, M.~Kummer, and O.~Lorscheid, \emph{Lorentzian polynomials and matroids over triangular hyperfields 1: Algebraic aspects}, arXiv:2508.02907 (2025).
+
+\bibitem{BHKL2026}
+M.~Baker, J.~Huh, M.~Kummer, and O.~Lorscheid, \emph{Lorentzian polynomials and matroids over triangular hyperfields 2: Analytic aspects}, arXiv:2607.15375 (2026).
+
+\bibitem{MaMB18}
+N.~Ma, \emph{Sharp Exponential Separation of Lorentzian Siu--Lazarsfeld Constants ($2^{d-1}$ vs.\ $d$), Unconditional Global Rigidity and $\T_2$-Strong Pl\"ucker Representation on $\Dcone_3^6$, and Critical Dimension Transitions for Dual-Stable Lorentzian Cones}, Zenodo preprint v2.0.0, \href{https://doi.org/10.5281/zenodo.25501404}{10.5281/zenodo.25501404} (2026).
+
+\bibitem{MaMB19}
+N.~Ma, \emph{Sharp All-Dimension Rescaled Square-Root Ptolemy Theorems on Dual-Stable and One-Sided Lorentzian Cones, All-Dimension 4-Term $\T_2$-Strong Pl\"ucker Rigidity, and Unbounded Triangular Hyperfield Divergence}, Zenodo preprint v1.0.0 (2026).
+\end{thebibliography}
+
+\end{document}

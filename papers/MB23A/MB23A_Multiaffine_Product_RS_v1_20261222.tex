@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\Dcone}{\mathrm{D}}
+\newcommand{\Zon}{\mathrm{Zon}}
+\newcommand{\MAP}{\operatorname{MAP}}
+\newcommand{\HH}{\mathcal{H}_+}
+
+\title{\vspace{-1.0em}\Large\bfseries Universal Multiaffine Product Real-Stability Theorem and All-Dimension Real Stability of Non-Zonotope Direct-Product Mixed Volumes and Projective Products $S_1 \times \cdots \times S_r \times (\PP^1)^s$}
+
+\author{Nanjie Ma\thanks{Independent Researcher. Email: \texttt{phoenix-mx@hotmail.com}. ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}.}}
+
+\date{December 22, 2026 \quad (v1.0.0)}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+In M-B22 \cite{MaMB22}, we proved that $6$-segment $3$-dimensional zonotope mixed volume polynomials satisfy $\Zon_3^6 \subseteq \RS_3^6 \subsetneq \Dcone_3^6$, while $7$-segment zonotopes already break Rayleigh stability ($\Zon_3^7 \not\subseteq \RS_3^7$, $\Delta_{01} = -8{,}426{,}864$).
+A central open question (M-B23) is whether \emph{non-centrally-symmetric} convex polytopes and non-toric algebraic varieties admit real-stable multiaffine volume polynomials beyond zonotopes and beyond $(3,6)$.
+We resolve this affirmatively across \emph{all} dimensions $d \ge 2$ and \emph{all} variable counts $N \ge d$ via a five-line Borcea--Br\"and\'en symbol theorem:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+\item \textbf{Universal Multiaffine Product Stability Preserver:} For every $N \ge 1$ and every pair of multiaffine real-stable polynomials $g_1 \in \RS_{d_1}^N$, $g_2 \in \RS_{d_2}^N$, their multiaffine product $\MAP(g_1 \cdot g_2)$ belongs to $\RS_{d_1 + d_2}^N$. The operator $P_{g_2}(g_1) := \MAP(g_1 \cdot g_2)$ has Borcea--Br\"and\'en symbol
+\[
+G_{P_{g_2}}(x, y) \;=\; \left(\prod_{j=0}^{N-1} (x_j + y_j)\right)\, g_2\!\left(\frac{x_0 y_0}{x_0 + y_0},\,\dots,\,\frac{x_{N-1} y_{N-1}}{x_{N-1} + y_{N-1}}\right),
+\]
+which never vanishes on $\HH^{2N}$ because $\operatorname{Im}\!\bigl(\frac{xy}{x+y}\bigr) = \frac{|x|^2\operatorname{Im}(y) + |y|^2\operatorname{Im}(x)}{|x+y|^2} > 0$.
+\item \textbf{All-Dimension Non-Zonotope Direct-Product Mixed Volumes and $S_1 \times \cdots \times S_r \times (\PP^1)^s$:} Because every $2$-dimensional mixed area polynomial is quadratic Lorentzian hence real-stable ($\RS_2^N$), iterating $\MAP$ proves that for \emph{every} $d = 2r + s \ge 2$ and \emph{every} $N \ge d$, all $N$-tuples of direct products $K_i = C_i^{(1)} \times \cdots \times C_i^{(r)} \times [0, t_i^{(1)}] \times \cdots \times [0, t_i^{(s)}] \subset \R^d$ of arbitrary non-centrally-symmetric planar convex bodies $C_i^{(a)} \subset \R^2$ and segments---equivalently all split nef divisor tuples on arbitrary smooth projective products $X = S_1 \times \cdots \times S_r \times (\PP^1)^s$ of arbitrary Picard numbers $\rho(S_a)$---have \emph{real-stable} multiaffine volume polynomials $f \in \RS_d^N$ (strictly overcoming the $(3,7)$ zonotope barrier). Composing with M-B22 further extends real stability to all direct products of $6$-segment $3$-dimensional zonotopes with planar bodies and intervals ($d = 3p + 2r + s, N = 6$).
+\item \textbf{Four Immediate Structural Consequences:} Every such polynomial unconditionally satisfies (i) exact all-$\R^N$ Rayleigh nonnegativity $\Delta_{ij}(f)(x) \ge 0$, (ii) dual stability $f \in \Dcone_d^N$, (iii) all $k$-term $\T_2$-strong Pl\"ucker relations $\PP f \in \Gr^{\mathrm{str}}(\T_2)$ (escaping M-B19's unbounded $\T_q$ divergence on general $\Dcone_d^{2d}$), and (iv) exact higher-order Rayleigh $\rho_{d;k,\ell} \le 1$, collapsing M-B26's super-exponential $2^{k\ell}$ ceiling to the exact algebraic-geometry Jiang--Li constant $\binom{d}{k}$.
+\end{enumerate}
+All complex-imaginary identities, Borcea--Br\"and\'en symbol factorizations, exact rational $3$D prism ($N=6, 7$) and $4$D surface-product ($d=4, N=8$) Hessian inertias, all $140$ $5$-term $\T_2$-Pl\"ucker checks, and inclusion--exclusion mixed-volume polarizations are independently certified by a zero-float Python~3 engine (\texttt{EXIT 0}, $4/4$ suites, canonical SHA-256 \texttt{b13efc7b...275}) and a zero-import pure-\texttt{Init} Lean~4.37.1 kernel (\texttt{EXIT 0}, $7/7$ public theorems, $0$ \texttt{sorryAx}, $0$ \texttt{Lean.ofReduceBool}).
+\end{abstract}
+
+\section{Main Theorems and Five-Line Proof}
+
+Let $\HH := \{z \in \C : \operatorname{Im}(z) > 0\}$. A homogeneous multiaffine polynomial $f \in \R[x_0,\dots,x_{N-1}]$ of degree $d$ is \emph{real-stable} ($f \in \RS_d^N$) if $f(z_0,\dots,z_{N-1}) \neq 0$ whenever $z \in \HH^N$ (or $f \equiv 0$). For two multiaffine polynomials $g_1(x) = \sum_{A} a_A x^A$ and $g_2(x) = \sum_{B} b_B x^B$, define their \emph{multiaffine product} (disjoint-support convolution)
+\[
+\MAP(g_1 \cdot g_2)(x) \;:=\; \sum_{A \cap B = \emptyset} a_A b_B\, x^{A \cup B}.
+\]
+Notice that $\MAP(g_1 \cdot g_2)$ is the unique multiaffine part obtained from the ordinary product $g_1(x)\,g_2(x)$ by dropping all terms divisible by $x_j^2$ ($0 \le j < N$).
+
+\begin{theorem}[Universal Multiaffine Product Real-Stability Theorem]\label{thm:map-rs}
+For every integer $N \ge 1$ and every pair of multiaffine real-stable polynomials $g_1 \in \RS_{d_1}^N$ and $g_2 \in \RS_{d_2}^N$ ($d_1 + d_2 \le N$),
+\[
+\MAP(g_1 \cdot g_2) \;\in\; \RS_{d_1 + d_2}^N.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $g_2 \in \RS_{d_2}^N$ and consider the linear operator $P_{g_2} : \C_{\le 1}[x_0,\dots,x_{N-1}] \to \C_{\le 1}[x_0,\dots,x_{N-1}]$ defined by $P_{g_2}(g_1) := \MAP(g_1 \cdot g_2)$. By Borcea--Br\"and\'en \cite[Theorem~1.1]{BB2009}, $P_{g_2}$ preserves stability if its symbol
+\[
+G_{P_{g_2}}(x, y) \;:=\; P_{g_2}\!\left(\prod_{j=0}^{N-1} (x_j + y_j)\right)
+\]
+is stable in $(x_0,\dots,x_{N-1}, y_0,\dots,y_{N-1})$ (where $P_{g_2}$ acts on the $x$-variables). For any single monomial $x^A$ ($A \subseteq [N]$), keeping only terms multiaffine in $x$ discards $x_a$ for every $a \in A$ and leaves $(x_j + y_j)$ intact for $j \notin A$:
+\[
+P_{x^A}\!\left(\prod_{j=0}^{N-1} (x_j + y_j)\right)
+= \left(\prod_{a \in A} x_a y_a\right)\left(\prod_{j \notin A} (x_j + y_j)\right)
+= \left(\prod_{j=0}^{N-1} (x_j + y_j)\right)\prod_{a \in A} \frac{x_a y_a}{x_a + y_a}.
+\]
+Summing linearly over $g_2(x) = \sum_A b_A x^A$ yields the exact symbol factorization (certified for $N \le 6$ in Python Suite~1 and Lean~4 \texttt{thm4}--\texttt{thm6}):
+\begin{equation}\label{eq:symbol}
+G_{P_{g_2}}(x, y) \;=\; \left(\prod_{j=0}^{N-1} (x_j + y_j)\right)\, g_2\!\left(\frac{x_0 y_0}{x_0 + y_0},\,\dots,\,\frac{x_{N-1} y_{N-1}}{x_{N-1} + y_{N-1}}\right).
+\end{equation}
+Now let $x, y \in \HH^N$, writing $x_j = a_j + i b_j$ and $y_j = c_j + i d_j$ with $b_j, d_j > 0$. Then $x_j + y_j \in \HH$ (so $\prod_{j=0}^{N-1}(x_j + y_j) \neq 0$), and the cleared-denominator imaginary part of $z_j := \frac{x_j y_j}{x_j + y_j}$ satisfies (Lean~4 \texttt{thm1}, \texttt{thm2}):
+\begin{equation}\label{eq:im-pos}
+|x_j + y_j|^2 \operatorname{Im}(z_j)
+= \operatorname{Im}\bigl(x_j y_j (\bar{x}_j + \bar{y}_j)\bigr)
+= (a_j^2 + b_j^2)\, d_j + (c_j^2 + d_j^2)\, b_j \;>\; 0.
+\end{equation}
+Hence $z = (z_0,\dots,z_{N-1}) \in \HH^N$. Because $g_2 \in \RS_{d_2}^N$, $g_2(z) \neq 0$ (assuming $g_2 \not\equiv 0$), so $G_{P_{g_2}}(x, y) \neq 0$ on $\HH^{2N}$. Therefore $G_{P_{g_2}}$ is real-stable, and by \cite[Theorem~1.1]{BB2009}, $P_{g_2}(g_1) = \MAP(g_1 \cdot g_2)$ is real-stable for every $g_1 \in \RS_{d_1}^N$.
+\end{proof}
+
+\begin{corollary}[All-Dimension Direct-Product Mixed Volumes and $S_1\times\cdots\times S_r\times(\PP^1)^s$]\label{cor:geom}
+Let $d = 2r + s \ge 2$ and $N \ge d$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Convex Geometry (Non-Zonotope Direct-Product Polytopes):} For arbitrary convex bodies $C_i^{(a)} \subset \R^2$ ($a=1,\dots,r$) and arbitrary lengths $t_i^{(b)} \ge 0$ ($b=1,\dots,s$), the direct-product bodies $K_i := C_i^{(1)} \times \cdots \times C_i^{(r)} \times [0, t_i^{(1)}] \times \cdots \times [0, t_i^{(s)}] \subset \R^d$ ($i=0,\dots,N-1$) satisfy $\operatorname{Vol}_d(\sum x_i K_i) = \prod_{a=1}^r \operatorname{Area}_2(\sum x_i C_i^{(a)}) \prod_{b=1}^s (\sum x_i t_i^{(b)})$. Hence their multiaffine mixed volume polynomial is
+\[
+f(x) = \MAP\!\left(\prod_{a=1}^r g^{(a)}(x)\cdot \prod_{b=1}^s L^{(b)}(x)\right) \;\in\; \RS_d^N,
+\]
+since each $g^{(a)}(x) = \sum_{i<j} 2 V_2(C_i^{(a)}, C_j^{(a)}) x_i x_j$ is quadratic Lorentzian hence real-stable \cite{Branden2007} and each $L^{(b)}(x) = \sum_i t_i^{(b)} x_i \in \RS_1^N$.
+\item \emph{Algebraic Geometry (Non-Toric Products of Surfaces and Curves):} For arbitrary smooth projective surfaces $S_1,\dots,S_r$ (of arbitrary Picard numbers) and split nef divisors $D_i = \sum_{a=1}^r \pi_a^* C_i^{(a)} + \sum_{b=1}^s t_i^{(b)} F_b$ on $X = S_1 \times \cdots \times S_r \times (\PP^1)^s$, the multiaffine intersection polynomial $f(x) = \sum_{|S|=d} (D_{i_1}\cdots D_{i_d}) x^S$ belongs to $\RS_d^N$.
+\item \emph{Zonotope Composition at $N=6$:} Combining Theorem~\ref{thm:map-rs} with M-B22 ($\Zon_3^6 \subseteq \RS_3^6$ \cite{MaMB22}), every direct product of $p$ $6$-segment $3$D zonotopes, $r$ planar convex bodies, and $s$ segments ($d = 3p+2r+s$, $N=6$) is real-stable in $\RS_d^6$.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Four Universal Consequences]\label{cor:conseq}
+Every $f \in \RS_d^N$ arising from Corollary~\ref{cor:geom} satisfies unconditionally:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Exact Rayleigh Property:} $\Delta_{ij}(f)(x) = f_i(x) f_j(x) - f(x) f_{ij}(x) \ge 0$ for all $x \in \R^N$ and all $i < j$ \cite{Branden2007};
+\item \emph{Dual Stability:} $f^* \in \RS_{N-d}^N \subseteq \mathrm{L}_{N-d}^{N,\mathrm{ma}}$, so $f \in \Dcone_d^N$;
+\item \emph{Universal $\T_2$-Strong Pl\"ucker Representability:} $\PP f \in \Gr_{\supp(f)}^{\mathrm{str}}(\T_2)$ satisfies \emph{all} $k$-term Grassmann--Pl\"ucker $\T_2$ inequalities simultaneously \cite{BHKL2026} (escaping M-B19's unbounded $\T_q$ divergence on generic $\Dcone_d^{2d}$);
+\item \emph{Exact Higher-Order Rayleigh and Jiang--Li Collapse:} Applying $\Delta_{ij} \ge 0$ to every cell of the $k\times\ell$ grid in M-B26 \cite{MaMB26} collapses $\rho_{d;k,\ell}(f; u; V, W) \le 1$ (Lean~4 \texttt{thm7}) and $\mathcal{R}_{d;k,d-k}(f; u; V, W) \le \binom{d}{k}$ across all $d, k, \ell, N$ and all $u \in \R_{\ge 0}^N$.
+\end{enumerate}
+\end{corollary}
+
+\section{Dual-Engine Zero-Float Machine Audit (\texttt{Standard B})}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Zero-Float Python~3 Verifier} (\texttt{verify\_mb23a\_map\_rs\_v1\_20261222.py}, \texttt{EXIT 0}, canonical SSOT SHA-256 \texttt{b13efc7b9edf60145d91bc493b5c820f0155bb0c838abf4a55b8527ac3614275}):
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \emph{Suite 1:} $324$ exact rational $\HH$ imaginary-part checks \eqref{eq:im-pos} and $5$ exact Borcea--Br\"and\'en symbol identity checks \eqref{eq:symbol} ($N=4,5,6$, $d_2=1,2,3$; \texttt{0-Diff}).
+  \item \emph{Suite 2 ($3$D Non-Zonotope Prisms at $N=6$ and $N=7$):} Explicit non-centrally-symmetric rational $2$D triangles $C_i \subset \R^2$ ($M$ inertia $(1,0,5)$ and $(1,0,6)$): all primal and dual Hessians certified ($12$ at $N=6$, $28$ at $N=7$), $216$ signed Rayleigh checks $\Delta_{ij} \ge 0$, $240$ $4$-term $\T_2$-Pl\"ucker checks, and exact Siu ratios $R_3 = 5035/17088 < 3$ ($N=6$) and $R_3 = 291713/742524 < 3$ ($N=7$, strictly inside algebraic geometry despite $N=7$ breaking $\Zon_3^7$ and raising generic $\Dcone_3^7$ Siu to $4$).
+  \item \emph{Suite 3 ($4$D Direct Product $S_1 \times S_2$ at $(d,N)=(4,8)$):} Explicit $8$-tuple of products of two non-symmetric $2$D triangles ($M_1, M_2$ inertia $(1,0,7)$): all $56$ primal and dual $6\times 6$ Hessians certified in $\Dcone_4^8$, \emph{all $140$ $5$-term $\T_2$-Pl\"ucker relations} certified via exact integer `isqrt` bounds (contrasting M-B19's $171/160$ violation), and exact Jiang--Li ratio $\mathcal{R}_{4;2,2} = 22667673/157746200 \le 6$ (collapsing M-B26's $\Dcone_4^8$ bound $32/3$ and $\mathrm{L}_4^{8,\mathrm{ma}}$ bound $16$).
+  \item \emph{Suite 4:} Exact rational inclusion--exclusion $4$D mixed volume equals $\MAP(g_1 \cdot g_2)_{0123} = 1633$ (\texttt{0-Diff}).
+  \end{itemize}
+\item \textbf{Pure-\texttt{Init} Lean~4.37.1 Kernel} (\texttt{MB23A\_Multiaffine\_Product\_RS\_Kernel\_V1.lean}, \texttt{EXIT 0}): $7/7$ public theorems formally verified with zero Mathlib, zero \texttt{sorryAx}, and zero \texttt{Lean.ofReduceBool}.
+\end{enumerate}
+
+\begin{remark}[Scope Boundary and Remaining M-B23B Open Direction]
+Theorem~\ref{thm:map-rs} and Corollary~\ref{cor:geom} unconditionally settle real stability for the entire all-dimension direct-product class (prisms, $S_1\times\cdots\times S_r\times(\PP^1)^s$, and zonotope products), citing Borcea--Br\"and\'en \cite[Theorem~1.1]{BB2009}, Br\"and\'en \cite{Branden2007}, and \cite{BHKL2026} for the foundational equivalences. For general indecomposable $6$-tuples of $3$D convex polytopes (non-product $\mathrm{MV}_3^6$), our numerical probing ($28{,}550+$ toric/del Pezzo $3$-folds and $6$-triangle/tetrahedron configs) continues to find zero Rayleigh and zero dual-Lorentzian violations; whether full indecomposable $\mathrm{MV}_3^6 \subseteq \RS_3^6$ holds globally remains the remaining open frontier (M-B23B).
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BHKL2026} M. Baker, J. Huh, M. Kummer, and O. Lorscheid, \emph{Lorentzian polynomials over hyperfields}, Preprint (2026).
+\bibitem{BB2009} J. Borcea and P. Br\"and\'en, \emph{The Lee--Yang and P\'olya--Schur programs. I. Linear operators preserving stability}, Invent. Math. \textbf{177} (2009), 541--569.
+\bibitem{Branden2007} P. Br\"and\'en, \emph{Polynomials with the half-plane property and matroid theory}, Adv. Math. \textbf{216} (2007), 302--320.
+\bibitem{MaMB22} N. Ma, \emph{Rayleigh geometric obstruction beyond Siu on $\Dcone_3^6$ and $6$-segment $3$D zonotope stability (M-B22)}, Preprint (2026).
+\bibitem{MaMB26} N. Ma, \emph{Exact all-$(d,k,\ell,N)$ higher-order approximate Rayleigh and multi-divisor reverse Khovanskii--Teissier constants (M-B26)}, Preprint (2026).
+\end{thebibliography}
+
+\end{document}

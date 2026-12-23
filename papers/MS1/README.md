@@ -1,0 +1,12 @@
+# MS1
+
+The Quantitative Theory of Lorentzian and Dual-Stable Lorentzian Cones (M-B18-M-B36): Unified Taxonomy, Nine-Invariant Sharp Cone Separations, Cross-Domain Master Theorems, Formal Priority Registry, and the Zero-Dependency Lean 4.37.1 Core (v2.0)
+
+- Author: Nanjie Ma (Independent, ORCID 0009-0002-4415-1209)
+- Zenodo DOI: [10.5281/zenodo.25548764](https://doi.org/10.5281/zenodo.25548764)
+- License: CC BY 4.0 (as on Zenodo)
+- Status: preprint, not peer reviewed / not externally audited.
+
+The main PDF is on Zenodo at the DOI above. This folder mirrors the paper source (.tex, where included in the Zenodo supplement) and the Python verification and Lean kernel files from the Zenodo supplement.
+
+Files: `MB18_D3_6_Global_Rigidity_Ptolemy_Kernel_V2.lean`, `MB18_Siu_Dual_Stable_Vol_Covol_Kernel_V2.lean`, `MB19_All_d_Telescoping_Ptolemy_Kernel_V3.lean`, `MB20_L36_Tlog3_12_Kernel_V2.lean`, `MB21_All_d_All_N_Unrestricted_Siu_Kernel_V3.lean`, `MB22_Zonotope_Rayleigh_D36_Kernel_V3.lean`, `MB23A_Multiaffine_Product_RS_Kernel_V1.lean`, `MB24_D48_Tq_Closure_Kernel_V2.lean`, `MB25_All_d_N_Rayleigh_Kernel_V1.lean`, `MB26_All_d_k_l_N_MultiDivisor_KT_Kernel_V1.lean`, `MB28_Reverse_Gurvits_Kernel_V1.lean`, `MB29_Spectral_Independence_Kernel_V1.lean`, `MB30_Pairwise_Global_SI_Kernel_V1.lean`, `MB31_DSLC_Curvature_Entropic_Mixing_Kernel_V1.lean`, `MB33A_Blowup_Hirzebruch_RS_Kernel_V1.lean`, `MB35_Lorentzian_SC_Curvature_Fisher_Kernel_V1.lean`, `MS1_Grand_Synthesis_Kernel_V1.lean`, `MS1_QNS_Lorentzian_Programme_Grand_Synthesis_v2_20261223.tex`, `run_qns_lorentzian_core_audit_v1_20261222.py`, `verify_mb18_d3_6_global_rigidity_ptolemy_v1_20261221.py`, `verify_mb18_siu_dual_stable_vol_covol_v1_20261221.py`, `verify_mb18_siu_exponential_volume_covolume_v1_20261221.py`, `verify_mb19_all_d_telescoping_ptolemy_v2_20261222.py`, `verify_mb20_L36_Tlog3_12_v1_20261222.py`, `verify_mb21_all_d_all_N_unrestricted_siu_v1_20261222.py`, `verify_mb22_zonotope_rayleigh_D36_v1_20261222.py`, `verify_mb23a_map_rs_v1_20261222.py`, `verify_mb24_d48_tq_closure_v2_20261222.py`, `verify_mb25_all_d_N_rayleigh_v1_20261222.py`, `verify_mb26_all_d_k_l_N_v1_20261222.py`, `verify_mb28_reverse_gurvits_v1_20261222.py`, `verify_mb29_spectral_independence_v1_20261222.py`, `verify_mb30_pairwise_and_global_si_v1_20261222.py`, `verify_mb31_dslc_curvature_entropic_mixing_v1_20261222.py`, `verify_mb33a_blowup_hirzebruch_rs_v1_20261222.py`, `verify_mb35_lorentzian_sc_curvature_fisher_v1_20261222.py`, `verify_ms1_grand_synthesis_v1_20261222.py`

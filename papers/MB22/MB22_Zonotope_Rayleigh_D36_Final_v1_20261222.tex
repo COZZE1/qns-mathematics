@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathptmx}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!60!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Lma}{\mathrm{L}}
+\newcommand{\Dcone}{\mathrm{D}}
+\newcommand{\MD}{\mathrm{MD}}
+\newcommand{\Zon}{\mathrm{Zon}}
+\newcommand{\Ray}{\mathrm{Ray}}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\Area}{\operatorname{Area}}
+
+\title{\vspace{-1.0em}\Large\bfseries Beyond-Siu Rayleigh Obstruction on $\mathrm{D}_3^6$, Global Rayleigh Stability of 6-Segment 3D Zonotope Mixed Volumes via 22-Chamber SOS, and Sharp $(3,6)\to(3,7)/(4,8)$ Transition}
+
+\author{Nanjie Ma\\[3pt]\small Independent Researcher \quad$\cdot$\quad \texttt{phoenix-mx@hotmail.com} \quad$\cdot$\quad ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+Prior work \cite{MaMB18,MaMB19} proved that every dual-stable multiaffine Lorentzian cubic $f \in \Dcone_3^6$ obeys both the Siu--Lazarsfeld bound $R_3 \le 3$ and all $4$-term $\mathbb{T}_2$-strong Pl\"ucker relations, leaving open whether any higher-order algebraic-geometric obstruction separates $\Dcone_3^6$ from core $3$-fold volume polynomial cones.
+We resolve this question by establishing a sharp Rayleigh separation hierarchy at $(d, N) = (3, 6)$ together with its exact dimensional phase transition:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+\item \textbf{Global Rayleigh Stability of 6-Segment 3D Zonotope Mixed Volumes:} Every $6$-segment $3$D zonotope mixed volume polynomial $f_V(x) = \sum_{S \in \binom{[6]}{3}} |\det(V_S)|\, x^S \in \Zon_3^6$ ($v_0,\dots,v_5 \in \R^3$, realizing nef toric $3$-fold volumes) unconditionally satisfies all $15$ Rayleigh inequalities $\Delta_{ij}(f_V)(x) := (\partial_i f_V)(x)(\partial_j f_V)(x) - f_V(x)(\partial_i\partial_j f_V)(x) \ge 0$ for all $x \in \R^6$. After $\mathrm{GL}_3(\R)$ reduction to $4$ planar points, all $8$ $q$-order orbits ($22$ oriented chambers) decompose into exact sums of squares (two bilinear $9$-square orbits, $15$ linear-$d$ extreme rays, and $11$ quadratic-$d$ copositive SOS extreme rays).
+\item \textbf{Sharp $(3,6)\to(3,7)/(4,8)$ Zonotope Rayleigh Phase Transition:} Zonotope Rayleigh stability fails immediately upon adding either one segment or one dimension, certified by exact integer counterexamples at $(d,N)=(3,7)$ ($\Delta_{01} = -8{,}426{,}864 < 0$) and $(d,N)=(4,8)$ ($\Delta_{01} = -840{,}780 < 0$).
+\item \textbf{Beyond-Siu Separation on $\Dcone_3^6$ vs.\ Abelian $3$-Fold Realization of the Siu Apex:} While the symmetric Siu/$\mathbb{T}_2$-Pl\"ucker extremizer $f_{3,1,1,3}$ of $\Dcone_3^6$ is realized exactly as a complex abelian $3$-fold mixed discriminant $3|\det([I_3 \mid \mathrm{DFT}_3])|^2 \in \MD_3^6(\C)$ (explaining why Siu and $\mathbb{T}_2$-Pl\"ucker cannot separate $\Dcone_3^6$), the Rayleigh barrier yields the strict separation
+\[
+\MD_3^6(\C) \cup \Zon_3^6 \;\subseteq\; \Ray_3^6 \;\subsetneq\; \Dcone_3^6,
+\]
+witnessed by a strictly interior integer polynomial $f_{\mathrm{nr}} \in \operatorname{int}(\Dcone_3^6)$ (all $12$ primal and dual $5\times 5$ Hessians certified to have strict inertia $(1,0,4)$ via alternating Sylvester minors $M_2 < 0, M_3 > 0, M_4 < 0, M_5 > 0$) with $\Delta_{01}(f_{\mathrm{nr}})(0,0,6,-2,5,-4) = -5868 < 0$.
+\end{enumerate}
+All $22$-chamber polynomial SOS identities over $\Z$, exact rational inertias, integer Rayleigh violations, and Eisenstein-integer $\Z[\omega]$ determinant evaluations are certified by a zero-float Python~3 verifier (SHA-256 \texttt{5ae3437a...1f36}, \texttt{exit 0} in $0.034$\,s) and a zero-import pure-\texttt{Init} Lean~4 kernel (\texttt{MB22\_Zonotope\_Rayleigh\_D36\_Kernel\_V1.lean}, $6$ public theorems).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+A central open question in the theory of Lorentzian polynomials \cite{BH2020} is to identify explicit obstructions separating dual-stable Lorentzian cones $\Dcone_d^N = \{f \in \Lma_d^{N,\mathrm{ma}} : f^* \in \Lma_{N-d}^{N,\mathrm{ma}}\}$ from cones of algebraic-geometric volume polynomials.
+At the minimal nontrivial dimension $(d, N) = (3, 6)$, \cite{MaMB18,MaMB19} showed that every $f \in \Dcone_3^6$ satisfies the sharp Siu--Lazarsfeld inequality $R_3(u; v, W) \le 3$ as well as all $4$-term $\mathbb{T}_2$-strong Pl\"ucker inequalities.
+A first structural explanation for this rigidity is provided by our Proposition~\ref{prop:dft3}: the symmetric Siu/Pl\"ucker extremizer
+\[
+f_{3,1,1,3}(x_0,x_1,x_2,y_0,y_1,y_2) := 3 x_0 x_1 x_2 + e_2(x)e_1(y) + e_1(x)e_2(y) + 3 y_0 y_1 y_2 \in \Dcone_3^6
+\]
+is itself an exact complex abelian $3$-fold mixed discriminant, realized by the unitary frame $[I_3 \mid \mathrm{DFT}_3]$.
+Consequently, separating $\Dcone_3^6$ from core $3$-fold volume cones requires an obstruction strictly stronger than Siu--Lazarsfeld and $\mathbb{T}_2$-Pl\"ucker.
+
+Here we establish that the \emph{Rayleigh inequality} \cite{BB2009}
+\begin{equation}\label{eq:rayleigh}
+\Delta_{ij}(f)(x) := (\partial_i f)(x)(\partial_j f)(x) - f(x)(\partial_i \partial_j f)(x) \;\ge\; 0 \qquad (\forall\, x \in \R^N,\; 0 \le i < j < N)
+\end{equation}
+provides precisely such a beyond-Siu barrier at $(3, 6)$, capturing not only all complex mixed discriminants $\MD_3^6(\C) \subseteq \RS_3^6$ but also the entire cone $\Zon_3^6$ of $6$-segment $3$D zonotope mixed volumes (which correspond to nef toric $3$-fold volume polynomials).
+
+\begin{theorem}[Global Rayleigh Stability of 6-Segment 3D Zonotope Mixed Volumes]\label{thm:zon36}
+For every $6$-tuple of vectors $V = (v_0, \dots, v_5) \in (\R^3)^6$, the $3$D zonotope mixed volume polynomial
+\[
+f_V(x) := \sum_{S \in \binom{[6]}{3}} |\det(V_S)|\, x^S
+\]
+unconditionally satisfies all $15$ Rayleigh inequalities $\Delta_{ij}(f_V)(x) \ge 0$ for every $x \in \R^6$.
+\end{theorem}
+
+\begin{theorem}[Sharp $(3,6)\to(3,7)/(4,8)$ Zonotope Rayleigh Phase Transition]\label{thm:zon-trans}
+Theorem~\ref{thm:zon36} is sharp in both $N$ and $d$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item At $(d,N)=(3,7)$, the integer $7$-segment zonotope $V_{37} \in \Z^{7\times 3}$ violates Rayleigh at $x_{37} = (0,0,-6,-2,-4,5,4)$ with exact value $\Delta_{01}(f_{V_{37}})(x_{37}) = -8{,}426{,}864 < 0$.
+\item At $(d,N)=(4,8)$, the integer $8$-segment $4$D zonotope $V_{48} \in \Z^{8\times 4}$ violates Rayleigh at $x_{48} = (0,0,3,2,-3,3,-3,-2)$ with exact value $\Delta_{01}(f_{V_{48}})(x_{48}) = -840{,}780 < 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Beyond-Siu Separation on $\Dcone_3^6$]\label{thm:sep}
+Let $\Ray_3^6 := \{f \in \Lma_3^{6,\mathrm{ma}} : \Delta_{ij}(f)(x) \ge 0 \;\forall i<j,\; x \in \R^6\}$. Then
+\[
+\MD_3^6(\C) \cup \Zon_3^6 \;\subseteq\; \Ray_3^6 \;\subsetneq\; \Dcone_3^6.
+\]
+Specifically, the integer cubic $f_{\mathrm{nr}}$ with lexicographic coefficients
+\[
+c(f_{\mathrm{nr}}) = (8,9,7,10,6,14,6,10,13,7,11,10,12,12,13,12,11,9,7,7)
+\]
+lies in $\operatorname{int}(\Dcone_3^6)$ (all $12$ primal and dual $5\times 5$ Hessians have strict inertia $(1,0,4)$) while violating Rayleigh at $x_{\mathrm{nr}} = (0,0,6,-2,5,-4)$ with $\Delta_{01}(f_{\mathrm{nr}})(x_{\mathrm{nr}}) = -5868 < 0$.
+\end{theorem}
+
+\begin{proposition}[Exact Abelian $3$-Fold Realization of the Symmetric Siu Apex $f_{3,1,1,3}$]\label{prop:dft3}
+Let $\omega = e^{2\pi i/3}$ and $M := [I_3 \mid \mathrm{DFT}_3] \in \C^{3\times 6}$ with $(\mathrm{DFT}_3)_{jk} = \omega^{jk}/\sqrt{3}$. Then for every $S \in \binom{[6]}{3}$, $3 |\det(M_S)|^2 = 3$ if $|S \cap \{3,4,5\}| \in \{0,3\}$ and $1$ otherwise, i.e., $3\det(\sum_{j=0}^5 x_j v_j v_j^*) = f_{3,1,1,3}(x) \in \MD_3^6(\C)$.
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_mb22.pdf}
+\caption{\textbf{(a)} Beyond-Siu separation hierarchy at $(d, N) = (3, 6)$: the symmetric Siu/$\mathbb{T}_2$-Pl\"ucker apex $f_{3,1,1,3}$ lies in $\MD_3^6(\C)$ via $[I_3 \mid \mathrm{DFT}_3]$, while the Rayleigh cone $\Ray_3^6$ contains both $\MD_3^6(\C)$ and $\Zon_3^6$ (via our $22$-chamber SOS proof) and strictly excludes $f_{\mathrm{nr}} \in \operatorname{int}(\Dcone_3^6)$. \textbf{(b)} Sharp $(3,6)\to(3,7)/(4,8)$ Rayleigh phase transition for zonotope mixed volume polynomials.}\label{fig:mb22}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:zon36}: 2D Reduction and Complete 22-Chamber SOS}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zon36}]
+By symmetry of variables, fix $(i, j) = (0, 1)$. Because $\Delta_{01}(f_V)$ is independent of $x_0, x_1$, we set $x_0 = x_1 = 0$ and write $y = (y_0, y_1, y_2, y_3) := (x_2, x_3, x_4, x_5) \in \R^4$.
+If $v_0, v_1$ are linearly dependent, then $\partial_0 \partial_1 f_V \equiv 0$ and $\Delta_{01}(f_V) = (\partial_0 f_V)(\partial_1 f_V) \ge 0$ (as $v_0, v_1$ are parallel, $\partial_0 f_V$ and $\partial_1 f_V$ are nonnegative scalar multiples of each other).
+Assume $v_0, v_1$ are linearly independent; by continuity we may assume $v_a$ ($a \ge 2$) does not lie in $\operatorname{span}(v_0, v_1)$.
+Applying a transformation in $\mathrm{GL}_3(\R)$ and positive rescaling of $v_2,\dots,v_5$ (which scales $y_a$ without changing signs of $\Delta_{01}$), normalize $v_0 = (1,0,0)$, $v_1 = (0,1,0)$, and $v_{a+2} = (p_a, q_a, 1)$ for $a \in \{0,1,2,3\}$.
+Then $|\det(v_0, v_1, v_{a+2})| = 1$, $|\det(v_0, v_{a+2}, v_{b+2})| = |q_a - q_b|$, $|\det(v_1, v_{a+2}, v_{b+2})| = |p_a - p_b|$, and $|\det(v_{a+2}, v_{b+2}, v_{c+2})| = 2\Area(\triangle P_a P_b P_c)$ where $P_a = (p_a, q_a) \in \R^2$. Thus
+\[
+\Delta_{01}(f_V)(y) = P_x(y) P_y(y) - F(y) S(y),
+\]
+where $P_x(y) = \sum_{a<b} |p_a - p_b| y_a y_b$, $P_y(y) = \sum_{a<b} |q_a - q_b| y_a y_b$, $S(y) = \sum_{a=0}^3 y_a$, and $F(y) = \sum_{a<b<c} 2\Area(\triangle P_a P_b P_c) y_a y_b y_c$.
+
+Relabel the $4$ planar points so that $p_0 \le p_1 \le p_2 \le p_3$ with nonnegative gaps $d_1 = p_1 - p_0$, $d_2 = p_2 - p_1$, $d_3 = p_3 - p_2 \ge 0$, so
+\[
+P_x(y) = d_1 y_0(y_1+y_2+y_3) + d_2(y_0+y_1)(y_2+y_3) + d_3(y_0+y_1+y_2) y_3.
+\]
+Let $\pi \in S_4$ be the sorted $q$-order $q_{\pi(0)} \le q_{\pi(1)} \le q_{\pi(2)} \le q_{\pi(3)}$ with gaps $e_1, e_2, e_3 \ge 0$.
+Modulo the sign-reversing symmetries $p \mapsto -p$ and $q \mapsto -q$, the $24$ permutations collapse to $8$ orbits (with $(0,3,1,2)$ being the $p \leftrightarrow q$ dual of $(0,2,3,1)$), partitioning $\R_{\ge 0}^3 \times \R_{\ge 0}^3$ into $22$ oriented chambers on each of which all four signed determinants $\det(P_a, P_b, P_c)$ have constant signs:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Orbits $(1,0,3,2)$ and $(1,3,0,2)$ ($1$ chamber each, $0$ mixed-sign determinants):} Every coefficient of $d_i e_j$ ($1 \le i,j \le 3$) is identically a single perfect square in $\Z[y_0,y_1,y_2,y_3]$. In particular, for $(1,3,0,2)$ the $d_2 e_2$ coefficient is $(y_0 y_3 - y_1 y_2)^2$.
+\item \textbf{Remaining $5$ independent orbits ($18$ chambers):} For fixed $d = (d_1, d_2, d_3) \in \R_{\ge 0}^3$, each chamber is a polyhedral cone in $e = (e_1, e_2, e_3) \in \R_{\ge 0}^3$ on which $P_x P_y - F S$ is \emph{linear} in $e$. Hence it suffices to verify nonnegativity on all extreme rays of the $18$ chambers:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{$15$ linear-in-$d$ extreme rays} (coordinate rays $e \in \{(1,0,0),(0,1,0),(0,0,1)\}$): All $15$ expand to $d_1 A^2 + d_2 B^2 + d_3 C^2 \ge 0$.
+\item \textbf{$11$ unique quadratic-in-$d$ extreme rays} (Table~\ref{tab:q2rays}): Every single one factors identically into one square plus at most three copositive square terms $L^2 + d_1 d_2 C_{12}^2 + d_1 d_3 C_{13}^2 + d_2 d_3 C_{23}^2 \ge 0$.
+\end{itemize}
+\end{enumerate}
+All $2 + 15 + 11 = 28$ exact multivariate polynomial SOS identities over $\Z[d_1,d_2,d_3,e_1,e_2,e_3,y_0,y_1,y_2,y_3]$ are certified identically (zero-diff) by \texttt{verify\_mb22\_zonotope\_rayleigh\_D36\_v1\_20261222.py}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Complete exact copositive SOS decompositions ($L^2 + \sum d_i d_j C_{ij}^2$) for all $11$ unique quadratic-in-$d$ extreme rays across the $18$ chambers of Orbits $(0,3,2,1)$, $(0,2,3,1)$, $(0,1,3,2)$, $(0,2,1,3)$, and $(0,1,2,3)$.}\label{tab:q2rays}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}clll@{}}
+\toprule
+\# & Orbit $\pi$ & Extreme ray $e = (e_1,e_2,e_3)$ & Copositive square remainder $\sum d_i d_j C_{ij}^2$ (after subtracting $L^2$) \\
+\midrule
+1 & $(0,3,2,1)$ & $(0, d_3, d_2)$ & $d_1 d_2 y_0^2 y_1^2 + d_1 d_3 y_0^2(y_1+y_2)^2 + d_2 d_3 y_0^2 y_2^2$ \\
+2 & $(0,2,3,1)$ & $(d_1+d_2, d_3, 0)$ & $d_1 d_2 y_0^2 y_1^2 + d_1 d_3 y_0^2 y_1^2 + d_2 d_3 y_1^2 y_2^2$ \\
+3 & $(0,1,3,2)$ & $(d_1, 0, d_2)$ & $d_1 d_2 y_0^2 y_3^2 + d_1 d_3 y_0^2 y_3^2 + d_2 d_3 y_2^2 y_3^2$ \\
+4 & $(0,1,3,2)$ & $(d_1, d_2, 0)$ & $d_1 d_3 y_0^2 y_3^2 + d_2 d_3 y_3^2(y_0+y_1)^2$ \\
+5 & $(0,1,3,2)$ & $(d_1, d_2+d_3, 0)$ & $d_1 d_3 y_0^2 y_2^2 + d_2 d_3 y_2^2(y_0+y_1)^2$ \\
+6 & $(0,2,1,3)$ & $(d_1+d_2, 0, d_3)$ & $d_1 d_2 y_0^2 y_1^2 + d_2 d_3 y_1^2 y_3^2$ \\
+7 & $(0,2,1,3)$ & $(0, d_1, d_2+d_3)$ & $d_1 d_2 y_1^2 y_2^2 + d_1 d_3 y_2^2 y_3^2 + d_2 d_3 y_2^2 y_3^2$ \\
+8 & $(0,2,1,3)$ & $(d_1, 0, d_2+d_3)$ & $d_1 d_2 y_0^2 y_2^2 + d_2 d_3 y_2^2 y_3^2$ \\
+9 & $(0,1,2,3)$ & $(d_1, d_2, d_3)$ & $0$ \quad ($L = P_x(y)$) \\
+10 & $(0,1,2,3)$ & $(0, d_2, d_3)$ & $d_1 d_2 y_0^2(y_2+y_3)^2 + d_1 d_3 y_0^2 y_3^2$ \\
+11 & $(0,1,2,3)$ & $(0, d_1+d_2, d_3)$ & $d_1 d_2 y_1^2(y_2+y_3)^2 + d_1 d_3 y_1^2 y_3^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Zero-Float \& Lean~4 Certification of Theorems~\ref{thm:zon-trans}--\ref{thm:sep} and Proposition~\ref{prop:dft3}}
+
+All concrete integer witnesses are certified independently by both our pure-Python~3 zero-float verifier (canonical payload SHA-256 \texttt{5ae3437ac65a62706ec5cbe3d4de648637cf1f3a1d0bb6a84cc4c7800dba1f36}, \texttt{exit 0} in $0.034$\,s) and our zero-import pure-\texttt{Init} Lean~4 kernel (\texttt{MB22\_Zonotope\_Rayleigh\_D36\_Kernel\_V1.lean}, $6$ public theorems):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Strict interiority $f_{\mathrm{nr}} \in \operatorname{int}(\Dcone_3^6)$:} Every one of the $12$ primal and dual $5\times 5$ Hessians of $f_{\mathrm{nr}}$ has strictly alternating leading principal minors $M_2 < 0$, $M_3 > 0$, $M_4 < 0$, $M_5 > 0$ (e.g., $H_0(f_{\mathrm{nr}})$ has $(M_2,M_3,M_4,M_5) = (-64, 864, -13424, 12304)$), which by Cauchy interlacing certifies strict Sylvester inertia $(1, 0, 4)$ for all $12$ Hessians. At $x_{\mathrm{nr}} = (0,0,6,-2,5,-4)$, $(f, \partial_0 f, \partial_1 f, \partial_0\partial_1 f) = (-788, 68, -376, 25)$, giving $\Delta_{01} = -5868 < 0$.
+\item \textbf{Zonotope counterexamples at $(3,7)$ and $(4,8)$:}
+\[
+V_{37} = \begin{psmallmatrix} -9&5&-6 \\ -9&1&-8 \\ 2&-9&8 \\ -5&-8&-7 \\ 8&8&-5 \\ -3&5&-10 \\ 7&-5&9 \end{psmallmatrix}, \qquad
+V_{48} = \begin{psmallmatrix} 2&-3&0&0 \\ -1&-3&2&-1 \\ -3&0&-2&-1 \\ 4&-1&-2&0 \\ -2&-3&2&0 \\ 1&4&1&0 \\ -3&2&1&2 \\ 4&0&-2&1 \end{psmallmatrix}
+\]
+give $(f, \partial_0 f, \partial_1 f, \partial_0\partial_1 f) = (66756, -23672, 7000, -2356)$ ($\Delta_{01} = -8{,}426{,}864$) at $x_{37}$ and $(8802, 4158, -3060, -1350)$ ($\Delta_{01} = -840{,}780$) at $x_{48}$.
+\item \textbf{Eisenstein-integer realization of $f_{3,1,1,3}$:} Evaluating all $20$ $3\times 3$ minors of $[I_3 \mid \mathrm{DFT}_3]$ in $\Z[\omega]$ ($\omega^2+\omega+1=0$, $|a+b\omega|^2 = a^2 - ab + b^2$) certifies $3|\det(M_S)|^2 = f_{3,1,1,3}$ on all $20$ triples.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BB2009}
+J.~Borcea and P.~Br\"and\'en, \emph{The Lee--Yang and P\'olya--Schur programs. I. Linear operators preserving stability}, Invent.\ Math.\ \textbf{177} (2009), no.~3, 541--569.
+
+\bibitem{BH2020}
+P.~Br\"and\'en and J.~Huh, \emph{Lorentzian polynomials}, Ann.\ of Math.\ (2) \textbf{192} (2020), no.~3, 821--891.
+
+\bibitem{MaMB18}
+N.~Ma, \emph{Sharp Exponential Separation of Lorentzian Siu--Lazarsfeld Constants ($2^{d-1}$ vs.\ $d$), Unconditional Global Rigidity and $\mathbb{T}_2$-Strong Pl\"ucker Representation on $\Dcone_3^6$, and Critical Dimension Transitions for Dual-Stable Lorentzian Cones}, Zenodo preprint v2.0.0, \href{https://doi.org/10.5281/zenodo.25501404}{10.5281/zenodo.25501404} (2026).
+
+\bibitem{MaMB19}
+N.~Ma, \emph{Sharp All-Dimension Rescaled Square-Root Ptolemy Theorems on Dual-Stable and One-Sided Lorentzian Cones, All-Dimension 4-Term $\mathbb{T}_2$-Strong Pl\"ucker Rigidity, and Unbounded Triangular Hyperfield Divergence}, Zenodo preprint v1.0.0 (2026).
+\end{thebibliography}
+
+\end{document}

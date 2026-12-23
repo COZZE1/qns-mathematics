@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{Hessian--Einstein Equations, Universal Monge--Amp\`ere Strict Convexity,\\
+Cheng--Yau to Riemannian Einstein Rigidity Bridge, and Higher-Degree\\
+G\"uler-Window Separation on Hyperbolic and Lorentzian Cones}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 23, 2026 \quad (Series II Preprint M-C1 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f \in \R[x_1,\dots,x_N]$ be a homogeneous hyperbolic or Lorentzian polynomial of degree $d \ge 3$ with hyperbolicity cone $\Omega(f)$ and canonical Hessian Riemannian metric $g = -\nabla^2 \log f$. Whereas previous results (\textbf{M-B35}, \textbf{M-B35B}) established that $d = 3$ is the exact ceiling for nonpositive sectional curvature ($K_g \in [-\frac{1}{2}, 0]$ for all $N \ge 3$) and for the converse to G\"uler's self-concordance theorem, we investigate the higher-order \emph{Koszul--Monge--Amp\`ere entropy potential} $\Phi_{\mathrm{MA}}(x) := \frac{1}{2}\log\det(-\nabla^2\log f(x))$ and its coordinate Hessian $\beta_{\mathrm{coord}} := \nabla^2 \Phi_{\mathrm{MA}}$.
+
+We establish four unconditional theorems:
+(1) \emph{Exact All-$N$ Cubic Master Equations:} For every $N \ge 3$ and every nondegenerate homogeneous cubic $f(x_0, y) = x_0^3 - 3 x_0 \|y\|^2 + 2 C(y)$, the vanishing of fourth derivatives forces exact closed-form expressions for $\beta_{\mathrm{coord}}(e)$ and $\Ric_g(e)$ solely in terms of the harmonic trace $h_i = \sum_p C_{ppi} = \frac{1}{6}(\Delta_y C)_i$ and Frobenius square $(C^2)_{ij} = \sum_{p,q} C_{ipq} C_{jpq}$.
+(2) \emph{Universal All-$N$ Strict Monge--Amp\`ere Convexity:} Combining spherical Szeg\H{o} bounds with a one-line trigonometric interpolation $|q_p| \le 1$ and an exact $(N-1)$-cancellation, we prove the uniform spectral floor $\beta_{\mathrm{coord}}(x) \succeq \frac{1}{3} g_x$ (Schur complement $S_N \succeq \frac{2N-1}{3N} I_{N-1}$) across every hyperbolic cubic in every dimension $N \ge 3$, alongside a two-line Cauchy--Binet--H\"older proof of global strict convexity for polyhedral hyperbolic cones of \emph{all} degrees $d \ge 2$ (even where $K_g, \Ric_g, R_g > 0$).
+(3) \emph{Cheng--Yau to Riemannian Einstein Rigidity Bridge:} The Hessian--Einstein equation $\beta_{\mathrm{coord}} = \frac{N}{3} g$ is equivalent to $\Delta_y C \equiv 0$ and $C^2 = \frac{N+1}{2} I_{N-1}$, automatically forcing the level hypersurface $M_1 = \{f = 1\}$ to satisfy the exact negative Riemannian Einstein equation $\Ric_{M_1} = -\frac{N-3}{4} g_{M_1}$ (locking $\R_{>0}^3$ and the four simple rank-$3$ Euclidean Jordan algebras of dimensions $6, 9, 15, 27$), while on the reducible extremal cone $f_{\mathrm{ext}} = \R_{>0} \times L_{N-1}$ the operator $g^{-1}\beta_{\mathrm{coord}}$ splits sharply into factor Cheng--Yau weights $\{1, \frac{N-1}{2}\}$.
+(4) \emph{Higher-Degree Penetration of G\"uler's $2$-Self-Concordance Window:} On $g_{d,a}(x,y) = y^{d-2}(\binom{d}{2}x^2 + dxy + ay^2)$, we prove $\det g = P(x,y)/(y^2 q^2)$ with opposite-sign discriminants $\Delta_P = -4(d-2)A^2 d\,\Delta_q$; while $\det(g^{-1}\beta_{\mathrm{coord}})(0,1) = \frac{1}{2(d-2)} > 0$ at $a_{\mathrm{hyp}} = \frac{d}{2(d-1)}$, at the $2$-SC window ceiling $a = \frac{3}{4}$ we obtain $\det(g^{-1}\beta_{\mathrm{coord}})(0,1) = -\frac{26d^2 - 135d + 162}{d^2(d-1)}$, which is $+\frac{1}{2} > 0$ at $d = 3$ and strictly negative for \emph{every} $d \ge 4$.
+
+All algebraic certificates are independently machine-audited via a standalone zero-float Python~3 verifier (4/4 suites, 0-Diff) and a zero-import pure-\code{Init} Lean~4.37.1 kernel (8/8 public theorems, \code{EXIT 0}, 0 Mathlib, 0 \code{sorryAx}, 0 \code{ofReduceBool}).
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 53A15, 53C25, 35J96, 52A41, 90C51, 68V20.\\
+\textbf{Keywords:} Hessian--Einstein equations, Monge--Amp\`ere convexity, Cheng--Yau affine spheres, hyperbolic polynomials, Koszul form, self-concordant barriers, Euclidean Jordan algebras, Lean~4 formalization.
+
+\section{Introduction and Main Results}
+
+For a regular open convex cone $\Omega \subset \R^N$ with barrier $\Phi(x) = -\log f(x)$ where $f$ is homogeneous of degree $d$ and hyperbolic with respect to $e \in \Omega$, the Riemannian metric $g_{ij} = \partial_i \partial_j \Phi$ defines a Hessian manifold $(\Omega, g)$~\cite{Shima2007}. In Series~I (\textbf{M-B35}, \textbf{M-B35B}), we proved that degree $d = 3$ is the exact boundary of both nonpositive sectional curvature ($-\frac{1}{2} \le K_g \le 0$ for all $N \ge 3$) and the pointwise converse to G\"uler's $2$-self-concordance theorem~\cite{Guler1997}, while at $d \ge 4$ even linear-form products $h_d = x_1 x_2 x_3 (x_1+x_2+x_3)^{d-3}$ exhibit strictly positive sectional, Ricci, and scalar curvature ($K = \Ric_\perp = \frac{d-3}{3d} > 0$).
+
+This paper elevates the inquiry from curvature signs to the canonical fourth-order PDE governing affine spheres and convex cones: the \emph{Koszul--Monge--Amp\`ere entropy potential}
+\[
+  \Phi_{\mathrm{MA}}(x) \;:=\; \frac{1}{2} \log \det\!\bigl(-\nabla^2 \log f(x)\bigr),
+  \qquad
+  \beta_{\mathrm{coord}}(x) \;:=\; \nabla^2 \Phi_{\mathrm{MA}}(x).
+\]
+By Cheng--Yau's theorem~\cite{ChengYau1982}, the canonical affine-sphere barrier $u$ of $\Omega$ solves the real Monge--Amp\`ere equation $\det(\nabla^2 u) = e^{2u}$, equivalently $\beta_{\mathrm{coord}} = c\, g$. On homogeneous cones, $-\log f$ already solves this \emph{Hessian--Einstein equation} $\beta_{\mathrm{coord}} = \frac{N}{d} g$ identically. We establish four unconditional theorems governing $\beta_{\mathrm{coord}}$ and $\Ric_g$ across arbitrary non-homogeneous hyperbolic and Lorentzian cones.
+
+\section{Exact All-$N$ Cubic Koszul--Monge--Amp\`ere and Ricci Equations}
+
+Let $f \in \R[x_0, y_1, \dots, y_m]$ ($N = m + 1 \ge 3$) be a nondegenerate homogeneous cubic normalized at $e = (1, 0)$ in G\aa rding canonical form (\textbf{M-B35B}):
+\begin{equation}\label{eq:cubic-canon}
+  f(x_0, y) \;=\; x_0^3 - 3 x_0 \|y\|^2 + 2 C(y),
+  \qquad C(y) = \sum_{i,j,k=1}^m C_{ijk} y_i y_j y_k,
+\end{equation}
+where hyperbolicity in direction $e$ is equivalent to $\sup_{\|y\|=1} |C(y)| \le 1$. Define the \emph{harmonic trace vector} $h \in \R^m$, the \emph{Frobenius square matrix} $C^2 \in \Sym_m(\R)$, and the \emph{trace contraction} $C(h) \in \Sym_m(\R)$ by
+\[
+  h_i := \sum_{p=1}^m C_{ppi} = \frac{1}{6}(\Delta_y C)_i,
+  \qquad (C^2)_{ij} := \sum_{p,q=1}^m C_{ipq} C_{jpq},
+  \qquad C(h)_{ij} := \sum_{p=1}^m C_{ijp} h_p.
+\]
+
+\begin{theorem}[All-$N$ Cubic Koszul--Monge--Amp\`ere and Ricci Master Equations]\label{thm:mc1-master}
+For every $N = m + 1 \ge 3$ and every cubic~\eqref{eq:cubic-canon}, in the $g_e$-orthonormal frame $(\hat{e}_0, \hat{e}_1, \dots, \hat{e}_m) = (e_0/\sqrt{3}, e_1/\sqrt{6}, \dots, e_m/\sqrt{6})$, the coordinate Koszul--Monge--Amp\`ere Hessian $\beta_{\mathrm{coord}}(e)$, the Ricci tensor $\Ric_g(e)$, and the scalar curvature $R_g(e)$ obey the exact closed-form equations:
+\begin{align}
+  \beta_{\mathrm{coord}}(e) &\;=\;
+  \begin{pmatrix}
+    \dfrac{N}{3} & \dfrac{\sqrt{2}}{6}\, h^\top \\[10pt]
+    \dfrac{\sqrt{2}}{6}\, h & \dfrac{3N + 1}{6}\, I_m - \dfrac{1}{3}\, C^2
+  \end{pmatrix}, \label{eq:mc1-beta} \\
+  \Ric_g(e) &\;=\;
+  \begin{pmatrix}
+    0 & 0 \\[6pt]
+    0 & -\dfrac{N - 2}{3}\, I_m + \dfrac{1}{6}\bigl(C^2 - C(h)\bigr)
+  \end{pmatrix}, \label{eq:mc1-ric} \\[4pt]
+  R_g(e) &\;=\; -\frac{(N-1)(N-2)}{3} + \frac{1}{6}\bigl(\|C\|_F^2 - \|h\|^2\bigr). \label{eq:mc1-scal}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+At $e = (1, 0)$, the normalized derivatives of $f$ are $u_1 = (3, 0)$, $u_2 = \diag(6, -6 I_m)$, $u_{000} = 6$, $u_{0ij} = -6\delta_{ij}$, $u_{ijk} = 12 C_{ijk}$, and identically $u_4 = \nabla^4 f / f \equiv 0$ because $\deg f = 3$. Hence $g_e = \diag(3, 6 I_m)$, and in the orthonormal frame the cubic tensor $\tilde{C}_{abc} = (\nabla^3 \Phi)_{abc}$ has nonzero entries $\tilde{C}_{000} = -\frac{2}{\sqrt{3}}$, $\tilde{C}_{0ij} = -\frac{2}{\sqrt{3}}\delta_{ij}$, $\tilde{C}_{ijk} = -\sqrt{\frac{2}{3}}\, C_{ijk}$.
+Contracting yields $2\alpha_0 = \sum_p \tilde{C}_{pp0} = -\frac{2N}{\sqrt{3}}$, $2\alpha_i = -\sqrt{\frac{2}{3}}\, h_i$, $(M_{\mathrm{sq}})_{00} = \frac{4N}{3}$, $(M_{\mathrm{sq}})_{0i} = \frac{2\sqrt{2}}{3} h_i$, $(M_{\mathrm{sq}})_{ij} = \frac{8}{3}\delta_{ij} + \frac{2}{3}(C^2)_{ij}$, $(M_\alpha)_{00} = \frac{4N}{3}$, $(M_\alpha)_{0i} = \frac{2\sqrt{2}}{3} h_i$, and $(M_\alpha)_{ij} = \frac{4N}{3}\delta_{ij} + \frac{2}{3} C(h)_{ij}$.
+Using Shima's Hessian curvature formula $\Ric = \frac{1}{4}(M_{\mathrm{sq}} - M_\alpha)$ gives~\eqref{eq:mc1-ric} immediately.
+For $\beta_{\mathrm{coord}} = \frac{1}{2}(\tr_g(\nabla^4 \Phi) - M_{\mathrm{sq}})$, evaluating the fourth cumulant identity for $\Phi = -\log f$ with $u_4 = 0$ gives $(\tr_g \nabla^4 \Phi)_{00} = 2N$, $(\tr_g \nabla^4 \Phi)_{0i} = \sqrt{2}\, h_i$, and $(\tr_g \nabla^4 \Phi)_{ij} = (N + 3)\delta_{ij}$ in the orthonormal frame. Subtracting $M_{\mathrm{sq}}$ and dividing by $2$ yields~\eqref{eq:mc1-beta}.
+\end{proof}
+
+\section{Universal Strict Monge--Amp\`ere Convexity and Spectral Floor}
+
+\begin{theorem}[Universal All-$N$ Strict Monge--Amp\`ere Convexity]\label{thm:mc1-convex}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{All Hyperbolic Cubics ($N \ge 3$):} For every dimension $N \ge 3$ and every nondegenerate homogeneous hyperbolic cubic $f$, the Monge--Amp\`ere entropy potential $\Phi_{\mathrm{MA}}(x) = \frac{1}{2}\log\det(-\nabla^2\log f(x))$ is globally strictly convex on $\Omega(f)$ with uniform Schur complement and spectral floors:
+\[
+  S_N(x) \;\succeq\; \frac{2N - 1}{3N}\, I_{N-1}, \qquad
+  \beta_{\mathrm{coord}}(x) \;\succeq\; \frac{1}{3}\, g_x \qquad (\forall\, x \in \Omega(f)).
+\]
+\item \textbf{All Polyhedral Hyperbolic Cones (All $d \ge 2, N \ge 2$):} For every product of real linear forms $f(x) = \prod_{k=1}^d L_k(x)$ spanning $\R^N$, $\Phi_{\mathrm{MA}}(x)$ is globally strictly convex on $\Omega(f)$ even when $K_g, \Ric_g, R_g > 0$ ($d \ge 4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), by affine invariance we evaluate at $x = e$ in canonical form~\eqref{eq:cubic-canon}. Fix any unit vector $u \in S^{m-1}$, rotate so $u = e_1$, and write $c_0 = C_{111}$, $v_p = C_{11p}$ ($p \ge 2$), and $Q_{pq} = C_{1pq}$ ($p,q \ge 2$) with eigenvalues $q_2, \dots, q_m$.
+First, by the spherical Szeg\H{o} gradient bound (\textbf{M-B35B}), $c_0^2 + \|v\|^2 \le 1$, so $c_0^2 + 2\|v\|^2 \le 2 - c_0^2$.
+Second, for each eigenvector $w_p$ of $Q$, the even part of $g_p(\theta) = C(\cos\theta\, e_1 + \sin\theta\, w_p)$ has the form $g_p^{\mathrm{even}}(\theta) = A\cos\theta + B\cos 3\theta$ with $|g_p^{\mathrm{even}}(\theta)| \le 1$, where $c_0 = A + B$, $g_p^{\mathrm{even}}(\pi/3) = \frac{1}{2}A - B$, and $q_p = C_{1pp} = \frac{1}{3}A - B$. The exact one-line linear identity
+\[
+  q_p \;=\; -\frac{1}{9}\, c_0 + \frac{8}{9}\, g_p^{\mathrm{even}}(\pi/3)
+\]
+immediately yields $|q_p| \le \frac{1}{9}|c_0| + \frac{8}{9}|g_p^{\mathrm{even}}(\pi/3)| \le 1$ (formalized in \code{thm1_trig_interp_eigenvalue_bound_universal}).
+Consequently, $(C^2)_{11} = c_0^2 + 2\|v\|^2 + \sum_{p=2}^m q_p^2 \le (2 - c_0^2) + (N - 2) = N - c_0^2$ and $|h_1| = |c_0 + \sum_{p=2}^m q_p| \le |c_0| + (N - 2)$. Substituting $x = |c_0|$ into the Schur complement $S_N := \frac{3N+1}{6} I_m - \frac{1}{3} C^2 - \frac{1}{6N} h h^\top$ gives
+\[
+  6N\, u^\top S_N u \;\ge\; (2N - 1) x^2 - 2(N - 2) x + (5N - 4) \;=:\; Q(x).
+\]
+Completing the square (\code{thm2_schur_completed_square_lower_bound_universal}) yields
+\[
+  (2N - 1)\bigl(Q(x) - (4N - 2)\bigr) \;=\; \bigl((2N - 1)x - (N - 2)\bigr)^2 + (N - 2)(N + 1) \;>\; 0,
+\]
+proving $u^\top S_N u > \frac{4N - 2}{6N} = \frac{2N - 1}{3N}$. Moreover, rotating $e_1$ along $h$ gives $\|h\| \le N - 1$, so the off-diagonal block $b = \frac{\sqrt{2}}{6} h$ obeys $\|b\|^2 \le \frac{(N-1)^2}{18}$. For $t = \frac{1}{3}$, $\beta_{\mathrm{coord}} \succeq t I_N$ reduces to $S_N - t I_m - \frac{9t}{N(N-3t)} b b^\top \succeq 0$, where $N - 3t = N - 1$ cancels identically (\code{thm3_uniform_one_third_spectral_floor_universal}):
+\[
+  \frac{2N - 1}{3N} - \frac{1}{3} - \frac{3}{N(N-1)}\cdot\frac{(N-1)^2}{18} \;=\; \frac{N - 1}{6N} \;>\; 0 \qquad (\forall\, N \ge 3).
+\]
+
+For (ii), $g(x) = \sum_{k=1}^d L_k(x)^{-2} a_k a_k^\top$, so Cauchy--Binet yields
+\[ \det g(x) = \sum_{|S|=N} (\det A_S)^2 \prod_{k \in S} L_k(x)^{-2}. \]
+Each summand is log-convex (as $-2\sum_{k \in S}\log L_k(x)$ is convex), and a positive sum of log-convex functions is log-convex by H\"older's inequality; strict convexity follows because $\operatorname{span}\{a_k\} = \R^N$.
+\end{proof}
+
+\section{Cheng--Yau to Riemannian Einstein Rigidity Bridge}
+
+\begin{theorem}[Hessian--Einstein to Riemannian Einstein Bridge \& Factor Splitting]\label{thm:mc1-einstein}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item A cubic cone~\eqref{eq:cubic-canon} satisfies the Cheng--Yau equation $\beta_{\mathrm{coord}}(e) = \frac{N}{3} g_e$ if and only if
+\[
+  \Delta_y C \equiv 0 \;\;(h = 0) \qquad\text{and}\qquad C^2 \;=\; \frac{N + 1}{2}\, I_{N-1},
+\]
+which automatically forces the level hypersurface $M_1 = \{f = 1\}$ to obey the exact negative Riemannian Einstein equation $\Ric_{M_1}(e) = -\frac{N - 3}{4}\, g_{M_1}(e)$. This locks $\R_{>0}^3$ ($N=3$) and all four simple rank-$3$ Euclidean Jordan algebras $\Herm_3(\mathbb{K})^+$ ($\mathbb{K} \in \{\R, \C, \mathbb{H}, \mathbb{O}\}$, $N \in \{6, 9, 15, 27\}$); over $\mathbb{Q}(\sqrt{3})$, $\Sym_3(\R)^+$ satisfies $h = 0$, $C^2 = \frac{7}{2} I_5$, $\beta_{\mathrm{coord}} = 2 I_6$, and $\Ric_{M_1} = -\frac{3}{4} I_5$.
+\item On the reducible extremal cone $f_{\mathrm{ext}} = (x_0 - 2 y_m)\bigl((x_0 + y_m)^2 - 3\sum_{i=1}^{m-1} y_i^2\bigr) \simeq \R_{>0} \times L_{N-1}$ ($N \ge 3$), $g_e^{-1}\beta_{\mathrm{coord}}(e)$ has exact spectrum $\{1 \text{ (mult } 1),\; \frac{N-1}{2} \text{ (mult } N-1)\}$, matching the Cheng--Yau weights of its two irreducible factors.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:mc1-master}, $\beta_{\mathrm{coord}}(e) = \frac{N}{3} I_N$ iff $h = 0$ and $\frac{3N+1}{6} I_m - \frac{1}{3} C^2 = \frac{N}{3} I_m$, i.e., $C^2 = \frac{N+1}{2} I_m$. Substituting into~\eqref{eq:mc1-ric} yields $\Ric_{M_1} = \bigl(-\frac{N-2}{3} + \frac{N+1}{12}\bigr) I_m = -\frac{N-3}{4} I_m$ (certified in \code{thm4_cheng_yau_implies_riemannian_einstein_universal}).
+For (ii), $f_{\mathrm{ext}}$ has $C_{mmm} = -1$, $C_{iim} = +1$ ($i < m$), so $h = (0,\dots,0,N-3)$ and $C^2 = \diag(2,\dots,2, N-1)$. Thus $\beta_{ii} = \frac{3N+1}{6} - \frac{2}{3} = \frac{N-1}{2}$ for $i < m$, and the radial--axial $2\times 2$ block has trace $\frac{N+1}{2}$ and determinant $\frac{N-1}{2}$ (\code{thm5_reducible_f_ext_exact_spectrum_universal}), giving exact eigenvalues $1$ and $\frac{N-1}{2}$.
+\end{proof}
+
+\section{Higher-Degree Monge--Amp\`ere Penetration of G\"uler's $2$-SC Window}
+
+In \textbf{M-B35}, we showed that for every $d \ge 4$, the Lorentzian family $g_{d,a}(x, y) = y^{d-2} q(x, y)$ with $q(x, y) = A x^2 + B x y + a y^2$ ($A = \binom{d}{2}$, $B = d$) is $2$-self-concordant on $\R_{>0}^2$ throughout $a \in (0, \frac{3}{4}]$ yet fails hyperbolicity for $a > a_{\mathrm{hyp}}(d) := \frac{d}{2(d-1)}$.
+
+\begin{theorem}[Monge--Amp\`ere Penetration of G\"uler's $2$-SC Window]\label{thm:mc1-guler}
+For every $d \ge 3$ and $a \in (0, 1)$, the metric $g = -\nabla^2 \log g_{d,a}$ satisfies the exact determinant factorization
+\[
+  \det g(x, y) \;=\; \frac{P(x, y)}{y^2\, q(x, y)^2},
+  \qquad P(x, y) := 2(d-2) A^2 x^2 + 2(d-2) A B x y + d^2(d-1)(1-a) y^2,
+\]
+whose discriminant obeys the exact opposite-sign law $\Delta_P = -4(d-2) A^2 d\, \Delta_q$ ($\Delta_q = B^2 - 4Aa$). Evaluating at $(0, 1)$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item At the exact hyperbolicity boundary $a = a_{\mathrm{hyp}}(d) = \frac{d}{2(d-1)}$:
+      $\det(g^{-1}\beta_{\mathrm{coord}})(0, 1) = \frac{1}{2(d-2)} > 0$.
+\item At the $2$-self-concordance window ceiling $a = \frac{3}{4}$:
+      \[
+        \det\!\bigl(g^{-1}\beta_{\mathrm{coord}}\bigr)(0, 1)\Big|_{a = 3/4}
+        \;=\; -\frac{26 d^2 - 135 d + 162}{d^2 (d - 1)},
+      \]
+      which equals $+\frac{1}{2} > 0$ at $d = 3$ and is \textbf{strictly negative for every $d \ge 4$} (since $26d^2 - 135d + 162 = (d - 4)(26d - 31) + 38 \ge 38 > 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $g = \frac{d-2}{y^2} e_y e_y^\top + g_q$ with $g_q = -\nabla^2\log q$. By $\mathrm{SL}_2$-covariance, $\det g_q = \Delta_q / q^2$ and $(g_q)_{xx} = (2A^2 x^2 + 2AB xy + (B^2 - 2Aa)y^2)/q^2$, so $\det g = \det g_q + \frac{d-2}{y^2}(g_q)_{xx} = P/(y^2 q^2)$ with $p_0 = (d-1)B^2 - 2dAa = d^2(d-1)(1-a)$. Direct expansion gives $\Delta_P = 4(d-2)A^2 d^2(2(d-1)a - d) = -4(d-2)A^2 d\,\Delta_q$. Differentiating $\Phi_{\mathrm{MA}} = \frac{1}{2}\log P - \log y - \log q$ at $(0, 1)$ yields $(\beta_{\mathrm{coord}})_{11} = 2$, $(\beta_{\mathrm{coord}})_{01} = \frac{d}{a} - \frac{d-2}{2(1-a)}$, and $(\beta_{\mathrm{coord}})_{00} = \frac{(d-2)(d-1)}{2(1-a)} - \frac{(d-2)^2}{2(1-a)^2} + \frac{d^2}{a^2} - \frac{d(d-1)}{a}$. Computing $(2\beta_{00} - \beta_{01}^2)/\det g$ at $a = a_{\mathrm{hyp}}$ and $a = \frac{3}{4}$ produces (i) and (ii) (\code{thm7_gda_guler_window_breakdown_universal}, \code{thm8_gda_d3_vs_d4_to_d12_exact_sign_split}).
+\end{proof}
+
+\begin{remark}[Dual-Engine Audit Record \& Epistemic Scope]
+Independent machine replay (2026-12-23) confirmed: (a) \code{verify_mc1_hessian_einstein_monge_ampere_v1_20261223.py}: \code{EXIT 0}, 4/4 suites, exact 0-Diff \code{canonical_payload_sha256} \code{41d309a5ccda1839370576e6a4decb01a777b121328e4d110e5b6ccaac7d3cf1}; (b) \code{MC1_Hessian_Einstein_Monge_Ampere_Kernel_V1.lean}: Lean~4.37.1 \code{EXIT 0}, 8/8 public theorems (\code{thm6}, \code{thm8} zero-axiom), 0 imports (pure \code{Init}), 0 Mathlib, 0 warnings, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}. Core algebraic identities and spectral certificates are machine-checked; full analytic and differential-geometric arguments appear in the proofs above.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{ChengYau1982} S.-Y.~Cheng and S.-T.~Yau, \emph{The real Monge--Amp\`ere equation and affine flat structures}, Proc.\ 1980 Beijing Symp.\ Diff.\ Geom.\ Diff.\ Eq., 1982, 339--370.
+\bibitem{Guler1997} O.~G\"uler, \emph{Hyperbolic polynomials and interior point methods for convex programming}, Math.\ Oper.\ Res.\ \textbf{22} (1997), 350--377.
+\bibitem{Shima2007} H.~Shima, \emph{The Geometry of Hessian Structures}, World Scientific, 2007.
+\bibitem{Ma2026MB35} N.~Ma, \emph{Exact converse to G\"uler's self-concordance theorem, sectional curvature rigidity of cubic Hessian manifolds, and the Monge--Amp\`ere--Fisher bridge}, QNS Preprint M-B35 V1 (2026).
+\bibitem{Ma2026MB35B} N.~Ma, \emph{Universal $\mathrm{CAT}(0)$ Hadamard geometry and exact sectional curvature pinching $-\frac{1}{2} \le K \le 0$ for all homogeneous hyperbolic cubics in every dimension $N \ge 3$}, QNS Preprint M-B35B V2.1 (2026).
+\end{thebibliography}
+\end{document}

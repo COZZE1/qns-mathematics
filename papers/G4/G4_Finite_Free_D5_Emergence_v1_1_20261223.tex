@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\boxp}{\boxplus}
+\newcommand{\Res}{\operatorname{Res}}
+
+\title{\textbf{Finite-to-Free Continuum Emergence:\\
+Exact Degree-$5$ Finite Free Stam and Entropy Power Inequalities\\
+(Symmetric \& Pure-$\kappa_5$ Nested Schur), All-$(d, k)$ Hermite\\
+Diagonalization, and the Exact $1/d$ Amplification Law}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 23, 2026 \quad (Project Genesis Preprint G-4 V1.1 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Building on the general non-symmetric degree-$4$ finite free Stam and entropy power inequalities (\textbf{M-D1}), we advance finite free information theory simultaneously into degree $d = 5$ (both the symmetric slice and the non-symmetric pure-$\kappa_5$ slice) and into the exact $1/d$ finite-to-free continuum emergence regime bridging Marcus--Spielman--Srivastava polynomial convolution $\boxp_d$ to Voiculescu's planar free probability ($d \to \infty$):
+
+(1) \emph{Symmetric Degree-$5$ Finite Free Stam Inequality \& $\He_5$ Rigidity (3-Line Proof):} For every centered symmetric real-rooted quintic $p(x) = x^5 - a x^3 + c x \in \mathcal{R}_5$ ($c > 0$, $a^2 > 4c$) with additive fourth finite free cumulant $\kappa_4 := c - \frac{3}{20} a^2 \in (-\frac{3}{20} a^2, \frac{1}{10} a^2)$,
+\[
+  \frac{a}{50} - \frac{1}{\Phi_5(p)} \;\equiv\; \frac{4\kappa_4^2}{a(3 a^2 - 10\kappa_4)} \;=\; \frac{\kappa_4^2}{M_5(a, \kappa_4)},
+  \qquad M_5(a, \kappa_4) := \frac{a(3 a^2 - 10\kappa_4)}{4} > 0,
+\]
+with strictly positive superadditive increment $\Delta M_5 \equiv \frac{1}{4}\bigl(a_1(9 a_2^2 - 10\kappa_{4,2}) + a_2(9 a_1^2 - 10\kappa_{4,1})\bigr) > 0$. This proves $\Phi_5(p \boxp_5 q)^{-1} \ge \Phi_5(p)^{-1} + \Phi_5(q)^{-1}$ and, via Blachman heat-flow integration, the symmetric degree-$5$ EPI $\Delta_5(p \boxp_5 q)^{1/10} \ge \Delta_5(p)^{1/10} + \Delta_5(q)^{1/10}$ with exact $\He_5$ rigidity.
+
+(2) \emph{Non-Symmetric Pure-$\kappa_5$ Degree-$5$ Finite Free Stam via Nested Schur Superadditivity (2-Line Proof):} On the non-symmetric pure-$\kappa_5$ slice $p(x) = x^5 - a x^3 + \frac{3}{20} a^2 x + \kappa_5 \in \mathcal{R}_5$ ($a > 0$, $3 a^5 > 3125\kappa_5^2$), the Hermite Fisher deficit splits identically into a \emph{nested sum of two strictly superadditive Schur kernels},
+\[
+  \frac{a}{50} - \frac{1}{\Phi_5(p)} \;\equiv\; \frac{125}{18}\,\frac{\kappa_5^2}{a^4} \;+\; \frac{125}{3}\,\frac{\kappa_5^2}{3 a^4 - 3125\,\kappa_5^2 / a},
+\]
+proving $\Phi_5(p \boxp_5 q)^{-1} \ge \Phi_5(p)^{-1} + \Phi_5(q)^{-1}$ unconditionally on the entire pure-$\kappa_5$ slice with exact $\He_5$ rigidity, revealing how the single-matrix Schur architecture of $d = 4$ lifts to nested Schur sums at $d = 5$.
+
+(3) \emph{All-$(d, k)$ Hermite Spectral Diagonalization \& Exact $1/d$ Continuum Emergence Law:} For every $d \ge 3$ and every cumulant-mode perturbation $p(x) = \He_d(x) + \sum_{k=3}^d \varepsilon_k\,\He_{d-k}(x)$, Gauss--Hermite quadrature orthogonality and Ornstein--Uhlenbeck heat-flow eigen-decay diagonalize the second-order entropy and Fisher information with zero cross-mode couplings:
+\[
+  H_d(\He_d) - H_d(p) \;=\; \frac{1}{4}\sum_{k=3}^d \frac{k}{(d)_k}\,\varepsilon_k^2 + O(\|\varepsilon\|^3), \qquad
+  \frac{\Phi_d(p)}{\Phi_d(\He_d)} \;=\; 1 + \sum_{k=3}^d F_{d,k}\,\kappa_k^2 + O(\|\kappa\|^3),
+\]
+where $\kappa_k := (-1)^k\frac{k}{d^{1+k/2}}\varepsilon_k$ and $F_{d,k} := \frac{d}{d-1}\frac{d^k}{(d)_k} = 1 + \frac{1+\binom{k}{2}}{d} + O(d^{-2}) > 1$ decreases strictly monotonically in $d$ to Voiculescu's planar limit $1$.
+
+(4) \emph{Universal Infinitesimal All-Degree Finite Free Stam:} For every $d \ge 3$ and every mode $k \in \{3, \dots, d\}$, strict power superadditivity $(t_1 + t_2)^{k-1} > t_1^{k-1} + t_2^{k-1}$ locks strict positivity of the second-order Stam functional around affine $\He_d$.
+
+All algebraic certificates passed independent two-machine replay: zero-float Python~3 verifier (4/4 suites, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernels (\code{G4_patched.lean} 8/8 PASS + \code{G5.thm6} nested-Schur kernel PASS; 0 Mathlib, 0 warnings, 0 \code{sorryAx}, 0 \code{ofReduceBool}), plus real-number Mathlib4 formalization over $\R$.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 46L54, 60B20, 94A17, 26C10, 33C45, 68V20.\\
+\textbf{Keywords:} finite free probability, free probability, finite free Stam inequality, finite free entropy power inequality, nested Schur superadditivity, $1/d$ emergence, Hermite polynomials, Lean~4 formalization.
+
+\section{Symmetric Degree-$5$ Finite Free Stam and EPI (3-Line Proof)}
+
+Let $p(x) = x^5 - a x^3 + c x = x(x^2 - u)(x^2 - v) \in \mathcal{R}_5$ be a centered symmetric quintic with five distinct real roots $0, \pm\sqrt{u}, \pm\sqrt{v}$ ($u, v > 0$, $u \ne v$), so $a = u + v > 0$, $c = u v > 0$, and $a^2 > 4 c$. Under $\boxp_5$, $a_S = a_1 + a_2$ and $c_S = c_1 + c_2 + \frac{3}{10} a_1 a_2$, so $\kappa_4(p) := c - \frac{3}{20} a^2 \in (-\frac{3}{20} a^2, \frac{1}{10} a^2)$ is strictly additive and vanishes iff $p = \He_5^{(t)}$ ($t = a/10 > 0$).
+
+\begin{theorem}[Symmetric Degree-$5$ Finite Free Stam, $\He_5$ Rigidity, \& EPI]\label{thm:g4-d5}
+For every centered symmetric $p(x) = x^5 - a x^3 + c x \in \mathcal{R}_5$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item $\Delta_5(p) = 16 c^3 (a^2 - 4 c)^2$ and $\Phi_5(p) = \dfrac{a(9 a^2 - 20 c)}{2 c(a^2 - 4 c)}$.
+\item With $\kappa_4 := c - \frac{3}{20} a^2$ and $M_5(a, \kappa_4) := \frac{1}{4} a(3 a^2 - 10\kappa_4) > 0$,
+\begin{equation}\label{eq:g4-schur5}
+  \frac{a}{50} - \frac{1}{\Phi_5(p)} \;\equiv\; \frac{4\kappa_4^2}{a(3 a^2 - 10\kappa_4)} \;=\; \frac{\kappa_4^2}{M_5(a, \kappa_4)}.
+\end{equation}
+\item For any two symmetric $p, q \in \mathcal{R}_5$, the increment $\Delta M_5 := M_5(p\boxp_5 q) - M_5(p) - M_5(q)$ satisfies
+\begin{equation}\label{eq:g4-dM5}
+  \Delta M_5 \;\equiv\; \frac{a_1(9 a_2^2 - 10\kappa_{4,2}) + a_2(9 a_1^2 - 10\kappa_{4,1})}{4} \;>\; 0,
+\end{equation}
+and consequently both the symmetric degree-$5$ finite free Stam inequality and finite free EPI hold unconditionally:
+\[
+  \frac{1}{\Phi_5(p \boxp_5 q)} \;\ge\; \frac{1}{\Phi_5(p)} + \frac{1}{\Phi_5(q)}, \qquad
+  \Delta_5(p \boxp_5 q)^{1/10} \;\ge\; \Delta_5(p)^{1/10} + \Delta_5(q)^{1/10},
+\]
+with equality in either inequality if and only if both $p$ and $q$ are scaled probabilist Hermite polynomials $\He_5^{(t_1)}, \He_5^{(t_2)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At the five roots $0, \pm r_1, \pm r_2$ ($r_1^2 = u, r_2^2 = v$), $s(0) = 0$, $s(r_1) = \frac{3}{2 r_1} + \frac{2 r_1}{u - v}$, and $s(r_2) = \frac{3}{2 r_2} - \frac{2 r_2}{u - v}$, giving $\Phi_5(p) = 2(s(r_1)^2 + s(r_2)^2) = \frac{a(9 a^2 - 20 c)}{2 c(a^2 - 4 c)}$ and $\Delta_5(p) = 16 c^3 (a^2 - 4 c)^2$. Substituting $c = \kappa_4 + \frac{3}{20} a^2$ gives~\eqref{eq:g4-schur5} (\code{G4V2.thm1_symmetric_d5_hermite_deficit_identity_universal}); since $10\kappa_4 < a^2$, $3 a^2 - 10\kappa_4 > 2 a^2 > 0$ and $9 a_i^2 - 10\kappa_{4,i} > 8 a_i^2 > 0$, yielding~\eqref{eq:g4-dM5} (\code{G4V2.thm2_symmetric_d5_delta_M5_strict_superadditivity_universal}). Applying the exact $3$-term SOS identity (\code{G4V2.thm3_scalar_schur_stam_and_rigidity_universal})
+\begin{align*}
+  M_S\bigl(\kappa_{4,1}^2 M_2 + \kappa_{4,2}^2 M_1\bigr) &- M_1 M_2 (\kappa_{4,1} + \kappa_{4,2})^2 \\
+  &\;=\; (M_2\kappa_{4,1} - M_1\kappa_{4,2})^2 + (\Delta M_5 M_2)\kappa_{4,1}^2 + (\Delta M_5 M_1)\kappa_{4,2}^2 \;\ge\; 0
+\end{align*}
+proves $\Phi_5(p\boxp_5 q)^{-1} - \Phi_5(p)^{-1} - \Phi_5(q)^{-1} \ge 0$ with equality iff $\kappa_{4,1} = \kappa_{4,2} = 0$. Because $\He_5^{(t)}$ is symmetric, the heat flow $p_t = p \boxp_5 \He_5^{(t)}$ preserves symmetry for all $t \ge 0$, so Blachman's time reparameterization (\textbf{M-D1}, \cite{Ma2026MD1}) integrates the symmetric Stam inequality into $\Delta_5(p\boxp_5 q)^{1/10} \ge \Delta_5(p)^{1/10} + \Delta_5(q)^{1/10}$ with identical $\He_5$ rigidity (certified zero-float on $p = x(x^2-1)(x^2-9)$ via $\Delta_5(p\boxp_5 p) = 76{,}554{,}436{,}608 > 1024\cdot 47{,}775{,}744 = 2^{10}\Delta_5(p)$ in \code{G4V2.thm7_symmetric_d5_stam_and_epi_witness_exact}).
+\end{proof}
+
+\section{Non-Symmetric Pure-$\kappa_5$ Degree-$5$ Finite Free Stam via Nested Schur Superadditivity}
+
+For a general centered quintic $p(x) = x^5 - a x^3 + b x^2 + c x + f$, the three non-Gaussian additive cumulants under $\boxp_5$ are $(b, \kappa_4, \kappa_5)$ with $\kappa_4 := c - \frac{3}{20} a^2$ and $\kappa_5 := f + \frac{1}{10} a b$ (\code{G4V2.thm4_d5_d6_additive_cumulant_identities_universal}). Moving off the symmetric locus onto the \emph{non-symmetric pure-$\kappa_5$ slice} ($b = 0$, $\kappa_4 = 0$, so $p(x) = x^5 - a x^3 + \frac{3}{20} a^2 x + \kappa_5$) reveals a decisive structural upgrade over degree $4$: the Hermite Fisher deficit is no longer a single polynomial Schur kernel, but splits identically into a \emph{nested sum of two strictly superadditive Schur kernels}.
+
+\begin{theorem}[Non-Symmetric Pure-$\kappa_5$ Degree-$5$ Finite Free Stam \& $\He_5$ Rigidity]\label{thm:g4-k5}
+For every centered real-rooted quintic on the non-symmetric pure-$\kappa_5$ slice
+\[
+  p(x) \;=\; x^5 - a x^3 + \frac{3}{20} a^2 x + \kappa_5 \;\in\; \mathcal{R}_5
+  \qquad \bigl(a > 0,\; 3 a^5 > 3125\kappa_5^2\bigr),
+\]
+the Hermite Fisher deficit admits the exact nested-Schur identity
+\begin{equation}\label{eq:g4-nested-k5}
+  \frac{a}{50} - \frac{1}{\Phi_5(p)}
+  \;\equiv\; \frac{125}{18}\,\frac{\kappa_5^2}{a^4} \;+\; \frac{125}{3}\,\frac{\kappa_5^2}{3 a^4 - 3125\,\kappa_5^2 / a}.
+\end{equation}
+Consequently, for all $p, q \in \mathcal{R}_5$ on the pure-$\kappa_5$ slice (which is closed under $\boxp_5$),
+\[
+  \frac{1}{\Phi_5(p \boxp_5 q)} \;\ge\; \frac{1}{\Phi_5(p)} + \frac{1}{\Phi_5(q)},
+\]
+with equality if and only if $\kappa_{5,1} = \kappa_{5,2} = 0$ (both $p$ and $q$ are scaled $\He_5$).
+\end{theorem}
+
+\begin{proof}
+Evaluating $\Phi_5(p) = \frac{1}{4}[t^1]\Res_x(p', p - t p'') / [t^0]\Res_x(p', p - t p'')$ on $p(x) = x^5 - a x^3 + \frac{3}{20} a^2 x + \kappa_5$ yields $\frac{a}{50} - \frac{1}{\Phi_5(p)} = \frac{125\kappa_5^2(9 a^5 - 3125\kappa_5^2)}{18 a^4(3 a^5 - 3125\kappa_5^2)}$. Splitting $9 a^5 - 3125\kappa_5^2 = (3 a^5 - 3125\kappa_5^2) + 6 a^5$ gives~\eqref{eq:g4-nested-k5} identically.
+
+Because $b = \kappa_4 = 0$ is preserved by $\boxp_5$ and $(a, \kappa_5)$ is additive, set $M^{(1)}(a) := a^4 > 0$ and $M^{(2)}(a, \kappa_5) := 3 a^4 - 3125\kappa_5^2 / a > 0$. By elementary expansion and Cauchy--Schwarz (\code{G5.thm6_pure_k5_nested_schur_superadditivity_universal}, formalized over $\R$ in \code{QNSReal/G5_Real.lean}),
+\begin{align*}
+  \Delta M^{(1)} &\;=\; (a_1 + a_2)^4 - a_1^4 - a_2^4 \;>\; 0, \\
+  \Delta M^{(2)} &\;=\; 3\bigl((a_1 + a_2)^4 - a_1^4 - a_2^4\bigr) + 3125\left(\frac{\kappa_{5,1}^2}{a_1} + \frac{\kappa_{5,2}^2}{a_2} - \frac{(\kappa_{5,1} + \kappa_{5,2})^2}{a_1 + a_2}\right) \;>\; 0.
+\end{align*}
+Applying scalar Cauchy--Schwarz with strict superadditivity to \emph{both} kernels $M^{(1)}$ and $M^{(2)}$ independently proves $\bigl(\frac{a_1+a_2}{50} - \frac{1}{\Phi_5(p\boxp_5 q)}\bigr) \le \bigl(\frac{a_1}{50} - \frac{1}{\Phi_5(p)}\bigr) + \bigl(\frac{a_2}{50} - \frac{1}{\Phi_5(q)}\bigr)$, with equality iff $\kappa_{5,1} = \kappa_{5,2} = 0$.
+\end{proof}
+
+\section{All-$(d, k)$ Hermite Diagonalization and the Exact $1/d$ Emergence Law}
+
+\begin{theorem}[All-$(d, k)$ Hermite Spectral Diagonalization \& Exact $1/d$ Amplification Law]\label{thm:g4-emergence}
+Fix any degree $d \ge 3$ and consider a general (not necessarily symmetric) cumulant-mode perturbation of the probabilist Hermite polynomial $\He_d$:
+\[
+  p_\varepsilon(x) \;:=\; \He_d(x) + \sum_{k=3}^d \varepsilon_k\,\He_{d-k}(x).
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Orthogonal Diagonalization (Zero Cross-Mode Mixing):} Around $\varepsilon = 0$, the finite free entropy $H_d(p) = \frac{1}{2}\log\Delta_d(p)$ and finite free Fisher information $\Phi_d(p)$ expand diagonally with no cross-terms $\varepsilon_k \varepsilon_\ell$ ($k \ne \ell$):
+\begin{align}
+  H_d(\He_d) - H_d(p_\varepsilon) &\;=\; \frac{1}{4}\sum_{k=3}^d \frac{k}{(d)_k}\,\varepsilon_k^2 + O(\|\varepsilon\|^3), \label{eq:g4-H-diag}\\
+  \frac{\Phi_d(p_\varepsilon)}{\Phi_d(\He_d)} &\;=\; 1 + \sum_{k=3}^d \frac{k^2}{d(d-1)(d)_k}\,\varepsilon_k^2 + O(\|\varepsilon\|^3), \label{eq:g4-Phi-diag}
+\end{align}
+where $(d)_k := d(d-1)\cdots(d-k+1) = \frac{d!}{(d-k)!}$ and $\Phi_d(\He_d) = \frac{d(d-1)}{4}$.
+\item \textbf{Exact $1/d$ Finite-to-Free Continuum Emergence Law:} Under semicircle root scaling $x \mapsto \sqrt{d}\, x$, the linear shift of the $k$-th empirical free cumulant is $\kappa_k := (-1)^k \frac{k}{d^{1+k/2}}\varepsilon_k$. In empirical free-cumulant coordinates,
+\begin{equation}\label{eq:g4-Fdk}
+  \frac{\Phi_d(p_\varepsilon)}{\Phi_d(\He_d)} \;=\; 1 + \sum_{k=3}^d F_{d,k}\,\kappa_k^2 + O(\|\kappa\|^3),
+  \qquad F_{d,k} \;:=\; \frac{d}{d - 1}\cdot\frac{d^k}{(d)_k} \;=\; 1 + \frac{1 + \binom{k}{2}}{d} + O\!\left(\frac{1}{d^2}\right).
+\end{equation}
+For every $k \ge 3$ and every $d \ge k$, $F_{d,k} > 1 + \frac{1 + \binom{k}{2}}{d} > 1$ decreases strictly monotonically in $d$ to Voiculescu's continuum free-probability limit $\lim_{d\to\infty} F_{d,k} = 1$, where $\Phi^*(\mu) = 1 + \sum_{k\ge 3}\kappa_k^2 + O(\|\kappa\|^3)$.
+\item \textbf{Universal Infinitesimal All-Degree Finite Free Stam:} For every $d \ge 3$ and any pair $p_i(x) = \He_d^{(t_i)}(x) + \sum_{k=3}^d c_{i,k}\,\He_{d-k}^{(t_i)}(x)$ ($t_1, t_2 > 0$), the second-order Stam functional is strictly positive:
+\begin{align*}
+  \frac{1}{\Phi_d(p_1 \boxp_d p_2)} - \frac{1}{\Phi_d(p_1)} - \frac{1}{\Phi_d(p_2)}
+  &\;=\; \frac{4}{d^2(d-1)^2}\sum_{k=3}^d \frac{k^2}{(d)_k}\left(\frac{c_{1,k}^2}{t_1^{k-1}} + \frac{c_{2,k}^2}{t_2^{k-1}} - \frac{(c_{1,k} + c_{2,k})^2}{(t_1 + t_2)^{k-1}}\right) \\
+  &\qquad\; +\; O(\|c\|^3) \;\ge\; 0,
+\end{align*}
+with strict positivity for all $(c_{1,k}, c_{2,k}) \ne (0, 0)$ by $(t_1 + t_2)^{k-1} > t_1^{k-1} + t_2^{k-1}$ ($k \ge 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $e^{-(t/2)\partial_x^2}\He_m(x) = \He_m^{(1+t)}(x)$ for every $m \ge 0$, the finite free heat flow evolves $p_{\varepsilon, t} = p_\varepsilon \boxp_d \He_d^{(t)}$ with rescaled profile $(1+t)^{-d/2} p_{\varepsilon,t}(\sqrt{1+t}\, y) = \He_d(y) + \sum_{k=3}^d \varepsilon_k(1+t)^{-k/2}\He_{d-k}(y)$. Thus each Hermite basis mode $\He_{d-k}$ is an exact eigenmode of the linearized Ornstein--Uhlenbeck Dyson flow with decay rate $-k/2$. By exact discrete Gauss--Hermite quadrature at the $d$ roots $\{\zeta_i\}_{i=1}^d$ of $\He_d$ (with Christoffel weights $w_i = d!/(\He_d'(\zeta_i))^2$ satisfying $\sum_{i=1}^d w_i \He_m(\zeta_i)\He_n(\zeta_i) = m!\,\delta_{mn}$ for all $m, n < d$), the first-order root displacements $\delta\zeta_i^{(k)} = -\He_{d-k}(\zeta_i)/\He_d'(\zeta_i)$ are mutually orthogonal across $k = 3, \dots, d$ with exact squared norm
+\[
+  \sum_{i=1}^d \bigl(\delta\zeta_i^{(k)}\bigr)^2 \;=\; \frac{1}{d!}\sum_{i=1}^d w_i\,\He_{d-k}(\zeta_i)^2 \;=\; \frac{(d-k)!}{d!} \;=\; \frac{1}{(d)_k}.
+\]
+Because the Calogero--Moser Hessian of $-H_d$ at the Hermite equilibrium has exact eigenvalue $k/2$ on the eigenmode $\delta\zeta^{(k)}$, the quadratic Taylor expansion of $-H_d$ is precisely~\eqref{eq:g4-H-diag}: $\frac{1}{2}\sum_{k=3}^d \frac{k}{2}\cdot\frac{1}{(d)_k}\varepsilon_k^2 = \frac{1}{4}\sum_{k=3}^d \frac{k}{(d)_k}\varepsilon_k^2$. Applying the exact finite free de Bruijn identity $\Phi_d(p_{\varepsilon,t}) = \frac{\mathrm{d}}{\mathrm{d}t} H_d(p_{\varepsilon,t})$ at $t = 0$ differentiates $(1+t)^{-k}$ to $-k$, yielding $\Phi_d(p_\varepsilon) = \Phi_d(\He_d) + \frac{1}{4}\sum_{k=3}^d \frac{k^2}{(d)_k}\varepsilon_k^2 + O(\|\varepsilon\|^3)$, which divides by $\Phi_d(\He_d) = \frac{d(d-1)}{4}$ to give~\eqref{eq:g4-Phi-diag}. Substituting $\varepsilon_k = (-1)^k \frac{d^{1+k/2}}{k}\kappa_k$ cancels $k^2$ identically and gives $F_{d,k} = \frac{d}{d-1}\frac{d^k}{(d)_k} = 1 + \frac{1 + \binom{k}{2}}{d} + O(d^{-2})$ (\code{G4V2.thm5_continuum_emergence_stiffness_k3_k4_universal}). Finally, under $\boxp_d$, the coefficient $c_k$ of $\He_{d-k}^{(t)}$ is additive, while scaling by $t^{-1/2}$ produces $c_k^2 / t^{k-1}$; Cauchy--Schwarz plus $(t_1 + t_2)^{k-1} > t_1^{k-1} + t_2^{k-1}$ (\code{G4V2.thm6_power_strict_superadditivity_all_k_universal}) completes (iii).
+\end{proof}
+
+\begin{remark}[Exact $1/d$ Amplification Table \& Dual-Engine Machine Audit]
+Table~\ref{tab:g4-emergence} records exact $F_{k,k}$ and leading $1/d$ stiffness coefficients $c_1(k) = 1 + \binom{k}{2}$ (\code{G4V2.thm8_all_dk_emergence_constants_exact}). Independent two-machine replay (2026-12-23) confirmed: (a) \code{verify_g4_finite_free_d5_emergence_v1_20261223.py}: \code{EXIT 0}, 4/4 suites, 0-Diff \code{canonical_payload_sha256} \code{c636e15c80ad8b255b9bf12504d96163c634560685e105bdb32940ff54de707c}; (b) \code{G4_patched.lean} (SHA-256 \code{8ed66b1ba071f9b95d75e8c4570e9c6ed97ff1b66727f591fac65bd0e917c220}): Lean~4.37.1 \code{EXIT 0}, 8/8 public theorems (\code{thm7}, \code{thm8} zero-axiom); and (c) nested-Schur Theorem~\ref{thm:g4-k5} superadditivity core certified in \code{G5.thm6_pure_k5_nested_schur_superadditivity_universal} (first-run \code{EXIT 0}) and over $\R$ in \code{QNSReal/G5_Real.lean} (\code{d5_pure_k5_nested_schur_stam_real}).
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $1/d$ continuum emergence amplification $F_{d,k} = \frac{d}{d-1}\frac{d^k}{(d)_k} = 1 + \frac{c_1(k)}{d} + O(d^{-2})$.}
+\label{tab:g4-emergence}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Cumulant Mode $k$ & $c_1(k) = 1 + \binom{k}{2}$ & Exact $F_{k,k}$ & $F_{10,k}$ (approx.) & Planar Limit $d \to \infty$ \\
+\midrule
+$3$ & $4$ & $27/4 = 6.75$ & $1.54321$ & $1$ \\
+$4$ & $7$ & $128/9 \approx 14.222$ & $2.20459$ & $1$ \\
+$5$ & $11$ & $3125/96 \approx 32.552$ & $3.67431$ & $1$ \\
+$6$ & $16$ & $1944/25 = 77.76$ & $7.34862$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{ArizmendiPerales2018} O.~Arizmendi and D.~Perales, \emph{Cumulants for finite free convolution}, J.\ Combin.\ Theory Ser.\ A \textbf{155} (2018), 244--266.
+\bibitem{Ma2026MD1} N.~Ma, \emph{Exact $2\times 2$ Schur-matrix proof of the general non-symmetric degree-$4$ finite free Stam inequality, affine Hermite rigidity, degree-$4$ finite free EPI, and all-degree Costa concavity}, QNS Preprint M-D1 v3.0 (2026), DOI: \texttt{10.5281/zenodo.25554635}.
+\bibitem{Marcus2021} A.~W.~Marcus, \emph{Polynomial convolutions and (finite) free probability}, arXiv:2108.07054 (2021).
+\bibitem{ShlyakhtenkoTao2022} D.~Shlyakhtenko and T.~Tao, \emph{Fractional free convolution powers}, Indiana Univ.\ Math.\ J.\ \textbf{71} (2022), 2551--2594.
+\bibitem{Voiculescu1998} D.~Voiculescu, \emph{The analogues of entropy and of Fisher's information measure in free probability theory, V}, Invent.\ Math.\ \textbf{132} (1998), 189--227.
+\end{thebibliography}
+\end{document}

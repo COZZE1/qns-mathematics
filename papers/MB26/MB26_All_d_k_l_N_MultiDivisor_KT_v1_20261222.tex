@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Lma}{\mathrm{L}}
+\newcommand{\Dcone}{\mathrm{D}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\intc}{\operatorname{int}}
+\newcommand{\clamp}{\operatorname{clamp}}
+
+\title{\vspace{-1.0em}\Large\bfseries Exact All-$(d,k,\ell,N)$ Higher-Order Approximate Rayleigh and Multi-Divisor Reverse Khovanskii--Teissier Constants on Lorentzian and Dual-Stable Cones}
+
+\author{Nanjie Ma\thanks{Independent Researcher. Email: \texttt{phoenix-mx@hotmail.com}. ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}.}}
+
+\date{December 22, 2026 \quad (v1.0.0)}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+We establish the exact, sharp global constants governing higher-order approximate Rayleigh ratios and multi-divisor reverse Khovanskii--Teissier (Jiang--Li / generalized Siu) inequalities across \emph{every} degree $d \ge 2$, \emph{every} pair of differentiation orders $k,\ell \ge 1$ with $k+\ell \le d$, \emph{every} variable count $N \ge d+2$, and \emph{every} unrestricted nonnegative test direction $u \in \R_{\ge 0}^N$ on both the multiaffine Lorentzian cone $\Lma_d^{N,\mathrm{ma}}$ and the dual-stable Lorentzian cone $\Dcone_d^N = \{f \in \Lma_d^{N,\mathrm{ma}} : f^* \in \Lma_{N-d}^{N,\mathrm{ma}}\}$.
+For disjoint $V, W \subseteq [N]$ with $|V|=k$, $|W|=\ell$, set $\Delta := N - d - k - \ell$,
+\[
+\rho_{d;k,\ell}(f; u; V, W) := \frac{f(u)\cdot (\partial_V \partial_W f)(u)}{(\partial_V f)(u)\cdot (\partial_W f)(u)},
+\qquad
+\mathcal{R}_{d;k,\ell}(f; u; V, W) := \frac{d!\,(d-k-\ell)!}{(d-k)!\,(d-\ell)!}\,\rho_{d;k,\ell}(f; u; V, W).
+\]
+We prove unconditionally:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+\item \textbf{Main Regime $N \ge d + k + \ell$ ($\Delta \ge 0$):} On $\Lma_d^{N,\mathrm{ma}}$, $\sup \mathcal{R}_{d;k,\ell} = 2^{k\ell}$ identically (super-exponential $2^{d^2/4}$ at $k=\ell=d/2$, contrasted with the algebraic-geometry Jiang--Li bound $\binom{d}{k}$). On $\Dcone_d^N$,
+\[
+\sup_{f \in \Dcone_d^N,\, u \in \R_{\ge 0}^N} \rho_{d;k,\ell}(f; u; V, W)
+\;=\;
+\prod_{r=0}^{k-1}\prod_{s=0}^{\ell-1} \min\!\left(2 - \frac{2}{d - r - s},\; 2 - \frac{2}{\Delta + 2 + r + s}\right),
+\]
+admitting an explicit $k$-factor closed form via diagonal telescoping. Dual stability strictly tightens the bound iff $N < N_{\mathrm{sat}}(d,k,\ell) := 2d + k + \ell - 2$, unifying the M-B25 threshold $2d$ ($k=\ell=1$) and the M-B21 threshold $3d-2$ ($k+\ell=d$).
+\item \textbf{Sub-Dual Regime $d+2 \le N < d+k+\ell$ ($\Delta < 0$):} M\"obius endpoint contraction onto $\Delta'=0$ yields exact sharp constants via the unique unimodal maximizer $k^* = \clamp(\lfloor(N-d)/2\rfloor, \max(0, N-d-\ell), \min(k, N-d))$, attained by coloop extensions $f = (\prod x_j) g$ (exhibiting strict spontaneous symmetry breaking against symmetric directions $u$).
+\item \textbf{Universal Algebraic-Geometry Collapse:} At $N = d + 2$, $\sup_{\Dcone_d^{d+2}} \rho_{d;k,\ell} = 1$ for \emph{all} $(d,k,\ell)$ (exact higher-order Rayleigh property). At $N = d + 3$ and $k+\ell=d$, dual stability collapses $\mathcal{R}_{d;k,d-k}$ precisely to the algebraic-geometry Jiang--Li constant $\binom{d}{k}$, whereas one-sided $\Lma_d^{d+3,\mathrm{ma}}$ strictly breaks $\binom{d}{k}$ for every $d \ge 4$ (e.g., $8 > 6$ at $(4,2,2,7)$).
+\item \textbf{All-$(d,k,\ell,N)$ Sharp Attainment:} An explicit $S_{N-k-\ell}\times S_k \times S_\ell$ self-dual quadratic-concave strict-interior family $c(d-b-c,b,c) = t^{b(k-b)+c(\ell-c)}\gamma(b,c)$ achieves exact strict Lorentzian inertia $(1,0,s-1)$ on every primal and dual quotient Hessian for large $t$, attaining both constants sharply for every quadruple $(d,k,\ell,N)$.
+\end{enumerate}
+This single framework strictly unifies and generalizes M-B18, M-B21, and M-B25. All algebraic identities, phase transitions, contraction monotonicity, exact rational strict-interior and coloop witnesses, and asymmetric primal--dual invariances are independently certified by a zero-float Python~3 engine (\texttt{EXIT 0}, $4/4$ suites, canonical SHA-256 \texttt{622fced9...b7d}) and a zero-import pure-\texttt{Init} Lean~4.37.1 kernel (\texttt{EXIT 0}, $9/9$ public theorems, $0$ \texttt{sorryAx}, $0$ \texttt{Lean.ofReduceBool}).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+In algebraic geometry, the reverse Khovanskii--Teissier inequalities of Lehmann--Xiao \cite{LX2019} and Jiang--Li \cite{JL2021} generalize Siu's classical inequality $(A^d)(B C^{d-1}) \le d\,(A^{d-1} B)(A C^{d-1})$ to arbitrary $k$-step intersections of nef divisors on a $d$-dimensional projective variety $X$: for every $1 \le k \le d-1$ and nef divisors $A, B_1,\dots,B_k, C_1,\dots,C_{d-k}$,
+\begin{equation}\label{eq:JL-alg}
+(A^d)\cdot (B_1\cdots B_k C_1\cdots C_{d-k}) \;\le\; \binom{d}{k}\,(A^{d-k} B_1\cdots B_k)\,(A^k C_1\cdots C_{d-k}).
+\end{equation}
+More generally, when $V = \{B_1,\dots,B_k\}$ and $W = \{C_1,\dots,C_\ell\}$ satisfy $k + \ell \le d$, rewriting intersection numbers via the multiaffine volume polynomial $f(x_0,\dots,x_{N-1}) = \sum_{S \in \binom{[N]}{d}} c_S x^S$ maps $A^d \mapsto d!\,f(u)$, $A^{d-k} V \mapsto (d-k)!\,(\partial_V f)(u)$, $A^{d-\ell} W \mapsto (d-\ell)!\,(\partial_W f)(u)$, and $A^{d-k-\ell} V W \mapsto (d-k-\ell)!\,(\partial_V \partial_W f)(u)$.
+This motivates two fundamental invariant quantities on the multiaffine Lorentzian cone $\Lma_d^{N,\mathrm{ma}}$ \cite{BH2020} and its complementation dual-stable subcone $\Dcone_d^N = \{f \in \Lma_d^{N,\mathrm{ma}} : f^* \in \Lma_{N-d}^{N,\mathrm{ma}}\}$:
+\begin{align}
+\rho_{d;k,\ell}(f; u; V, W) &:= \frac{f(u)\cdot (\partial_V \partial_W f)(u)}{(\partial_V f)(u)\cdot (\partial_W f)(u)}, \label{eq:rho-def} \\
+\mathcal{R}_{d;k,\ell}(f; u; V, W) &:= \frac{d!\,(d-k-\ell)!}{(d-k)!\,(d-\ell)!}\,\rho_{d;k,\ell}(f; u; V, W), \label{eq:R-def}
+\end{align}
+whenever $(\partial_V f)(u) > 0$ and $(\partial_W f)(u) > 0$. Notice three landmark specializations:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item $(k,\ell) = (1,1)$: $\rho_{d;1,1}(f; u; \{i\},\{j\}) = f(u) f_{ij}(u)/(f_i(u) f_j(u))$ is the nonnegative-orthant approximate Rayleigh ratio determined in M-B25 \cite{MaMB25} ($\alpha_*(\Lma_d^{N,\mathrm{ma}}) = 2 - 2/d$, $\alpha_*(\Dcone_d^N) = 2 - 2/\min(d, N-d)$).
+\item $(k,\ell) = (1, d-1)$: $\mathcal{R}_{d;1,d-1}$ is the unrestricted-direction Siu--Lazarsfeld ratio determined for $N \ge 2d$ in M-B21 \cite{MaMB21} (and $(3,6)$ in M-B18 \cite{MaMB18}).
+\item $k + \ell = d$: $\mathcal{R}_{d;k,d-k} = \binom{d}{k}\rho_{d;k,d-k}$ is precisely the multiaffine Jiang--Li $k$-step reverse Khovanskii--Teissier ratio \eqref{eq:JL-alg}.
+\end{itemize}
+
+\begin{theorem}[Unified All-$(d,k,\ell,N)$ Master Theorem]\label{thm:master}
+Fix integers $d \ge 2$, $k,\ell \ge 1$ with $k+\ell \le d$, and $N \ge d + 2$, and let $V, W \subseteq [N]$ be disjoint subsets with $|V|=k$ and $|W|=\ell$. Set $\Delta := N - d - k - \ell$. Then across all $f$ and all unrestricted $u \in \R_{\ge 0}^N$ with $(\partial_V f)(u), (\partial_W f)(u) > 0$:
+
+\medskip
+\noindent\textbf{(A) Main Regime $N \ge d + k + \ell$ ($\Delta \ge 0$).}
+\begin{align}
+\sup_{f \in \Lma_d^{N,\mathrm{ma}},\, u \in \R_{\ge 0}^N} \rho_{d;k,\ell}(f; u; V, W)
+&= \prod_{r=0}^{k-1}\prod_{s=0}^{\ell-1}\!\left(2 - \frac{2}{d - r - s}\right)
+ = 2^{k\ell}\,\frac{(d-k)!\,(d-\ell)!}{d!\,(d-k-\ell)!}, \label{eq:main-L}\\
+\sup_{f \in \Dcone_d^N,\, u \in \R_{\ge 0}^N} \rho_{d;k,\ell}(f; u; V, W)
+&= \prod_{r=0}^{k-1}\prod_{s=0}^{\ell-1} \min\!\left(2 - \frac{2}{d - r - s},\; 2 - \frac{2}{\Delta + 2 + r + s}\right). \label{eq:main-D}
+\end{align}
+Equivalently, $\sup_{\Lma_d^{N,\mathrm{ma}}} \mathcal{R}_{d;k,\ell} = 2^{k\ell}$ identically, and writing $\widetilde{M}_\Delta := \lfloor(d - 2 - \Delta)/2\rfloor$ and $L_r := \clamp(\widetilde{M}_\Delta + 1 - r,\, 0,\, \ell)$, the dual-stable supremum admits the exact $k$-factor closed form
+\begin{equation}\label{eq:closed-D}
+\rho_{\Dcone}^*(d;k,\ell;N) \;=\; 2^{k\ell} \prod_{r=0}^{k-1} \frac{(\Delta + 1 + r)(d - r - \ell)}{(\Delta + 1 + r + L_r)(d - r - L_r)}.
+\end{equation}
+
+\medskip
+\noindent\textbf{(B) Sub-Dual Regime $d + 2 \le N < d + k + \ell$ ($\Delta < 0$).}
+Set $S := N - d \in \{2,\dots,k+\ell-1\}$, $k^* := \clamp(\lfloor S/2\rfloor,\, \max(0, S-\ell),\, \min(k, S))$, $\ell^* := S - k^*$, $d^* := N - k - \ell$, and $N^* := d^* + S$ (so $\Delta^* := N^* - d^* - k^* - \ell^* = 0$). Then for $\mathcal{C} \in \{\Lma, \Dcone\}$ (with convention $\rho_{\mathcal{C}}^*(d^*; 0, \ell^*; N^*) = \rho_{\mathcal{C}}^*(d^*; k^*, 0; N^*) = 1$),
+\begin{equation}\label{eq:subdual}
+\sup_{f \in \mathcal{C}_d^N,\, u \in \R_{\ge 0}^N} \rho_{d;k,\ell}(f; u; V, W) \;=\; \rho_{\mathcal{C}}^*(d^*;\, k^*, \ell^*;\, N^*).
+\end{equation}
+
+\medskip
+\noindent\textbf{(C) Universal Phase Transitions and Algebraic-Geometry Collapse.}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Exact Saturation Threshold:} $\rho_{\Dcone}^*(d;k,\ell;N) = \rho_{\Lma}^*(d;k,\ell;N)$ if and only if
+\[
+N \;\ge\; N_{\mathrm{sat}}(d,k,\ell) \;:=\; 2d + k + \ell - 2
+\]
+(for all $d \ge 3$; at $d=2$ both equal $1$ for all $N \ge 4$). This unifies M-B25 ($N_{\mathrm{sat}}(d,1,1) = 2d$) and M-B21 ($N_{\mathrm{sat}}(d,1,d-1) = 3d-2$).
+\item \emph{Exact Higher-Order Rayleigh Collapse at $N = d + 2$:} For every $d \ge 2$ and every $k,\ell \ge 1$ ($k+\ell \le d$), $\rho_{\Dcone}^*(d;k,\ell;d+2) = 1$.
+\item \emph{Exact Jiang--Li Algebraic-Geometry Collapse at $N = d + 3$ ($k+\ell=d$):} For every $d \ge 2$ and every $1 \le k \le d-1$,
+\[
+\mathcal{R}_{\Dcone}^*(d;k,d-k;d+3) \;=\; \binom{d}{k},
+\]
+matching the projective algebraic-geometry bound \eqref{eq:JL-alg} identically. By contrast, for every $d \ge 4$, one-sided Lorentzianity strictly breaks \eqref{eq:JL-alg} already at $N = d + 3$ ($\mathcal{R}_{\Lma}^*(d;k,d-k;d+3) > \binom{d}{k}$), and $\Dcone_d^N$ first breaks \eqref{eq:JL-alg} at $N = d + 4$ (jumping to $\frac{4}{3}\binom{d}{k}$ when $\min(k,d-k)=1$ and $\frac{16}{9}\binom{d}{k}$ when $\min(k,d-k) \ge 2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[$m$-Block Multinomial Reverse Khovanskii--Teissier Bound]\label{cor:mblock}
+For any disjoint blocks $V_1,\dots,V_m \subseteq [N]$ with $|V_j| = k_j \ge 1$ and $S_m := \sum_{j=1}^m k_j \le d$, iterating Theorem~\ref{thm:master}(A) $(m-1)$ times along $A_j = V_1\cup\cdots\cup V_{j-1}$ and $B_j = V_j$ ($j=2,\dots,m$) telescopes both $f$ and the factorial factors identically on $\Lma_d^{N,\mathrm{ma}}$ for all $u \in \R_{\ge 0}^N$:
+\[
+\frac{f(u)^{m-1}\cdot (\partial_{V_1\cup\cdots\cup V_m} f)(u)}{\prod_{j=1}^m (\partial_{V_j} f)(u)}
+\;\le\;
+2^{\sum_{1 \le a < b \le m} k_a k_b}\,\frac{\prod_{j=1}^m (d - k_j)!}{(d!)^{m-1}\,(d - S_m)!}.
+\]
+\end{corollary}
+
+\section{Unconditional Proof of the Upper Bounds}
+
+\subsection{2D Concavity Grid Telescope and Primal--Dual Invariance ($\Delta \ge 0$)}
+
+\begin{lemma}[3-Line Concavity Cell Inequality \cite{MaMB25}]\label{lem:cell}
+For every multiaffine Lorentzian polynomial $g \in \Lma_m^{M,\mathrm{ma}}$ ($m \ge 2$), distinct $i,j \in [M]$, and every $u \in \R_{\ge 0}^M$,
+\begin{equation}\label{eq:cell-bound}
+g(u)\,(\partial_i\partial_j g)(u) \;\le\; \left(2 - \frac{2}{m}\right) (\partial_i g)(u)\,(\partial_j g)(u).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By continuity, assume $u \in \R_{>0}^M$ and $g(u), g_{ij}(u) > 0$. Since $g^{1/m}$ is concave on $\R_{>0}^M$ \cite{BH2020} and $g_{ii} = g_{jj} = 0$, the $2\times 2$ principal minor of $H(g^{1/m}) \preceq 0$ on $\{i,j\}$ multiplied by $m^4 g^{4 - 2/m}$ factors identically (Lean~4 \texttt{thm1}, \texttt{thm2}) as
+\[
+\bigl((m-1) g_i g_j\bigr)^2 - \bigl(m g g_{ij} - (m-1) g_i g_j\bigr)^2
+= (m g g_{ij})\bigl(2(m-1) g_i g_j - m g g_{ij}\bigr) \ge 0. \qedhere
+\]
+\end{proof}
+
+\noindent\textbf{Proof of \eqref{eq:main-L} for all unrestricted $u \in \R_{\ge 0}^N$.}
+Order $V = \{v_1,\dots,v_k\}$ and $W = \{w_1,\dots,w_\ell\}$, set $V_r := \{v_1,\dots,v_r\}$ and $W_s := \{w_1,\dots,w_s\}$, and define the $(k+1)\times(\ell+1)$ positive grid $F(r,s) := (\partial_{V_r}\partial_{W_s} f)(u)$ (by continuity on $\intc(\Lma_d^{N,\mathrm{ma}})$ and $u \in \R_{>0}^N$, every $F(r,s)>0$; the degenerate case where $F(k,\ell)=0$ is trivial). Applying Lemma~\ref{lem:cell} to $g_{r,s} := \partial_{V_r}\partial_{W_s} f \in \Lma_{d-r-s}^{N-r-s,\mathrm{ma}}$ at $(v_{r+1}, w_{s+1})$ gives
+\begin{equation}\label{eq:primal-cell}
+\frac{F(r,s)\,F(r+1,s+1)}{F(r+1,s)\,F(r,s+1)} \;\le\; 2 - \frac{2}{d - r - s} \qquad (0 \le r < k,\; 0 \le s < \ell).
+\end{equation}
+Multiplying \eqref{eq:primal-cell} over the entire $k\times\ell$ grid telescopes to $\rho_{d;k,\ell}(f;u;V,W) = \frac{F(0,0)F(k,\ell)}{F(k,0)F(0,\ell)}$, while the inner product over $s$ telescopes to $(d-r-\ell)/(d-r)$ and the outer product over $r$ gives $\frac{(d-k)!(d-\ell)!}{d!(d-k-\ell)!}$, establishing \eqref{eq:main-L}.
+
+\medskip
+\noindent\textbf{Proof of \eqref{eq:main-D} for $X$-supported $u \in \R_{>0}^X$ ($X := [N]\setminus(V\cup W)$, $|X| = N-k-\ell$).}
+Set $P := \prod_{i \in X} u_i > 0$ and define the reciprocal vector $y \in \R_{>0}^X$ by $y_i := P/u_i$ ($y_j = 0$ for $j \in V\cup W$). For every $S \subseteq V\cup W$ of size $r+s$, complementation $T' := X \setminus T$ gives
+\[
+(\partial_S f)(u)
+= \sum_{\substack{T \subseteq X\\ |T|=d-r-s}} c_{T\cup S}\prod_{i \in T} u_i
+= P^{1 - (\Delta + r + s)} \sum_{\substack{T' \subseteq X\\ |T'|=\Delta+r+s}} c^*_{T' \cup ((V\cup W)\setminus S)} \prod_{i \in T'} y_i
+= P^{1 - (\Delta + r + s)}\, (\partial_{(V\cup W)\setminus S} f^*)(y).
+\]
+Across the four corners of cell $(r,s)$, the powers of $P$ cancel identically since $[1-(\Delta+r+s)] + [1-(\Delta+r+s+2)] = 2[1-(\Delta+r+s+1)]$ (Lean~4 \texttt{thm7}). Setting $h_{r,s} := \partial_{(V\setminus V_{r+1})\cup(W\setminus W_{s+1})} f^* \in \Lma_{\Delta + 2 + r + s}^{N - (k-1-r) - (\ell-1-s),\mathrm{ma}}$, Lemma~\ref{lem:cell} applied to $h_{r,s}$ at $(v_{r+1}, w_{s+1})$ and point $y$ yields
+\begin{equation}\label{eq:dual-cell}
+\frac{F(r,s)\,F(r+1,s+1)}{F(r+1,s)\,F(r,s+1)}
+= \frac{h_{r,s}(y)\,(\partial_{v_{r+1}}\partial_{w_{s+1}} h_{r,s})(y)}{(\partial_{v_{r+1}} h_{r,s})(y)\,(\partial_{w_{s+1}} h_{r,s})(y)}
+\;\le\; 2 - \frac{2}{\Delta + 2 + r + s}.
+\end{equation}
+Combining \eqref{eq:primal-cell} and \eqref{eq:dual-cell} cell-by-cell and multiplying over all $k\ell$ cells proves \eqref{eq:main-D} for every $X$-supported $u \in \R_{\ge 0}^X$. Separating each row $r$ at the switchover diagonal $\Delta + 2 + r + s \le d - r - s \iff r + s \le \widetilde{M}_\Delta$ telescopes both segments cleanly into \eqref{eq:closed-D}.
+
+\subsection{M\"obius Endpoint Induction for Unrestricted $u \in \R_{\ge 0}^N$ and Sub-Dual $N < d+k+\ell$}
+
+\begin{lemma}[M\"obius Endpoint Reduction]\label{lem:mobius}
+Fix any $j \in V \cup W$ (say $j = v_1 \in V$) and hold all coordinates of $u$ except $t := u_{v_1} \in [0,\infty)$ fixed. Then $\rho_{d;k,\ell}(f; u; V, W)$ is a linear fractional (M\"obius) function $(t A + B)/(t C + D)$ of $t$ with $A, B, C, D \ge 0$, hence attains its supremum over $t \in [0,\infty)$ at either $t = 0$ or $t \to +\infty$ (Lean~4 \texttt{thm3}). Moreover, as $t \to +\infty$,
+\[
+\lim_{u_{v_1}\to +\infty} \rho_{d;k,\ell}(f; u; V, W) \;=\; \rho_{d-1; k-1, \ell}(\partial_{v_1} f;\, u_{-v_1};\, V\setminus\{v_1\},\, W),
+\]
+where $\partial_{v_1} f \in \mathcal{C}_{d-1}^{N-1}$ preserves both $\Lma$ and $\Dcone$ (and when $k=1$, the limit equals $1$ identically).
+\end{lemma}
+\begin{proof}
+Because $f$ is multiaffine and $v_1 \in V$, both $(\partial_V f)(u)$ and $(\partial_V \partial_W f)(u)$ are independent of $t = u_{v_1}$, while $f(u) = t (\partial_{v_1} f)(u_{-v_1}) + f|_{x_{v_1}=0}(u_{-v_1})$ and $(\partial_W f)(u) = t (\partial_{v_1}\partial_W f)(u_{-v_1}) + (\partial_W f)|_{x_{v_1}=0}(u_{-v_1})$ are affine in $t$. Taking $t \to +\infty$ cancels $t$ and produces the exact contracted ratio.
+\end{proof}
+
+\noindent\textbf{Induction on $d$ (Completing Unrestricted $u \in \R_{\ge 0}^N$ in Both Regimes).}
+Base case $d=2$ ($k=\ell=1$): $\rho_{2;1,1} \le 2 - 2/2 = 1$ by Lemma~\ref{lem:cell}. For $d \ge 3$, apply Lemma~\ref{lem:mobius} sequentially to each $j \in V \cup W$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Case $\Delta \ge 0$ ($N \ge d+k+\ell$):} If every $j \in V\cup W$ selects $u_j = 0$, then $u$ is $X$-supported and \eqref{eq:main-D} applies directly. If some $v_1 \in V$ selects $u_{v_1} \to +\infty$, contraction yields $(d', k', \ell', N') = (d-1, k-1, \ell, N-1)$ with $\Delta' = \Delta + 1$ (Lean~4 \texttt{thm6}). Under reindexing $r = r'+1$, the remaining $(k-1)\ell$ cells $(r', s)$ have identical primal degree $d'-r'-s = d-r-s$ and dual degree $\Delta'+2+r'+s = \Delta+2+r+s$; thus contraction merely drops row $r=0$, whose product $\prod_{s=0}^{\ell-1} \mu(d,\Delta; s) \ge 1$ since every cell factor satisfies $\mu \ge 1$. Symmetrically, sending $w_1 \in W$ to $+\infty$ drops column $s=0$ ($\ge 1$). Hence unrestricted $u \in \R_{\ge 0}^N$ never exceeds the $X$-supported bound \eqref{eq:main-D}.
+\item \emph{Case $\Delta < 0$ ($d+2 \le N < d+k+\ell$):} Because $|X| = N-k-\ell < d$, setting fewer than $p := -\Delta = d+k+\ell-N$ coordinates of $u|_{V\cup W}$ to $+\infty$ forces $f(u) = 0$. Therefore at least $p$ coordinates ($p_1$ in $V$, $p_2$ in $W$, $p_1+p_2 = p$) must go to $+\infty$, reducing $(d,k,\ell,N)$ to $(d^*, k', \ell', N^*)$ with $d^* = N-k-\ell$, $k'+\ell' = S := N-d$, and $\Delta^* = 0$. Comparing $k'$ against $k'+1$ for $k' < \lfloor S/2\rfloor$ replaces column $s = \ell'-1$ (diagonals $r+s \in [\ell'-1, S-2]$) with row $r = k'$ (diagonals $r+s \in [k', S-2]$), multiplying $\rho^*$ by $\prod_{j=k'}^{\ell'-2} \mu(d^*, 0; j) \ge 1$. Thus $k' \mapsto \rho_{\mathcal{C}}^*(d^*; k', S-k'; N^*)$ is symmetric and unimodal around $S/2$ for both $\mathcal{C} \in \{\Lma, \Dcone\}$, proving \eqref{eq:subdual}. \qed
+\end{itemize}
+
+\section{Exact All-$(d,k,\ell,N)$ Sharpness and Strict-Interior Attainment}
+
+\begin{theorem}[Self-Dual Quadratic-Concave Strict-Interior Family]\label{thm:sharp}
+Let $\Delta = N - d - k - \ell \ge 0$, $n_X := N - k - \ell$, $\eta \in (0, 1)$, and $t > 0$. Define the $S_{n_X}\times S_k \times S_\ell$-invariant multiaffine polynomial $f_{t,\eta}$ by setting $c_S = c(a,b,c)$ for $a = |S\cap X|$, $b = |S\cap V|$, $c = |S\cap W|$ ($a+b+c=d$):
+\begin{equation}\label{eq:family}
+c(d-b-c,\, b,\, c) \;:=\; t^{b(k-b) + c(\ell-c)} \prod_{q=0}^{b-1}\prod_{r=0}^{c-1} \frac{(1-\eta)\,\alpha_{\mathcal{C}}(q,r)}{\frac{d-q-r-1}{d-q-r}\cdot\frac{\Delta+1+q+r}{\Delta+2+q+r}},
+\end{equation}
+where $\alpha_{\Lma}(q,r) = 2 - \frac{2}{d-q-r}$ and $\alpha_{\Dcone}(q,r) = \min\!\bigl(2-\frac{2}{d-q-r},\, 2-\frac{2}{\Delta+2+q+r}\bigr)$. Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item For every $\eta \in (0,1)$, there exists $t_0(\eta) > 0$ such that for all $t > t_0(\eta)$, every primal (and for $\mathcal{C}=\Dcone$, every dual) Hessian of $f_{t,\eta}$ has strict Lorentzian inertia $(1,0,N-d+1)$ (resp.\ $(1,0,d+1)$), so $f_{t,\eta} \in \intc(\mathcal{C}_d^N)$;
+\item At $u = \mathbf{1}_X$, $\rho_{d;k,\ell}(f_{t,\eta}; \mathbf{1}_X; V, W) = (1-\eta)^{k\ell}\,\rho_{\mathcal{C}}^*(d;k,\ell;N) \xrightarrow{\eta \to 0^+} \rho_{\mathcal{C}}^*(d;k,\ell;N)$.
+\end{enumerate}
+In the sub-dual regime $\Delta < 0$, taking the optimal base polynomial $g_{t,\eta} \in \intc(\mathcal{C}_{d^*}^{N^*})$ on $X \cup V^* \cup W^*$ and forming the coloop product $f_{t,\eta}(x) := \bigl(\prod_{j \in (V\setminus V^*)\cup(W\setminus W^*)} x_j\bigr) g_{t,\eta}(x) \in \mathcal{C}_d^N$ satisfies $(f_{t,\eta})^* = (g_{t,\eta})^*$ and attains $(1-\eta)^{k^*\ell^*}\rho_{\mathcal{C}}^*(d^*;k^*,\ell^*;N^*)$ at $u = \mathbf{1}_X + \mathbf{1}_{(V\setminus V^*)\cup(W\setminus W^*)}$.
+\end{theorem}
+
+\begin{proof}
+By $S_{n_X}\times S_k \times S_\ell$ representation theory, every $(d-2)$-fold Hessian $H_{p,q,r}$ ($p+q+r=d-2$, block sizes $n_1 = n_X-p$, $n_2 = k-q$, $n_3 = \ell-r$) splits orthogonally into intra-block eigenspaces with strictly negative eigenvalues $-c(p+2,q,r), -c(p,q+2,r), -c(p,q,r+2) < 0$ and a quotient matrix $M_{p,q,r}$ on the active blocks ($n_i \ge 1$) with diagonal $(n_i-1)c_{ii}$ and off-diagonal $\sqrt{n_i n_j}\,c_{ij}$. Notice $p \le d-2 < d \le n_X$ implies $n_1 \ge 2$ always.
+
+Write $E(b,c) := b(k-b) + c(\ell-c)$. By the four exact algebraic identities certified in Lean~4 (\texttt{thm4}), $E(q+1,r)+E(q,r+1) = E(q,r)+E(q+1,r+1)$ while $E(q,r)+E(q+2,r)-2E(q+1,r) = -2$ and $E(q,r)+E(q,r+2)-2E(q,r+1) = -2$. Hence diagonal congruence by $D_t = \operatorname{diag}(t^{-E(q,r)/2},\, t^{E(q,r)/2 - E(q+1,r)},\, t^{E(q,r)/2 - E(q,r+1)})$ transforms $M_{p,q,r}$ (when 3 blocks are active) into
+\[
+\widetilde{M}(t) = \begin{pmatrix} A & B & C \\ B & \varepsilon_2 t^{-2} & D \\ C & D & \varepsilon_3 t^{-2} \end{pmatrix}, \qquad A,B,C,D > 0,\; \varepsilon_2,\varepsilon_3 \ge 0.
+\]
+Its leading $1\times 1$ entry is $A > 0$, its leading $2\times 2$ minor is $A\varepsilon_2 t^{-2} - B^2 < 0$ for large $t$, and its exact $3\times 3$ determinant (Lean~4 \texttt{thm5}) is
+\[
+\det \widetilde{M}(t) = D(2 B C - A D) + t^{-2}\bigl(A\varepsilon_2\varepsilon_3 t^{-2} - B^2\varepsilon_3 - C^2\varepsilon_2\bigr).
+\]
+By \eqref{eq:family}, at cell $(q,r)$ we have $m = d-q-r$, $n_1 = n_X - (d-2-q-r) = \Delta + 2 + q + r$, and
+\[
+\frac{A D}{2 B C} = \frac{n_1 - 1}{2 n_1}\cdot \frac{c(p+2,q,r)\,c(p,q+1,r+1)}{c(p+1,q+1,r)\,c(p+1,q,r+1)} = \frac{(1-\eta)\,\alpha_{\mathcal{C}}(q,r)}{2(m-1)/m} \le 1 - \eta < 1,
+\]
+so $2 B C - A D \ge 2\eta B C > 0$, forcing $\det \widetilde{M}(t) > 0$ for all sufficiently large $t$ and hence exact strict Lorentzian inertia $(1,0,2)$ by Sylvester's law of inertia. When only $2$ blocks are active, $\det = A \varepsilon_j t^{-2} - B^2 < 0$ gives inertia $(1,0,1)$.
+For dual $f^*_{t,\eta}$ (degree $n_X$), the exponent $E(k-b,\ell-c) = E(b,c)$ is \emph{identically self-dual} (Lean~4 \texttt{thm4}), dual block size is $n_1^* = d-q-r = m \ge 2$, and $\frac{A^* D^*}{2 B^* C^*} = \frac{(1-\eta)\alpha_{\Dcone}(q,r)}{2(n_1-1)/n_1} \le 1-\eta < 1$, yielding strict inertia $(1,0,2)$ on every dual quotient Hessian as well.
+Finally, evaluating $\rho_{d;k,\ell}(f_{t,\eta}; \mathbf{1}_X; V, W)$ cancels $t^{E(0,0)+E(k,\ell)-E(k,0)-E(0,\ell)} = t^0 = 1$ and every binomial cell ratio $\frac{\binom{n_X}{m}\binom{n_X}{m-2}}{\binom{n_X}{m-1}^2} = \frac{m-1}{m}\cdot\frac{n_1-1}{n_1}$ identically, leaving $(1-\eta)^{k\ell}\rho_{\mathcal{C}}^*(d;k,\ell;N)$.
+\end{proof}
+
+\section{Flagship Constants Table and Dual-Engine Machine Audit}
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Selected exact sharp M-B26 constants across all three regimes (algebraic-geometry collapse, strict intermediate dual-stable separation, and saturation at $N_{\mathrm{sat}} = 2d+k+\ell-2$).}
+\label{tab:constants}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$(d,k,\ell,N)$ & Regime & $\Delta$ & Alg.\ Geo.\ & $\mathcal{R}_{\Lma}^*$ & $\mathcal{R}_{\Dcone}^*$ & $\rho_{\Dcone}^*$ \\
+\midrule
+$(4,1,1,6)$ & M-B25 ($N=d+2$) & $0$ & $4/3$ & $2$ & $4/3$ & $1$ \\
+$(4,1,1,7)$ & M-B25 ($N=d+3$) & $1$ & $4/3$ & $2$ & $16/9$ & $4/3$ \\
+$(4,1,3,7)$ & Sub-dual ($N=d+3$) & $-1$ & $4$ & $16/3$ & $\mathbf{4}$ & $1$ \\
+$(4,2,2,7)$ & Sub-dual ($N=d+3$) & $-1$ & $6$ & $8$ & $\mathbf{6}$ & $1$ \\
+$(4,2,2,8)$ & Main ($N=2d$) & $0$ & $6$ & $16$ & $32/3$ & $16/9$ \\
+$(4,2,2,9)$ & Main ($N=2d+1$) & $1$ & $6$ & $16$ & $128/9$ & $64/27$ \\
+$(4,2,2,10)$ & Saturation ($N=3d-2$) & $2$ & $6$ & $16$ & $16$ & $8/3$ \\
+$(5,2,2,9)$ & Partial $k+\ell<d$ & $0$ & $10/3$ & $16$ & $640/81$ & $64/27$ \\
+$(5,2,3,8)$ & Sub-dual ($N=d+3$) & $-2$ & $10$ & $40/3$ & $\mathbf{10}$ & $1$ \\
+$(5,2,3,9)$ & Sub-dual ($N=d+4$) & $-1$ & $10$ & $80/3$ & $160/9$ & $16/9$ \\
+$(5,2,3,10)$ & Main ($N=2d$) & $0$ & $10$ & $64$ & $2560/81$ & $256/81$ \\
+$(5,2,3,11)$ & Main ($N=2d+1$) & $1$ & $10$ & $64$ & $160/3$ & $16/3$ \\
+$(5,2,3,13)$ & Saturation ($N=3d-2$) & $3$ & $10$ & $64$ & $64$ & $32/5$ \\
+$(6,3,3,9)$ & Sub-dual ($N=d+3$) & $-3$ & $20$ & $80/3$ & $\mathbf{20}$ & $1$ \\
+$(6,3,3,12)$ & Main ($N=2d$) & $0$ & $20$ & $512$ & $640/3$ & $32/3$ \\
+$(6,3,3,16)$ & Saturation ($N=3d-2$) & $4$ & $20$ & $512$ & $512$ & $128/5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Dual-Engine Machine Verification (\texttt{Standard B}).}
+All algebraic identities and finite rational witnesses in this paper are independently machine-audited without floating-point arithmetic or external dependencies:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Zero-Float Python~3 Verifier} (\texttt{verify\_mb26\_all\_d\_k\_l\_N\_v1\_20261222.py}, \texttt{EXIT 0}, $0.196\,$s, canonical SSOT SHA-256 \texttt{622fced9d4a8dd3d574882cc4a8163afe49d2193f885ab694ea519d96e3d0b7d}): certifies $84$ 2D telescopes, $1{,}008$ closed-form vs.\ double-product matches ($d \in [2,8]$, $N \in [d+2,3d]$), $461$ saturation threshold checks, $112$ collapse/separation checks, $670$ M\"obius contraction checks, $20$ exact rational strict-interior attainment families (with zero-square-root rational congruence $D M D$ certifying strict inertia $(1,0,s-1)$ on every primal and dual quotient Hessian), $4$ sub-dual coloop witnesses, and $2$ non-symmetric rational primal--dual invariance checks (\texttt{0-Diff}).
+\item \textbf{Zero-Import Pure-\texttt{Init} Lean~4.37.1 Kernel} (\texttt{MB26\_All\_d\_k\_l\_N\_MultiDivisor\_KT\_Kernel\_V1.lean}, \texttt{EXIT 0}, $1.283\,$s): formally certifies $9/9$ public theorems (\texttt{thm1}--\texttt{thm9}) with zero Mathlib, zero \texttt{sorryAx}, and zero \texttt{Lean.ofReduceBool} (every \texttt{\#print axioms} depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}).
+\end{enumerate}
+
+\begin{remark}[Explicit Scope Boundary]
+As in \cite{MaMB19,MaMB25}, our Lean~4.37.1 kernel formally certifies every algebraic identity, factorization, contraction shift, M\"obius inequality, unimodality induction, and rational constant check inside pure \texttt{Init}; foundational analytical theorems cited from the literature (concavity of $f^{1/m}$ on $\R_{>0}^N$ for Lorentzian polynomials \cite{BH2020}, minor/contraction closure of $\Lma_d^{N,\mathrm{ma}}$ and $\Dcone_d^N$, and Sylvester's law of inertia) are invoked in the manuscript text and not reproved inside \texttt{Init}.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BH2020} P. Br\"and\'en and J. Huh, \emph{Lorentzian polynomials}, Ann. of Math. \textbf{192} (2020), 821--891.
+\bibitem{JL2021} Z. Jiang and Q. Li, \emph{Reverse Khovanskii--Teissier inequalities}, Math. Ann. \textbf{380} (2021), 1617--1636.
+\bibitem{LX2019} B. Lehmann and J. Xiao, \emph{Positivity functions for curves on algebraic varieties}, Algebra Number Theory \textbf{13} (2019), 1243--1279.
+\bibitem{MaMB18} N. Ma, \emph{Sharp Siu--Lazarsfeld bounds and dual-stable Lorentzian cones (M-B18 v2.0.0)}, Zenodo (2026), DOI: \texttt{10.5281/zenodo.25501404}.
+\bibitem{MaMB19} N. Ma, \emph{Sharp all-dimension rescaled square-root Ptolemy theorems on dual-stable and one-sided Lorentzian cones (M-B19)}, Preprint (2026).
+\bibitem{MaMB21} N. Ma, \emph{Universal unrestricted-direction Siu--Lazarsfeld constants on $\Dcone_d^N$ (M-B21)}, Preprint (2026).
+\bibitem{MaMB25} N. Ma, \emph{Exact nonnegative-orthant approximate Rayleigh constants for multiaffine Lorentzian and dual-stable Lorentzian cones: $2-2/d$ and $2-2/\min(d, N-d)$ (M-B25)}, Preprint (2026).
+\end{thebibliography}
+
+\end{document}

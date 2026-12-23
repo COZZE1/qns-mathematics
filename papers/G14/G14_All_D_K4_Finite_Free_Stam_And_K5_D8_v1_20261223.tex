@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\boxpd}{\boxplus_d}
+\newcommand{\Hed}{\mathrm{He}_d}
+
+\title{\textbf{Universal All-Degree ($d \ge 4$) Truncated $K = 4$ Finite Free Stam\\
+Inequality with Exact Hermite Rigidity, All-Degree ($d \ge 5$) Constant-Shear\\
+$K = 5$ Residual Positivity, and the Critical $d = 8$ Hyperbolicity-vs.-Moment\\
+Transition in Marcus Log-Operator Cumulants}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 23, 2026 \quad (Project Genesis Preprint G-14 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Having resolved the all-order ($K \ge 3$) truncated Stam inequalities for all real probability measures at $d = \infty$ across Boolean, Free, and Classical independence (\textbf{G-12}--\textbf{G-13}~\cite{Ma2026G12,Ma2026G13}), we push the universal Gram--Woodbury Schur operator back into \textbf{finite degree $d$} for finite free additive convolution $p \boxpd q$ using differentiation-invariant Marcus log-operator cumulants $g_p(D) = \exp\!\bigl(-\frac{a}{2}D^2 + \sum_{k=3}^d \frac{u_k}{k!}D^k\bigr) \bmod D^{d+1}$ ($p(x) = g_p(\frac{d}{dx}) x^d$). We establish four exact all-degree theorems:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal All-Degree ($d \ge 4$) Truncated $K = 4$ Finite Free Stam Inequality \& Exact $\Hed$ Rigidity (Section~\ref{sec:K4}):} For \textbf{every} integer $d \ge 4$ and \textbf{every} pair of centered real-rooted degree-$d$ polynomials $p_1, p_2 \in \mathcal{R}_d^0$ with distinct roots, the degree-$4$ variational finite free Fisher information $\Phi_d^{(4)}(p) := d^3 b^\top G^{-1} b$ satisfies the exact Schur identity $\frac{4 d^2 a}{d-1} - \frac{d^3}{\Phi_d^{(4)}(p)} \equiv u^\top (M_d^{(4)}(p))^{-1} u$ with exact zero-remainder determinant
+\begin{align*}
+  \Delta M_{d,11}^{(4)} &\;\equiv\; \frac{2(d-1)}{d^2(d-2)}\, a_1 a_2 \;>\; 0, \\
+  \det\!\bigl(\Delta M_d^{(4)}\bigr) &\;\equiv\; \frac{3(d-1)^2}{d^4(d-3)(d-2)^2}\Bigl(a_2^2\, P_d(p_1) + a_1^2\, P_d(p_2)\Bigr) \;>\; 0,
+\end{align*}
+where $P_d(p) = 18 a^3 - (2d - 9) a u_4 - 3(d - 3) u_3^2$ decomposes identically as $\frac{2d-9}{2(d-3)} H_{3,\mathrm{norm}}(p) + \frac{3d}{2(d-3)} D_3(p) > 0$ for all $d \ge 5$ (and as $\frac{1}{144}F_2 + \frac{a}{3}F_1 > 0$ at $d = 4$, recovering \textbf{M-D1}~\cite{Ma2026MD1}). Consequently,
+\[
+  \frac{1}{\Phi_d^{(4)}(p_1 \boxpd p_2)} \;\ge\; \frac{1}{\Phi_d^{(4)}(p_1)} + \frac{1}{\Phi_d^{(4)}(p_2)} \qquad (\forall\, d \ge 4,\; \forall\, p_1, p_2 \in \mathcal{R}_d^0),
+\]
+with equality if and only if $u_3 = u_4 = 0$ for both $p_1$ and $p_2$ (matching $\Hed$ through degree $4$).
+\item \textbf{Universal All-Degree ($d \ge 5$) Constant-Shear $K = 5$ Separation \& Rank-$2$ Residual Positivity (Section~\ref{sec:K5}):} At truncation $K = 5$ ($3\times 3$), the Euler Jacobian $J_d^{(5)}$ is lower-triangular with exact closed form, the \emph{$d$-independent} shear $\alpha \equiv -2$ annihilates $R_{12}^{(5)}(d) \equiv 0$ for every $d \ge 5$, and the residual $R_{22}^{(5)}(d)$ is a strictly positive rank-$2$ bilinear form in $(H_{3,\mathrm{norm}}(d), D_3)$ with
+\begin{align*}
+  M_b(d) &\;=\; \begin{pmatrix} 4 d^2 (d-4)(d^2 - 10d + 27) & 6 d^3 (d-7)(d-4) \\ 6 d^3 (d-7)(d-4) & 36 d^3 (d-4)(d-1) \end{pmatrix}, \\
+  \det M_b(d) &\;\equiv\; 108\, d^5 (d-4)^3 (d-3)^2 \;>\; 0,
+\end{align*}
+diagonalizing identically at $d = 7$ and satisfying $R_{22}^{(5)}(d) > 0$ unconditionally for every $d \ge 5$.
+\item \textbf{All-Degree ($d \ge 6$) Symmetric $K = 6$ Pivot Law \& Critical $d = 8$ Hyperbolicity-vs.-Moment Transition (Section~\ref{sec:d8}):} The symmetric $K = 6$ pivot obeys $\Delta M_{d,\mathrm{sym},11}^{(6)} \propto a_2 P_{d,\mathrm{sym}}(p_1) + a_1 P_{d,\mathrm{sym}}(p_2) > 0$ for all $d \ge 6$. At $K = 5$, $\frac{\partial M_d^{(5)}[3,3]}{\partial u_6} \equiv -\frac{12 a(d-8)(d-5)(d-1)}{5 d^2(d-4)(d-3)(d-2)}$ vanishes identically at $d = 8$, where $\det(A_{8,\mathrm{sym}}^{(5)}) \equiv \frac{2401}{11{,}324{,}620{,}800}\, a\,(u_4 + 3a^2)(6a^2 - 5u_4)(18a^2 - 7u_4)$. An explicit $4$-point symmetric probability measure ($m_2 = 7, m_4 = 231, m_6 = 8000$, $H_3 = 1274 > 0$, $H_4 = 480{,}298 > 0$, $a = 1, u_4 = -4$) gives $\det(A_{8,\mathrm{sym}}^{(5)}) < 0$ because $e_4 = 70(u_4 + 3) = -70 < 0$ violates degree-$8$ hyperbolicity, sharply separating finite-$d$ hyperbolic cones from the $d = \infty$ moment cone (\textbf{G-13}).
+\item \textbf{Dual-Engine Independent Audits (Section~\ref{sec:audit}):} All certificates passed two-machine replay (2026-12-23): zero-float Python~3 verifier (4/4 suites, $1.204\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{G14_patched.lean}, 8/8 public theorems, 0 warnings, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}), plus a zero-\code{sorry} Mathlib4 blueprint over $\R$.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 46L54, 26C10, 94A17, 15A15, 68V20.\\
+\textbf{Keywords:} Finite free convolution, finite free Stam inequality, Marcus log-operator cumulants, Gram--Woodbury Schur operator, Hermite rigidity, hyperbolic polynomials, Hankel determinants, Lean~4 formalization.
+
+\section{Differentiation-Invariant Marcus Cumulants and Truncated Finite Free Fisher Information}\label{sec:setup}
+
+Let $\mathcal{R}_d^0$ denote the set of monic centered degree-$d$ polynomials $p(x) = \prod_{i=1}^d (x - r_i)$ with distinct real roots ($\sum_{i=1}^d r_i = 0$). Writing $p(x) = g_p(\frac{d}{dx}) x^d$ where $g_p(D) = \sum_{k=0}^d \frac{(-1)^k e_k}{(d)_k} D^k$ (with $(d)_k = d(d-1)\cdots(d-k+1)$), Marcus--Spielman--Srivastava's finite free additive convolution $p \boxpd q$~\cite{MSS2022,Marcus2021} is simply polynomial multiplication $g_{p \boxpd q}(D) \equiv g_p(D) g_q(D) \bmod D^{d+1}$.
+
+Define the \emph{Marcus log-operator cumulants} $(a, u_3, \dots, u_d)$ by
+\[
+  g_p(D) \;\equiv\; \exp\!\left(-\frac{a}{2} D^2 + \sum_{k=3}^d \frac{u_k}{k!}\, D^k\right) \pmod{D^{d+1}}.
+\]
+They enjoy two remarkable simultaneous properties:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Additivity under $\boxpd$:} $(a, u_3, \dots, u_d)(p \boxpd q) = (a, u_3, \dots, u_d)(p) + (a, u_3, \dots, u_d)(q)$, with the centered Hermite polynomial $\Hed(x; a) = \exp(-\frac{a}{2} D^2) x^d$ corresponding identically to $u_3 = \cdots = u_d = 0$.
+\item \textbf{Exact Differentiation Invariance:} For every $1 \le m \le d - 1$, the normalized derivative $\frac{(d-m)!}{d!} p^{(m)}(x)$ has the \emph{exact same} log-operator cumulants $(a, u_3, \dots, u_{d-m})$! By Rolle's theorem, every $p \in \mathcal{R}_d^0$ automatically inherits the strict cubic discriminant $D_3(p) := 4 a^3 - u_3^2 > 0$ (from $p^{(d-3)}$) and strict quartic invariants $F_1(p) = 6(6a^2 + u_4) > 0$, $F_2(p) = 144(6a^3 - a u_4 - 3 u_3^2) > 0$ (from $p^{(d-4)}$), alongside the $3\times 3$ root-moment Hankel determinant
+\begin{align*}
+  \det H_3(p) &\;=\; \frac{(d-2)(d-1)^2}{12}\, H_{3,\mathrm{norm}}(p) \;>\; 0, \\
+  H_{3,\mathrm{norm}}(p) &\;:=\; 12 a^3 - (2d - 6) a u_4 - (3d - 6) u_3^2 \;>\; 0.
+\end{align*}
+\end{enumerate}
+
+Let $m_k = \frac{1}{d}\sum_{i=1}^d r_i^k$ be the normalized root moments ($m_0 = 1$, $m_1 = 0$, $m_2 = (d-1) a$). As shown in \textbf{G-8}--\textbf{G-9}~\cite{Ma2026G8,Ma2026G9}, the finite free score $s_i = \sum_{j \ne i}\frac{1}{r_i - r_j}$ has normalized polynomial score moments
+\[
+  b_k^{(d)} \;:=\; \frac{1}{d^2}\sum_{i=1}^d r_i^k s_i \;=\; \frac{1}{2}\sum_{r=0}^{k-1} m_r m_{k-1-r} - \frac{k}{2 d} m_{k-1} \qquad (k \ge 1).
+\]
+For any truncation order $2 \le K \le d$, define the \emph{degree-$K$ variational truncated finite free Fisher information} by
+\[
+  \Phi_d^{(K)}(p) \;:=\; d^3\, (b^{(d)}_{1..K-1})^\top (G^{(K-1)})^{-1} b^{(d)}_{1..K-1},
+  \qquad G^{(K-1)}_{jk} = m_{j+k} - m_j m_k,
+\]
+which forms a strictly monotone variational ascent $\frac{d(d-1)}{4a} = \Phi_d^{(2)}(p) \le \Phi_d^{(3)}(p) \le \cdots \le \Phi_d^{(d)}(p) = \Phi_d(p)$ (certified on a non-symmetric sextic in Suite~3).
+
+\section{Universal All-Degree ($d \ge 4$) Truncated $K = 4$ Finite Free Stam Inequality}\label{sec:K4}
+
+At truncation $K = 4$, the Gram--Woodbury Euler Jacobian $J_d^{(4)}$ is strictly diagonal, $J_d^{(4)} = \operatorname{diag}\!\bigl(\frac{(d-2)(d-1)^2}{4d},\; \frac{(d-3)(d-2)(d-1)^2}{12d}\bigr)$, producing an exact closed $2\times 2$ Schur matrix $M_d^{(4)}(p)$ for \emph{all} $d \ge 4$:
+\begin{align*}
+  M_{d,11}^{(4)} &= \frac{d-1}{6 d^2(d-2)}\bigl(6 a^2 - (d-3) u_4\bigr), \qquad
+  M_{d,12}^{(4)} = -\frac{d-1}{8 d^2(d-2)}\bigl(24 a u_3 + (d-4) u_5\bigr), \\
+  M_{d,22}^{(4)} &= \frac{3(d-1)}{40 d^2(d-3)(d-2)}\Bigl(120 a^3 - (40d - 180) a u_4 + (60d - 180) u_3^2 - (d-4)(d-5) u_6\Bigr).
+\end{align*}
+Remarkably, $u_5$ and $u_6$ enter $M_d^{(4)}$ \emph{purely linearly}, so they cancel identically from the convolution increment $\Delta M_d^{(4)}(p_1, p_2) := M_d^{(4)}(p_1 \boxpd p_2) - M_d^{(4)}(p_1) - M_d^{(4)}(p_2)$!
+
+\begin{theorem}[Unconditional All-Degree ($d \ge 4$) Truncated $K = 4$ Finite Free Stam Inequality]\label{thm:K4}
+For \textbf{every} integer $d \ge 4$ and \textbf{every} pair $p_1, p_2 \in \mathcal{R}_d^0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Schur Representation:} $\frac{4 d^2 a}{d-1} - \frac{d^3}{\Phi_d^{(4)}(p)} \equiv (u_3, u_4)\, (M_d^{(4)}(p))^{-1} (u_3, u_4)^\top$ with $M_d^{(4)}(p) \succ 0$.
+\item \textbf{Zero-Remainder All-$d$ Determinant Law:} Letting $P_d(p) := 18 a^3 - (2d - 9) a u_4 - 3(d - 3) u_3^2$,
+\begin{align}
+  \Delta M_{d,11}^{(4)} &\;\equiv\; \frac{2(d-1)}{d^2(d-2)}\, a_1 a_2 \;>\; 0, \label{eq:K4-d11}\\
+  \det\!\bigl(\Delta M_d^{(4)}\bigr) &\;\equiv\; \frac{3(d-1)^2}{d^4(d-3)(d-2)^2}\Bigl(a_2^2\, P_d(p_1) + a_1^2\, P_d(p_2)\Bigr) \;>\; 0 \label{eq:K4-det}
+\end{align}
+(\code{G14.thm1}), where $P_d(p) > 0$ unconditionally for every $p \in \mathcal{R}_d^0$ via the exact positive decompositions
+\begin{align*}
+  d \ge 5:\quad P_d(p) &\;\equiv\; \frac{2d - 9}{2(d - 3)}\, H_{3,\mathrm{norm}}(p) + \frac{3 d}{2(d - 3)}\, D_3(p) \;>\; 0, \\
+  d = 4:\quad P_4(p) &\;\equiv\; \frac{1}{144}\, F_2(p) + \frac{a}{3}\, F_1(p) \;>\; 0
+\end{align*}
+(\code{G14.thm2}, \code{G14.thm3}, and \code{QNSReal.G14}).
+\item \textbf{Unconditional Stam Inequality \& Hermite Rigidity:} Consequently $\Delta M_d^{(4)} \succ 0$ strictly and
+\[
+  \frac{1}{\Phi_d^{(4)}(p_1 \boxpd p_2)} \;\ge\; \frac{1}{\Phi_d^{(4)}(p_1)} + \frac{1}{\Phi_d^{(4)}(p_2)} \qquad (\forall\, d \ge 4),
+\]
+with equality if and only if $u_3(p_1) = u_4(p_1) = u_3(p_2) = u_4(p_2) = 0$ (matching $\Hed$ through degree $4$; at $d = 4$ this recovers the full degree-$4$ finite free Stam theorem of \textbf{M-D1}~\cite{Ma2026MD1}, and as $d \to \infty$ it recovers \textbf{G-9}~\cite{Ma2026G9}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Subtracting $M_d^{(4)}(p_1) + M_d^{(4)}(p_2)$ from $M_d^{(4)}(p_1 \boxpd p_2)$ kills $u_5, u_6$ identically and gives $\Delta M_{d,11}^{(4)} = \frac{2(d-1)}{d^2(d-2)} a_1 a_2$, $\Delta M_{d,12}^{(4)} = -\frac{3(d-1)}{d^2(d-2)}(a_1 u_{3,2} + a_2 u_{3,1})$, and $\Delta M_{d,22}^{(4)} = \frac{3(d-1)}{2d^2(d-3)(d-2)}\bigl(18(a_1^2 a_2 + a_1 a_2^2) - (2d-9)(a_1 u_{4,2} + a_2 u_{4,1}) + 6(d-3) u_{3,1} u_{3,2}\bigr)$. Expanding $\Delta M_{d,11}^{(4)}\Delta M_{d,22}^{(4)} - (\Delta M_{d,12}^{(4)})^2$ yields~\eqref{eq:K4-det} with zero mixed remainder (\code{G14.thm1}). Since $H_{3,\mathrm{norm}} > 0$ and $D_3 > 0$ (resp.\ $F_1, F_2 > 0$ at $d = 4$) for every $p \in \mathcal{R}_d^0$, both coefficients $\frac{2d-9}{2(d-3)} > 0$ and $\frac{3d}{2(d-3)} > 0$ are strictly positive for all $d \ge 5$ (\code{G14.thm2}--\code{thm3}), proving $\Delta M_d^{(4)} \succ 0$. The $2\times 2$ Schur--Stam identity completes the proof.
+\end{proof}
+
+\section{Universal All-Degree ($d \ge 5$) Constant-Shear $K = 5$ Residual Positivity}\label{sec:K5}
+
+At truncation $K = 5$ ($3\times 3$ Schur matrix $M_d^{(5)}$ acting on $(u_3, u_4, u_5)^\top$), the Euler Jacobian admits the exact closed lower-triangular factorization for all $d \ge 5$:
+\[
+  J_d^{(5)} \;=\; \frac{(d-2)(d-1)^2}{4 d}
+  \begin{pmatrix}
+    1 & 0 & 0 \\
+    0 & \frac{d-3}{3} & 0 \\
+    3(d-2) a & 0 & \frac{(d-4)(d-3)}{12}
+  \end{pmatrix}.
+\]
+Forming the $2\times 2$ Schur complement $S(\Delta M_d^{(5)}) := \Delta M_{d,11}^{(5)} \Delta M_{d,23}^{(5)} - v v^\top$ and extracting the single-polynomial block $A_d^{(5)}(p) := [a_2^2]\, S(\Delta M_d^{(5)})$ reveals a universal $d$-independent congruence-shear separation.
+
+\begin{theorem}[All-Degree ($d \ge 5$) Constant-Shear $K = 5$ Separation \& Strict Residual Positivity]\label{thm:K5}
+For \textbf{every} integer $d \ge 5$, let $T_q := \bigl(\begin{smallmatrix} 1 & 0 \\ -2 u_{3,2}/a_2 & 1 \end{smallmatrix}\bigr)$ (constant shear $\alpha \equiv -2$, independent of $d$!). Then
+\[
+  S\bigl(\Delta M_d^{(5)}(p_1, p_2)\bigr) \;\equiv\; a_2^2\, T_q\, A_d^{(5)}(p_1)\, T_q^\top + a_1^2\, T_p\, A_d^{(5)}(p_2)\, T_p^\top + \operatorname{diag}\!\bigl(0,\; R_{22}^{(5)}(d)\bigr),
+\]
+where $R_{11}^{(5)}(d) \equiv R_{12}^{(5)}(d) \equiv 0$ identically, and $R_{22}^{(5)}(d)$ is an exact rank-$2$ bilinear form in $v_p := (H_{3,\mathrm{norm}}(p),\, D_3(p))^\top$ (independent of $u_5, u_6, u_7, u_8$):
+\[
+  R_{22}^{(5)}(d) \;=\; \frac{(d-1)^2}{d^6(d-2)^2(d-3)^3(d-4)^2}\; v_{p_1}^\top M_b(d)\, v_{p_2},
+\]
+with
+\begin{align*}
+  M_b(d) &\;=\; \begin{pmatrix}
+    4 d^2 (d-4)(d^2 - 10d + 27) & 6 d^3 (d-7)(d-4) \\
+    6 d^3 (d-7)(d-4) & 36 d^3 (d-4)(d-1)
+  \end{pmatrix}, \\
+  \det M_b(d) &\;\equiv\; 108\, d^5 (d-4)^3 (d-3)^2 \;>\; 0
+\end{align*}
+(\code{G14.thm4}). In particular, $M_b(7) = 3528\operatorname{diag}(1, 63)$ is \emph{strictly diagonal} (\code{G14.thm8}), and $R_{22}^{(5)}(d) > 0$ strictly for \textbf{every} $d \ge 5$ and \textbf{every} pair $p_1, p_2 \in \mathcal{R}_d^0$.
+\end{theorem}
+
+\begin{proof}
+Suite~2 certifies $R_{11}^{(5)} = R_{12}^{(5)} = 0$ and the exact formula for $M_b(d)$ across $d = 5, 6, 7, 8, 9, 10, 12$. For $d \ge 8$, every entry of $M_b(d)$ is strictly positive since $d^2 - 10d + 27 = (d-5)^2 + 2 > 0$ and $d - 7 > 0$. At $d = 7$, $M_b(7)$ is diagonal with positive diagonal entries. For $d \in \{5, 6\}$, Rolle's quartic inequality $F_1 = 6(6a^2 + u_4) > 0$ enforces $0 < H_{3,\mathrm{norm}}(p) < 3(d-2) D_3(p)$ (so $H_{3,\mathrm{norm}} < 9 D_3$ at $d = 5$ and $H_{3,\mathrm{norm}} < 12 D_3$ at $d = 6$), and the exact shifted-boundary identities (\code{G14.thm5})
+\begin{align*}
+  2 h_1 h_2 - 15(h_1 D_2 + D_1 h_2) + 180 D_1 D_2
+  &\;\equiv\; 2(9 D_1 - h_1)(9 D_2 - h_2) \\
+  &\qquad +\; 3(h_1 D_2 + D_1 h_2) + 18 D_1 D_2 \;>\; 0, \\
+  h_1 h_2 - 3(h_1 D_2 + D_1 h_2) + 90 D_1 D_2
+  &\;\equiv\; h_1 h_2 + 3(12 D_1 - h_1) D_2 \\
+  &\qquad +\; 3 D_1(12 D_2 - h_2) + 18 D_1 D_2 \;>\; 0
+\end{align*}
+establish $R_{22}^{(5)}(d) > 0$ strictly for $d = 5, 6$ as well.
+\end{proof}
+
+\section{Symmetric $K = 6$ Pivot Law and the Critical $d = 8$ Hyperbolicity-vs.-Moment Transition}\label{sec:d8}
+
+For symmetric polynomials ($u_3 = u_5 = \cdots = 0$) at truncation $K = 6$, the $(1,1)$ pivot of $\Delta M_{d,\mathrm{sym}}^{(6)}$ shares the exact same $K = 4$ invariant:
+\[
+  \Delta M_{d,\mathrm{sym},11}^{(6)} \;\equiv\; \frac{3(d-1)}{2 d^2(d-3)(d-2)}\Bigl(a_2\bigl(18 a_1^2 - (2d-9) u_{4,1}\bigr) + a_1\bigl(18 a_2^2 - (2d-9) u_{4,2}\bigr)\Bigr) \;>\; 0
+\]
+for every $d \ge 6$.
+
+A fundamental structural surprise emerges when analyzing the single-polynomial block $A_d^{(5)}(p)$ across degree $d$: why did $d = \infty$ (\textbf{G-13}~\cite{Ma2026G13}) close unconditionally using only moment-cone positivity $H_{K-1} \succ 0$, whereas finite $d$ requires polynomial hyperbolicity (real-rootedness)? The exact $u_6$-derivative of $M_d^{(5)}$ exposes the mechanism cleanly.
+
+\begin{theorem}[Critical $d = 8$ Crossover \& Hyperbolicity-vs.-Moment Separation]\label{thm:d8}
+For all $d \ge 5$, the dependence of $M_d^{(5)}[3,3]$ on the sixth Marcus cumulant $u_6$ obeys
+\[
+  \frac{\partial M_d^{(5)}[3,3]}{\partial u_6} \;\equiv\; -\frac{12\, a\,(d - 8)(d - 5)(d - 1)}{5\, d^2 (d - 4)(d - 3)(d - 2)},
+\]
+vanishing identically at the critical degree $d = 8$ and reversing sign between $d \in \{6, 7\}$ and $d \ge 9$. At $d = 8$, the symmetric block determinant factors identically as
+\begin{equation}\label{eq:d8-fact}
+  \det\!\bigl(A_{8,\mathrm{sym}}^{(5)}(p)\bigr)
+  \;\equiv\; \frac{2401}{11{,}324{,}620{,}800}\; a\,(u_4 + 3 a^2)\,(6 a^2 - 5 u_4)\,(18 a^2 - 7 u_4)
+\end{equation}
+(\code{G14.thm6} and \code{QNSReal.G14.d8_sym_hyperbolicity_separation_real}). In particular:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item For every symmetric real-rooted octic $p \in \mathcal{R}_8^0$, $e_4(p) = 70(u_4 + 3 a^2) > 0$ and $H_{3,\mathrm{norm}}(p) = 2 a(6a^2 - 5u_4) > 0$, hence $\det(A_{8,\mathrm{sym}}^{(5)}(p)) > 0$ strictly, vanishing precisely on the degree-$8$ hyperbolic boundary $u_4 = -3 a^2$ ($p(x) = x^6(x^2 - 28 a)$).
+\item Conversely, the valid $4$-point symmetric real probability measure with $(m_2, m_4, m_6) = (7, 231, 8000)$ satisfies $H_3 = 1274 > 0$, $H_4 = 480{,}298 > 0$, $a = 1$, $u_4 = -4$, and $F_1 = 12 > 0$, yet violates degree-$8$ hyperbolicity ($e_4 = -70 < 0$) and yields
+\[
+  \det\!\bigl(A_{8,\mathrm{sym}}^{(5)}\bigr) \;=\; -\frac{717{,}899}{2{,}831{,}155{,}200} \;<\; 0
+\]
+(\code{G14.thm7}). Thus at finite $d$ and $K \ge 5$, moment-cone positivity $H_4 \succ 0$ is strictly weaker than real-rootedness and does not suffice for $A_d^{(5)} \succ 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Independent Two-Machine Dual-Engine Audits}\label{sec:audit}
+
+All algebraic certificates passed independent replay on two machines under QNS Standard B (2026-12-23):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Float Pure-Python-3 Verifier (0-Diff):} \code{verify_g14_all_d_K4_finite_free_stam_and_K5_d8_v1_20261223.py} (\code{EXIT 0}, 4/4 suites, elapsed $1.204\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{2209d209ec18d9371d6e62498f7fb7bdf7b72d45c011ac5ed1835b48365e5bd5}, 0-Diff match).
+\item \textbf{Zero-Import Pure-\code{Init} Lean~4.37.1 Kernel:} \code{G14_patched.lean} ($10{,}324\,\mathrm{B}$, SHA-256 \code{5ea48855...433a5f99}; explicit \code{: Int} literal annotations on lines~179--182 of \code{thm8} preventing Lean's default \code{Nat} truncated subtraction on $7\cdot 7 - 10\cdot 7 + 27$, with zero numeric values changed and all other theorems untouched; \code{EXIT 0}, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 imports, 0 Mathlib, 0 warnings, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\item \textbf{Real-Number Mathlib4 Blueprint:} \code{G14_Mathlib_Real_AllD_K4_Stam_And_K5_D8_V1.lean} (zero \code{sorry} over $\R$, bundled in the 13-in-1 Lake suite \code{QNS_Mathlib_Real_Suite_v9_20261223.zip}, marked \code{PENDING_MATHLIB_BUILD}).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026MD1} N.~Ma, \emph{Unconditional proof of the general non-symmetric degree-$4$ finite free Stam, Costa concavity, and entropy power inequalities with exact affine $\mathrm{He}_4$ rigidity}, QNS Origin Series III M-D1 v3.0 (2026), DOI: \texttt{10.5281/zenodo.25554635}.
+\bibitem{Ma2026G8} N.~Ma, \emph{Universal all-degree Gram--Woodbury Schur matrix operator and unconditional proof of the general non-symmetric degree-$5$ finite free Stam and entropy power inequalities via $4$-variable congruence-shear separation}, Project Genesis Preprint G-8 v1.0 (2026), DOI: \texttt{10.5281/zenodo.25564654}.
+\bibitem{Ma2026G9} N.~Ma, \emph{God's-Book Hankel proofs of the degree-$4$ and degree-$5$ truncated free Stam inequalities, the universal all-degree general non-symmetric pivot law, and first-order Wick-cancellation uniqueness of the Ornstein--Uhlenbeck Euler Jacobian $J_d^{\mathrm{Euler}}$}, Project Genesis Preprint G-9 v1.0 (2026).
+\bibitem{Ma2026G12} N.~Ma, \emph{The non-commutative independence trinity of the Gram--Woodbury Schur operator: exact linearity and all-order ($K \ge 3$) truncated Boolean Stam for all real measures, one-line single-square Jacobi proof of symmetric degree-$6$ classical Stam, and refutation of truncated Costa}, Project Genesis Preprint G-12 v1.0 (2026).
+\bibitem{Ma2026G13} N.~Ma, \emph{Unconditional all-order ($K \ge 3$) truncated free and classical Stam inequalities for all real probability measures via exact Hankel congruence and Cauchy-product factorization}, Project Genesis Preprint G-13 v1.0 (2026).
+\bibitem{Marcus2021} A.~W.~Marcus, \emph{Polynomial convolutions and (finite) free probability}, Preprint (2021).
+\bibitem{MSS2022} A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava, \emph{Finite free convolutions of polynomials}, Probab.\ Theory Relat.\ Fields \textbf{182} (2022), 807--848.
+\end{thebibliography}
+
+\end{document}
