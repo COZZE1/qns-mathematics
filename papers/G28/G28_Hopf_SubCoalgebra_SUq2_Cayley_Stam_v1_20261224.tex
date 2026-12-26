@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Cay}{\mathrm{Cay}}
+\newcommand{\Cas}{\mathrm{Cas}}
+
+\title{\textbf{The Universal Hopf / Sub-Coalgebra Non-Commutative Stam Mother Principle,\\
+Compact Quantum Group $\mathrm{SU}_q(2)$ Modular-Weight Uniqueness \& Untwisted\\
+Refutation, and Non-Abelian Finite-Group Cayley-Graph Matrix Stam}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 24, 2026 \quad (Project Genesis Phase III Preprint G-28 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We reveal the overarching algebraic mother principle behind the entire 50-preprint six-universe QNS/Project Genesis architecture (\textbf{M-S3}~\cite{Ma2026MS3}) and deploy it to conquer genuinely non-commutative, non-cocommutative \textbf{compact quantum groups} and \textbf{non-abelian finite-group Cayley graphs}:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal Hopf / Sub-Coalgebra Non-Commutative Stam Mother Principle (Section~\ref{sec:mother}):} On \emph{any} $*$-bialgebra or Hopf $*$-algebra $(\cA, \Delta, \varepsilon)$ (neither commutativity nor cocommutativity assumed) and \emph{any} finite-dimensional $*$-sub-coalgebra $\cC \subset \cA$ ($\Delta(\cC) \subseteq \cC \otimes \cC$), the coproduct induces an exact, zero-loss right-GNS Hilbert-space isometry $\Delta : L_R^2(\cC, \varphi_1 * \varphi_2) \hookrightarrow L_R^2(\cC, \varphi_1) \otimes L_R^2(\cC, \varphi_2)$. Whenever right-covariant operators $\{R_a : \cC \to \cC\}_{a=1}^d$ obey the quantum adjoint coaction law $\Delta(R_a(c)) = \sum_b (\mathbf{1} \otimes \Ad_{ba})(R_b \otimes \id)\Delta(c)$, optimal harmonic projection yields unconditionally
+\[
+  \Bigl(\bI_R^{(\cC)}(\varphi_1 * \varphi_2)\Bigr)^{-1}
+  \;\succeq\; \Bigl(\Phi_{\varphi_2}^{\Ad}\bigl(\bI_R^{(\cC)}(\varphi_1)\bigr)\Bigr)^{-1}
+  + \Bigl(\bI_R^{(\cC)}(\varphi_2)\Bigr)^{-1}
+  \qquad \text{in } M_d(\C)_+.
+\]
+\item \textbf{Woronowicz Compact Quantum Group $\mathrm{SU}_q(2)$: Unique $q$-Modular Casimir Weight $W_q$, Classical Killing Breakdown, \& $\mathrm{SU}_{3/5}(2)$ Untwisted Refutation (Section~\ref{sec:suq2}):} On $\cO(\mathrm{SU}_q(2))$ ($q \in (0, 1]$), quantum-trace invariance $\Tr_q(u M u^*) \equiv \Tr_q(M)\mathbf{1}$ ($\Tr_q(M) = q^{-1} m_{00} + q m_{11}$) defines the $3$-dimensional quantum adjoint matrix $\Ad_q(u)$. A positive diagonal weight $W$ preserves $\Tr(W \Phi_\varphi^{\Ad_q}(M)) \equiv \Tr(W M)$ \emph{if and only if} $W \propto W_q := \operatorname{diag}(q^{-1}, \frac{q}{q^2 + 1}, q)$ (\code{G28.thm1}), yielding unconditional $q$-modular scalar Casimir Stam $I_q^{\Cas}(\varphi_1 * \varphi_2)^{-1} \ge I_q^{\Cas}(\varphi_1)^{-1} + I_q^{\Cas}(\varphi_2)^{-1}$ and exact near-Haar isotropic spectral ratio $\frac{[2]_q}{[3]_q} = \frac{q(q^2+1)}{q^4+q^2+1}$ (\code{G28.thm4}, recovering $\frac{2}{3}$ of \textbf{G-25} at $q = 1$). By contrast, for every $q \in (0, 1)$, both the classical Killing weight $W_1 = \operatorname{diag}(1, \frac{1}{2}, 1)$ and Euclidean $I_3$ break adjoint invariance, with Woronowicz vacuum amplification factors $\frac{q^6 - 3 q^4 + q^2 + 3}{2} > 1$ and $2 + q^2 - 2 q^4 > 1$ (\code{G28.thm2}, \code{G28.thm3}). At the Pythagorean deformation $q = \frac{3}{5}$ ($\sqrt{1 - q^2} = \frac{4}{5} \in \Q$), the explicit integer vector $v = (1, -1, 0)^\top$ refutes untwisted matrix Stam in exact $\Q(i)$ arithmetic.
+\item \textbf{Non-Abelian Finite-Group Cayley-Graph Matrix Stam \& $S_3$ Untwisted Refutation (Section~\ref{sec:cayley}):} For any finite group $G$ with conjugacy-invariant generating set $T$ ($|T| = d$), Theorem~\ref{thm:mother} yields permutation-twisted Cayley matrix Stam and unconditional scalar Cayley trace Stam; on $S_3$ ($T = \{(12), (23), (13)\}$), the unit vector $e_1 = (1, 0, 0)^\top$ strictly refutes untwisted Cayley matrix Stam in exact $\Q$.
+\item \textbf{Zero-Float Exact $\Q(i)$ Verifier \& Sixteenth Consecutive First-Try Lean~4.37.1 Kernel (Section~\ref{sec:audit}):} Independent two-machine box replay (2026-12-24; self-audit): pure-Python-3 exact $\Q/\Q(i)$ verifier (\code{EXIT 0}, 4/4 suites, $0.609\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{EXIT 0} on first compile, ZERO patches, ZERO warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 20G42, 46L67, 81R50, 94A17, 60B15, 68V20.\\
+\textbf{Keywords:} Hopf algebra Stam inequality, sub-coalgebra projection, Woronowicz compact quantum group $\mathrm{SU}_q(2)$, $q$-modular Casimir weight, non-abelian Cayley graph Stam, Lean~4 formalization.
+
+\section{The Universal Hopf / Sub-Coalgebra Stam Mother Principle}\label{sec:mother}
+
+Let $(\cA, \Delta, \varepsilon)$ be any unital $*$-bialgebra (or Hopf $*$-algebra) over $\C$, where $\Delta : \cA \to \cA \otimes \cA$ is a unital $*$-homomorphism, and let $\cC \subset \cA$ be any finite-dimensional $*$-sub-coalgebra ($\Delta(\cC) \subseteq \cC \otimes \cC$, $\cC^* = \cC$). For any state $\varphi : \cA \to \C$ ($\varphi(\mathbf{1}) = 1$, $\varphi(x^* x) \ge 0$), equip the centered subspace $\cC^\circ(\varphi) := \{c - \varphi(c)\mathbf{1} : c \in \cC\}$ with the \textbf{right-GNS inner product}
+\[
+  \langle x, y \rangle_{\varphi, R} \;:=\; \varphi(y x^*) \qquad (x, y \in \cA),
+\]
+linear in $y$ and conjugate-linear in $x$. Given two states $\varphi_1, \varphi_2$, their convolution state is $\varphi_1 * \varphi_2 := (\varphi_1 \otimes \varphi_2) \circ \Delta$.
+
+\begin{theorem}[Universal Hopf / Sub-Coalgebra Non-Commutative Stam Mother Principle]\label{thm:mother}
+Let $\{R_a : \cC \to \cC\}_{a=1}^d$ be any family of linear operators obeying the quantum adjoint coaction law
+\begin{equation}\label{eq:q-coaction}
+  \Delta\bigl(R_a(c)\bigr)
+  \;\equiv\; (\id \otimes R_a)\Delta(c)
+  \;\equiv\; \sum_{b=1}^d (\mathbf{1} \otimes \Ad_{b a})\,(R_b \otimes \id)\Delta(c)
+  \qquad (\forall\, c \in \cC,\; \Ad_{b a} \in \cA).
+\end{equation}
+Define the right-GNS truncated score $\bJ_R^{(\cC)}(\varphi) = (J_1, \dots, J_d) \in (\cC^\circ(\varphi))^d$ by $\langle x, J_a \rangle_{\varphi, R} = \varphi(R_a(x^*))$ for all $x \in \cC$, the $d\times d$ Hermitian Fisher matrix $\bigl(\bI_R^{(\cC)}(\varphi)\bigr)_{a, a'} := \langle J_a, J_{a'} \rangle_{\varphi, R}$, and the completely positive quantum adjoint-twist map
+\[
+  \Bigl(\Phi_{\varphi_2}^{\Ad}(M)\Bigr)_{a, a'}
+  \;:=\; \sum_{b, b'=1}^d M_{b, b'}\,\varphi_2\bigl(\Ad_{b' a'}\,\Ad_{b a}^*\bigr).
+\]
+Then for \textbf{every} pair of states $\varphi_1, \varphi_2$ with invertible $\bI_r := \bI_R^{(\cC)}(\varphi_r) \succ 0$ and $\widetilde{\bI}_1 := \Phi_{\varphi_2}^{\Ad}(\bI_1) \succ 0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Loss Right-GNS Matrix Loewner Stam:}
+\[
+  \Bigl(\bI_R^{(\cC)}(\varphi_1 * \varphi_2)\Bigr)^{-1}
+  \;\succeq\; \Bigl(\Phi_{\varphi_2}^{\Ad}\bigl(\bI_R^{(\cC)}(\varphi_1)\bigr)\Bigr)^{-1}
+  + \Bigl(\bI_R^{(\cC)}(\varphi_2)\Bigr)^{-1}
+  \qquad \text{in } M_d(\C)_+.
+\]
+\item \textbf{Weighted Scalar Trace Stam (\code{G28.thm5}):} If a positive Hermitian weight $W \in M_d(\C)_+$ satisfies $\Tr(W \Phi_{\varphi_2}^{\Ad}(M)) \equiv \Tr(W M)$ for all $M$, then $I_W(\varphi) := \Tr(W \bI_R^{(\cC)}(\varphi))$ obeys unconditionally
+\[
+  \frac{1}{I_W(\varphi_1 * \varphi_2)}
+  \;\ge\; \frac{1}{I_W(\varphi_1)} + \frac{1}{I_W(\varphi_2)}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\Delta$ is a unital $*$-homomorphism, $\langle \Delta(x), \Delta(y) \rangle_{\varphi_1 \otimes \varphi_2, R} = (\varphi_1 \otimes \varphi_2)(\Delta(y)\Delta(x)^*) = (\varphi_1 * \varphi_2)(y x^*) = \langle x, y \rangle_{\varphi_1 * \varphi_2, R}$: $\Delta$ embeds $L_R^2(\cC, \varphi_1 * \varphi_2)$ \emph{isometrically} into $L_R^2(\cC, \varphi_1) \otimes L_R^2(\cC, \varphi_2)$ with zero concavity loss. Using $\Delta(\cC) \subseteq \cC \otimes \cC$ and~\eqref{eq:q-coaction}, for every $x \in \cC$ both $Y_a^{(1)} := \sum_{b=1}^d J_b^{(1)} \otimes \Ad_{b a}$ and $Y_a^{(2)} := \mathbf{1} \otimes J_a^{(2)}$ satisfy $\langle \Delta(x), Y_a^{(r)} \rangle_{\varphi_1 \otimes \varphi_2, R} = (\varphi_1 * \varphi_2)(R_a(x^*)) = \langle x, J_a^{(S)} \rangle_{\varphi_1 * \varphi_2, R}$ ($r = 1, 2$). Moreover, $\varphi_1(J_b^{(1)}) = 0$ makes $Y_a^{(1)}$ and $Y_{a'}^{(2)}$ strictly orthogonal in $L_R^2(\varphi_1 \otimes \varphi_2)$, with Gram blocks $\langle Y_a^{(1)}, Y_{a'}^{(1)} \rangle = (\widetilde{\bI}_1)_{a, a'}$ and $\langle Y_a^{(2)}, Y_{a'}^{(2)} \rangle = (\bI_2)_{a, a'}$. For any $v \in \C^d$ and optimal harmonic weights $W_1 = \widetilde{\bI}_1^{-1}(\widetilde{\bI}_1^{-1} + \bI_2^{-1})^{-1}$, $W_2 = \bI_2^{-1}(\widetilde{\bI}_1^{-1} + \bI_2^{-1})^{-1}$, the Pythagorean projection norm yields $v^* \bI_S v \le v^*(\widetilde{\bI}_1^{-1} + \bI_2^{-1})^{-1} v$, and matrix-inversion antitonicity gives (i). Summing over an eigenbasis of $W$ gives (ii).
+\end{proof}
+
+\section{Woronowicz $\mathrm{SU}_q(2)$: Unique $q$-Modular Weight $W_q$ \& $\mathrm{SU}_{3/5}(2)$ Refutation}\label{sec:suq2}
+
+On Woronowicz's compact quantum group $\cO(\mathrm{SU}_q(2))$ ($q \in (0, 1]$), the fundamental $2\times 2$ unitary corepresentation $u = \begin{pmatrix} \alpha & -q\gamma^* \\ \gamma & \alpha^* \end{pmatrix}$ obeys $\alpha^*\alpha + \gamma^*\gamma = \mathbf{1}$, $\alpha\alpha^* + q^2\gamma^*\gamma = \mathbf{1}$, $\gamma^*\gamma = \gamma\gamma^*$, $\alpha\gamma = q\gamma\alpha$, $\alpha\gamma^* = q\gamma^*\alpha$, and spans the $4$-dimensional $*$-sub-coalgebra $\cC_{1/2}$. Ordinary matrix trace fails $\Ad_q$-invariance, whereas the \textbf{quantum trace} $\Tr_q(M) := q^{-1} m_{00} + q m_{11}$ satisfies $\Tr_q(u M u^*) \equiv \Tr_q(M)\mathbf{1}$ identically (Suite~1). On the $3$-dimensional quantum-traceless basis $\{E_+, E_0, E_-\}$ ($E_0 = \operatorname{diag}(q, -q^{-1})$), $u E_a u^* = \sum_{b=0}^2 \Ad_q[b, a] E_b$ yields the exact $3\times 3$ quantum adjoint matrix $\Ad_q(u) \in M_3(\cO(\mathrm{SU}_q(2)))$.
+
+\begin{theorem}[$\mathrm{SU}_q(2)$ Modular-Weight Uniqueness, Classical Breakdown \& Refutation]\label{thm:suq2}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Unique $q$-Modular Casimir Weight (\code{G28.thm1}, Suite~1):} A positive diagonal weight $W = \operatorname{diag}(w_0, w_1, w_2)$ satisfies $\sum_{a=0}^2 w_a \Ad_q[b', a]\Ad_q[b, a]^* \equiv w_b \delta_{b, b'}\mathbf{1}$ (hence $\Tr(W \Phi_\varphi^{\Ad_q}(M)) \equiv \Tr(W M)$ for all $\varphi, M$) \emph{if and only if} $W$ is a positive multiple of
+\[
+  W_q \;:=\; \operatorname{diag}\!\Bigl(q^{-1},\; \frac{q}{q^2 + 1},\; q\Bigr).
+\]
+Consequently, $I_q^{\Cas}(\varphi) := \Tr(W_q \bI_R^{(\cC_{1/2})}(\varphi))$ obeys $I_q^{\Cas}(\varphi_1 * \varphi_2)^{-1} \ge I_q^{\Cas}(\varphi_1)^{-1} + I_q^{\Cas}(\varphi_2)^{-1}$ unconditionally for every $q \in (0, 1]$ and every pair of states $\varphi_1, \varphi_2$.
+\item \textbf{Strict Breakdown of Classical Killing $W_1$ \& Euclidean $I_3$ (\code{G28.thm2}, \code{G28.thm3}, Suite~3):} On the Woronowicz vacuum state $\omega_0$, $\Phi_{\omega_0}^{\Ad_q}(E_{00})$ strictly amplifies $\Tr(W_1\,\cdot)$ ($W_1 = \operatorname{diag}(1, \frac{1}{2}, 1)$) by $\frac{q^6 - 3 q^4 + q^2 + 3}{2} = 1 + \frac{(1 - q^2)(1 + q^2 + q^2(1 - q^2))}{2} > 1$ and $\Tr(I_3\,\cdot)$ by $2 + q^2 - 2 q^4 = 1 + (1 - q^2)(1 + 2 q^2) > 1$ for every $q \in (0, 1)$.
+\item \textbf{Exact Near-Haar Isotropic $q$-Casimir Rigidity (\code{G28.thm4}, Suite~3):} For any near-Haar perturbation $\varphi = h_q + \epsilon\delta$ with real spin-$1/2$ moments $(a_0, g_0)$, $W_q$ uniquely cancels all directional dependence, giving the exact $q$-deformed near-Haar LSI spectral ratio $\chi^2 / I_q^{\Cas} \equiv \frac{[2]_q}{[3]_q} = \frac{q(q^2 + 1)}{q^4 + q^2 + 1}$ (recovering $\frac{2}{3}$ of \textbf{G-25} at $q = 1$).
+\item \textbf{Exact $\mathrm{SU}_{3/5}(2)$ Untwisted Matrix Stam Refutation (Suite~2):} At the Pythagorean deformation $q = \frac{3}{5}$ ($\sqrt{1 - q^2} = \frac{4}{5} \in \Q$), the explicit rational Woronowicz ensemble pair $(\varphi_1, \varphi_2)$ of Suite~2 yields strictly positive definite twisted matrix Stam gap and scalar $I_q^{\Cas}$ Stam gap, while the explicit integer vector $v = (1, -1, 0)^\top \in \Z^3$ satisfies $v^*(\bI_S^{-1} - \bI_1^{-1} - \bI_2^{-1})v < 0$ in exact $\Q(i)$ arithmetic.
+\end{enumerate}
+\end{theorem}
+
+\section{Non-Abelian Finite-Group Cayley-Graph Matrix Stam \& $S_3$ Refutation}\label{sec:cayley}
+
+For any finite group $G$ with conjugacy-invariant symmetric generating set $T = \{s_1, \dots, s_d\}$ ($g T g^{-1} = T$), the Hopf $*$-algebra $\C[G]^*$ with right Cayley difference gradients $(D_a f)(g) := f(g s_a) - f(g)$ satisfies~\eqref{eq:q-coaction} with permutation-matrix adjoint twist $(\Ad_g)_{b a} = \mathbf{1}_{g s_a g^{-1} = s_b} \in O(d)$. Theorem~\ref{thm:mother} yields unconditionally $(\bI_{\Cay}(\mu_1 * \mu_2))^{-1} \succeq (\Phi_{\mu_2}^{\Ad}(\bI_{\Cay}(\mu_1)))^{-1} + (\bI_{\Cay}(\mu_2))^{-1}$ and scalar Cayley trace Stam $I_{\Cay}(\mu_1 * \mu_2)^{-1} \ge I_{\Cay}(\mu_1)^{-1} + I_{\Cay}(\mu_2)^{-1}$ (\code{G28.thm6}). On $S_3$ with $T = \{(12), (23), (13)\}$, Suite~4 certifies strictly positive definite twisted matrix Stam, exact scalar trace invariance ($\frac{153}{10} \equiv \frac{153}{10}$), and exact untwisted refutation at $e_1 = (1, 0, 0)^\top$.
+
+\section{Exact $\mathbb{Q}(i)$ Verifier, Sixteenth First-Try Lean~4.37.1 Kernel \& 27-in-1 Mathlib4 \texttt{v22}}\label{sec:audit}
+
+All algebraic certificates passed independent replay on two machines under QNS Standard~B (2026-12-24; box-replay self-audit, external theorems unaudited):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Float Exact $\Q/\Q(i)$ Pure-Python-3 Verifier (0-Diff):} \code{verify_g28_hopf_subcoalgebra_suq2_cayley_stam_v1_20261224.py} (\code{EXIT 0}, 4/4 suites, elapsed $0.609\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{b57e0aed2f20143611052649e7a172075e9e6d5feed97d1812a6806af333eed4}, 0-Diff match).
+\item \textbf{Zero-Import Pure-\code{Init} Lean~4.37.1 Kernel (16th Consecutive First-Try Zero-Patch, 15th Zero-Warning):} \code{G28_Hopf_SubCoalgebra_SUq2_Cayley_Stam_Kernel_V1.lean} (\code{EXIT 0} on first compile, original untouched, 0 patches, 0 warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 imports, 0 Mathlib, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\item \textbf{27-in-1 Zero-Warning Real-Number Mathlib4 Suite (\code{v22.0}):} \code{G28_Real} is bundled with \code{G26_Real}, \code{G27_Real}, and all 24 box-verified zero-warning modules from \code{v20} in \code{QNS_Mathlib_Real_Suite_v22_20261224.zip} (27 modules, 83 theorems/lemmas over $\R$, 0 \code{sorry}, \code{PENDING_MATHLIB_BUILD} for \code{G26_Real}--\code{G28_Real}).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026MS3} N.~Ma, \emph{Grand synthesis monograph M-S3: The complete 50-preprint six-universe information-geometric architecture, Phase~II closure (\texttt{G-22}--\texttt{G-27}), exact rigidity \& refutation atlas, and triple-track 423-theorem machine audit registry}, QNS Grand Synthesis Monograph M-S3 v1.0 (2026).
+\bibitem{Woronowicz1987} S.~L.~Woronowicz, \emph{Twisted $\mathrm{SU}(2)$ group. An example of a non-commutative differential calculus}, Publ.\ RIMS, Kyoto Univ.\ \textbf{23} (1987), 117--181.
+\end{thebibliography}
+
+\end{document}

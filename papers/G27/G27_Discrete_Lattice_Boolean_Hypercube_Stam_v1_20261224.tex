@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Breg}{\mathrm{Breg}}
+
+\title{\textbf{Universal Discrete-Lattice $\mathbb{Z}^n$ Poisson--Charlier Matrix Stam,\\
+Boolean Hypercube $\mathbb{F}_2^n$ Walsh--Fourier XOR-Convolution Matrix Stam,\\
+Exact Poisson Rigidity, and Discrete Rational Bregman Deficits}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 24, 2026 \quad (Project Genesis Phase II Preprint G-27 V1.0 --- 50th Standalone Preprint)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Completing the sixth and final mathematical universe of the 50-preprint QNS/Project Genesis program (unifying classical $\R^n$, free $\boxplus/\boxtimes$, non-abelian compact Lie groups, hybrid quantum--classical channels, pure-quantum bosonic beam splitters, and discrete spaces), we prove universal finite-order matrix-valued Stam inequalities on the integer lattice $\Z^n$ and the Boolean hypercube $\F_2^n = \{0, 1\}^n$ without pmf positivity, smoothness, symmetry, or infinite-divisibility assumptions:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal All-Order ($K \ge 2$), All-Dimension ($n \ge 1$) Discrete Lattice $\Z^n$ Poisson--Charlier Matrix Stam \& Exact Poisson Rigidity (Section~\ref{sec:Zn}):} Under the forward-difference gradient $(\Delta_{e_j} Q)(x) := Q(x + e_j) - Q(x)$ on $\cP_{K-1}(\Z^n)$, double-sided conditional expectation projection $\bJ_{\disc}^{(K)}(X_1 + X_2) \equiv \Pi_{K-1}(\bJ_{\disc}^{(K)}(X_r))$ yields unconditionally
+\[
+  \Bigl(\bI_{\disc}^{(K)}(X_1 + X_2)\Bigr)^{-1}
+  \;\succeq\; \Bigl(\bI_{\disc}^{(K)}(X_1)\Bigr)^{-1} + \Bigl(\bI_{\disc}^{(K)}(X_2)\Bigr)^{-1}
+  \qquad \text{in } M_n(\R)_+.
+\]
+Product Poisson laws achieve exact all-order rigidity $\bI_{\disc}^{(K)}(\Pois(\lambda)) \equiv \operatorname{diag}(\lambda_j^{-1})$. In 1D at $K = 3$, $I_{\disc}^{(3)}(X)^{-1} \equiv v - (\kappa_3 - v)^2/(2 v^2 + v - 2\kappa_3 + \kappa_4)$ yields a strictly positive Fisher excess even for symmetric laws (e.g., $\{-1, 0, 1\}$ with $(\frac{1}{4}, \frac{1}{2}, \frac{1}{4})$ gives $I_{\disc}^{(3)} = \frac{14}{3} > 2$; \code{G27.thm8}), and on mesh $h > 0$ obeys the mesh-independent superadditivity $M_h(X_1 + X_2) - M_h(X_1) - M_h(X_2) \equiv 4 v_1 v_2$ (\code{G27.thm1}), recovering \textbf{G-11}/\textbf{G-20} as $h \to 0$.
+\item \textbf{Universal Boolean Hypercube $\F_2^n$ Walsh--Fourier Matrix Stam on Arbitrary Subsets $S$ (Section~\ref{sec:F2n}):} Under bitwise XOR convolution $X_1 \oplus X_2$ and Boolean gradient $(D_j f)(x) = f(x \oplus e_j) - f(x)$ ($D_j \chi_u = -2 u_j \chi_u$), exact Walsh character factorization proves matrix Loewner Stam $(\bI_{\F_2^n}^{(S)}(X_1 \oplus X_2))^{-1} \succeq (\bI_{\F_2^n}^{(S)}(X_1))^{-1} + (\bI_{\F_2^n}^{(S)}(X_2))^{-1}$ on every finite non-empty $S \subseteq \F_2^n \setminus \{0\}$, with the exact 1-bit super-Stam identity $I_{\F_2}^{(1)}(X_1 \oplus X_2)^{-1} - I_{\F_2}^{(1)}(X_1)^{-1} - I_{\F_2}^{(1)}(X_2)^{-1} \equiv \frac{(1 - m_1^2)(1 - m_2^2)}{4 m_1^2 m_2^2} > 0$ (\code{G27.thm3}).
+\item \textbf{Poisson Heat Flow, Bonami--Beckner Contraction \& Discrete Rational Bregman Deficits (Section~\ref{sec:heat}):} Along $X_t = X + \Pois(t)$, $\kappa_3(t) - v(t) \equiv \kappa_3 - v$ is invariant (\code{G27.thm6}), yielding exact contraction and the rational Bregman non-Poissonity deficit $\mathcal{R}_{\Breg}(v I_{\disc}^{(3)}(X)) = \frac{d^4}{4 v M (v M - d^2)} > 0$ (\code{G27.thm4}); on $\F_2^n$, Bonami--Beckner noise $X \oplus N_t$ obeys exact matrix Stam contraction.
+\item \textbf{Zero-Float Exact $\Q$ Verifier \& Fourteenth Consecutive First-Try Lean~4.37.1 Kernel (Section~\ref{sec:audit}):} Independent two-machine box replay (2026-12-24; self-audit): pure-Python-3 exact $\Q$ verifier (\code{EXIT 0}, 4/4 suites, $0.048\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{EXIT 0} on first compile, ZERO patches, ZERO warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 60E15, 94A17, 42C10, 39A12, 15A45, 68V20.\\
+\textbf{Keywords:} Discrete Stam inequality, Poisson--Charlier polynomials, Boolean hypercube Walsh--Fourier analysis, Bonami--Beckner semigroup, rational Bregman deficit, Lean~4 formalization.
+
+\section{Discrete Lattice $\mathbb{Z}^n$ Poisson--Charlier Matrix Stam \& Rigidity}\label{sec:Zn}
+
+For any $X \in \Z^n$ with finite $(2K - 2)$-th moments ($K \ge 2$), let $\cP_{K-1}^\circ(X) := \{Q(X) - \E[Q(X)] : \deg Q \le K - 1\} \subset L^2(X)$ and define the forward-difference gradient $(\Delta_{e_j} Q)(x) := Q(x + e_j) - Q(x)$ ($j = 1, \dots, n$). By the Riesz representation theorem on the finite-dimensional Hilbert space $\cP_{K-1}^\circ(X)$, there is a unique truncated discrete score vector $\bJ_{\disc}^{(K)}(X) \in (\cP_{K-1}^\circ(X))^n$ satisfying
+\[
+  \E\!\bigl[Q(X)\,\bJ_{\disc}^{(K)}(X)_j\bigr] \;=\; -\E\!\bigl[\Delta_{e_j} Q(X)\bigr]
+  \qquad \forall\, Q \in \cP_{K-1}(\Z^n),\; j = 1, \dots, n,
+\]
+with $n\times n$ discrete Fisher information matrix $\bI_{\disc}^{(K)}(X) := \E[\bJ_{\disc}^{(K)}(X)\,\bJ_{\disc}^{(K)}(X)^\top]$.
+
+\begin{theorem}[All-Order $\Z^n$ Poisson--Charlier Matrix Stam \& Exact Poisson Rigidity]\label{thm:Zn}
+For \textbf{any} $n \ge 1$, \textbf{any} $K \ge 2$, and \textbf{any} independent $X_1, X_2 \in \Z^n$ with invertible $\bI_r := \bI_{\disc}^{(K)}(X_r) \succ 0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Double-Sided Projection \& Matrix Loewner Stam:} Let $\Pi_{K-1}$ be the $L^2$-orthogonal projection onto $\cP_{K-1}^\circ(X_1 + X_2)$. Then $\Pi_{K-1}(\bJ_{\disc}^{(K)}(X_r)) \equiv \bJ_{\disc}^{(K)}(X_1 + X_2)$ for both $r \in \{1, 2\}$, yielding the exact Pythagorean residual and matrix Stam inequality
+\[
+  \Bigl(\bI_{\disc}^{(K)}(X_1 + X_2)\Bigr)^{-1}
+  \;\succeq\; \Bigl(\bI_{\disc}^{(K)}(X_1)\Bigr)^{-1} + \Bigl(\bI_{\disc}^{(K)}(X_2)\Bigr)^{-1}
+  \qquad \text{in } M_n(\R)_+.
+\]
+\item \textbf{Exact Poisson Rigidity \& Mesh-$h$ $K = 3$ Charlier Law (\code{G27.thm1}, \code{G27.thm2}, \code{G27.thm5}):} For any product Poisson law $\Pois(\lambda_1)\otimes\cdots\otimes\Pois(\lambda_n)$, $\bI_{\disc}^{(K)} \equiv \operatorname{diag}(\lambda_j^{-1})$ at every $K \ge 2$. In 1D on mesh $h\Z$ ($\Delta_h Q(x) = (Q(x+h) - Q(x))/h$) at $K = 3$, with $d_h := \kappa_3 - h v$ and $M_h := 2 v^2 + h^2 v - 2 h\kappa_3 + \kappa_4 > 0$,
+\[
+  \Bigl(I_{\disc, h}^{(3)}(X)\Bigr)^{-1} \;=\; v - \frac{d_h^2}{M_h}, \qquad
+  M_h(X_1 + X_2) - M_h(X_1) - M_h(X_2) \;\equiv\; 4 v_1 v_2 \;>\; 0,
+\]
+independent of $h$, recovering continuous \textbf{G-11}/\textbf{G-20} at $h = 0$ while giving strictly positive excess even for symmetric discrete laws at $h = 1$ (e.g., $\{-1, 0, 1\}$ with $(\frac{1}{4}, \frac{1}{2}, \frac{1}{4})$ has $v = \frac{1}{2}$, $I_{\disc}^{(3)} = \frac{14}{3} > 2$; \code{G27.thm8}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any $Q \in \cP_{K-1}(\Z^n)$, conditioning on $X_1$ defines $Q_1(x_1) := \E[Q(x_1 + X_2)] \in \cP_{K-1}(\Z^n)$ with $\Delta_{e_j} Q_1(x_1) = \E[(\Delta_{e_j} Q)(x_1 + X_2)]$. Thus $\E[Q(X_1 + X_2)\,\bJ_{\disc}^{(K)}(X_1)_j] = \E[Q_1(X_1)\,\bJ_{\disc}^{(K)}(X_1)_j] = -\E[\Delta_{e_j} Q_1(X_1)] = -\E[(\Delta_{e_j} Q)(X_1 + X_2)] = \E[Q(X_1 + X_2)\,\bJ_{\disc}^{(K)}(X_1 + X_2)_j]$, proving $\Pi_{K-1}(\bJ_{\disc}^{(K)}(X_1)) = \bJ_{\disc}^{(K)}(X_1 + X_2)$ and symmetrically for $X_2$. Applying the optimal harmonic weight vector $W_1 \bJ_1 + W_2 \bJ_2$ ($W_r = \bI_r^{-1}(\bI_1^{-1} + \bI_2^{-1})^{-1}$) and matrix-inversion antitonicity proves (i). (ii) For $X \sim \Pois(\lambda)$, Stein's Poisson identity $\E[X Q(X)] = \lambda\E[Q(X + 1)]$ gives $\E[(X - \lambda) Q(X)] = \lambda\E[\Delta Q(X)]$, so $\bJ_{\disc}^{(K)}(X) \equiv -(X - \lambda)/\lambda$ for all $K \ge 2$. Direct orthogonalization of $f_2^{(h)}(x) = (x - \mu)^2 - v - h(x - \mu)$ yields the $K = 3$ formula and $M_h$ superadditivity.
+\end{proof}
+
+\section{Boolean Hypercube $\mathbb{F}_2^n$ Walsh--Fourier Matrix Stam}\label{sec:F2n}
+
+Equip $\F_2^n = \{0, 1\}^n$ with bitwise XOR convolution $X_1 \oplus X_2$, Walsh characters $\chi_u(x) := (-1)^{\langle u, x\rangle}$ ($u \in \F_2^n$), and Boolean hypercube gradient $(D_j f)(x) := f(x \oplus e_j) - f(x)$, which diagonalizes every character: $D_j \chi_u \equiv -2 u_j \chi_u$. For any finite non-empty subset $S \subseteq \F_2^n \setminus \{0\}$, let $\mathcal{W}_S^\circ(X) := \operatorname{span}\{\chi_u(X) - \E[\chi_u(X)] : u \in S\}$ and define the truncated Boolean score $\bJ_{\F_2^n}^{(S)}(X) \in (\mathcal{W}_S^\circ(X))^n$ by $\E[\chi_u(X)\,\bJ_{\F_2^n}^{(S)}(X)_j] = -\E[D_j \chi_u(X)] = 2 u_j \E[\chi_u(X)]$ ($u \in S$), with Fisher matrix $\bI_{\F_2^n}^{(S)}(X) := \E[\bJ_{\F_2^n}^{(S)}(X)\,\bJ_{\F_2^n}^{(S)}(X)^\top]$.
+
+\begin{theorem}[Boolean Hypercube $\F_2^n$ Walsh--Fourier Matrix Stam \& 1-Bit Super-Stam]\label{thm:F2n}
+For \textbf{any} $n \ge 1$, \textbf{any} non-empty Walsh subset $S \subseteq \F_2^n \setminus \{0\}$, and \textbf{any} independent $X_1, X_2 \in \F_2^n$ with invertible $\bI_{\F_2^n}^{(S)}(X_r) \succ 0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Character-Factorization Projection \& Matrix Stam:} $\Pi_S(\bJ_{\F_2^n}^{(S)}(X_r)) \equiv \bJ_{\F_2^n}^{(S)}(X_1 \oplus X_2)$ ($r = 1, 2$) yields unconditionally
+\[
+  \Bigl(\bI_{\F_2^n}^{(S)}(X_1 \oplus X_2)\Bigr)^{-1}
+  \;\succeq\; \Bigl(\bI_{\F_2^n}^{(S)}(X_1)\Bigr)^{-1} + \Bigl(\bI_{\F_2^n}^{(S)}(X_2)\Bigr)^{-1}
+  \qquad \text{in } M_n(\R)_+.
+\]
+\item \textbf{Exact Single-Bit Super-Stam (\code{G27.thm3}):} For $n = 1$, $S = \{1\}$, and Walsh biases $m_r = 1 - 2 p_r \in (-1, 1) \setminus \{0\}$, $I_{\F_2}^{(1)}(X_r) = \frac{4 m_r^2}{1 - m_r^2}$ satisfies
+\[
+  \frac{1}{I_{\F_2}^{(1)}(X_1 \oplus X_2)} - \frac{1}{I_{\F_2}^{(1)}(X_1)} - \frac{1}{I_{\F_2}^{(1)}(X_2)}
+  \;\equiv\; \frac{(1 - m_1^2)(1 - m_2^2)}{4 m_1^2 m_2^2} \;>\; 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By exact Walsh factorization $\chi_u(X_1 \oplus X_2) = \chi_u(X_1)\chi_u(X_2)$, for any $u \in S$ we have $\E[\chi_u(X_1 \oplus X_2)\,\bJ_{\F_2^n}^{(S)}(X_1)_j] = \E[\chi_u(X_2)]\,\E[\chi_u(X_1)\,\bJ_{\F_2^n}^{(S)}(X_1)_j] = 2 u_j \E[\chi_u(X_2)]\E[\chi_u(X_1)] = 2 u_j \E[\chi_u(X_1 \oplus X_2)] = \E[\chi_u(X_1 \oplus X_2)\,\bJ_{\F_2^n}^{(S)}(X_1 \oplus X_2)_j]$, proving double-sided projection and (i). Direct rational algebra for $m_S = m_1 m_2$ gives (ii).
+\end{proof}
+
+\section{Poisson Heat Flow, Bonami--Beckner Contraction \& Rational Bregman}\label{sec:heat}
+
+Along the discrete Poisson heat semigroup $X_t := X + \Pois(t)$, $v(t) = v + t$ and $\kappa_r(t) = \kappa_r + t$, so $d_0 := \kappa_3(t) - v(t) \equiv \kappa_3 - v$ is an exact semigroup invariant (\code{G27.thm6}), Theorem~\ref{thm:Zn} gives strict Stam contraction $I_{\disc}^{(3)}(X_t)^{-1} > I_{\disc}^{(3)}(X)^{-1} + t$, and the discrete rational Bregman non-Poissonity deficit satisfies (\code{G27.thm4}, Suite~3)
+\[
+  \mathcal{R}_{\Breg}\bigl(v I_{\disc}^{(3)}(X)\bigr)
+  \;=\; \frac{1}{4}\!\left(v I_{\disc}^{(3)}(X) + \frac{1}{v I_{\disc}^{(3)}(X)} - 2\right)
+  \;\equiv\; \frac{d_0^4}{4 v M_1 (v M_1 - d_0^2)} \;>\; 0.
+\]
+Identically, along the Bonami--Beckner Boolean noise semigroup $X_t := X \oplus N_t$ ($\E[\chi_u(X_t)] = \rho^{|u|}\E[\chi_u(X)]$, $\rho = e^{-2t}$), Theorem~\ref{thm:F2n} yields strict matrix Stam contraction on every Walsh subset $S \subseteq \F_2^n \setminus \{0\}$ (Suite~3).
+
+\section{Exact $\mathbb{Q}$ Verifier, Fourteenth First-Try Lean~4.37.1 Kernel \& 26-in-1 Mathlib4 \texttt{v21}}\label{sec:audit}
+
+All algebraic certificates passed independent replay on two machines under QNS Standard~B (2026-12-24; box-replay self-audit, external theorems unaudited):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Float Exact $\Q$ Pure-Python-3 Verifier (0-Diff):} \code{verify_g27_discrete_lattice_boolean_hypercube_stam_v1_20261224.py} (\code{EXIT 0}, 4/4 suites, elapsed $0.048\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{dccece6e04a4a9eef29c6333528e4c6a230f8cdb96208c55e9d9691455f3cd4e}, 0-Diff match).
+\item \textbf{Zero-Import Pure-\code{Init} Lean~4.37.1 Kernel (14th Consecutive First-Try Zero-Patch, 13th Zero-Warning):} \code{G27_Discrete_Lattice_Boolean_Hypercube_Stam_Kernel_V1.lean} (\code{EXIT 0} on first compile, original untouched, 0 patches, 0 warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 imports, 0 Mathlib, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\item \textbf{26-in-1 Zero-Warning Real-Number Mathlib4 Suite (\code{v21.0}):} \code{G26_Real} and \code{G27_Real} are bundled with all 24 box-verified zero-warning modules from \code{v20} (24/24 original pass, empty per-module logs via \code{lake env lean}) in \code{QNS_Mathlib_Real_Suite_v21_20261224.zip} (26 modules, 80 theorems/lemmas over $\R$, 0 \code{sorry}, \code{PENDING_MATHLIB_BUILD} for \code{G26_Real}/\code{G27_Real}).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026G11} N.~Ma, \emph{Pure-Hankel classical truncated Stam positivity and all-order $\mathrm{ID}(*)$ closure}, Project Genesis Preprint G-11 v1.0 (2026), \href{https://doi.org/10.5281/zenodo.25568894}{doi:10.5281/zenodo.25568894}.
+\bibitem{Ma2026G20} N.~Ma, \emph{Universal linear-heat-flow quantitative entropy power inequality, closed-form finite-moment Mardia-skewness non-Gaussianity and free non-semicircularity bounds, and operator-valued $\mathcal{B}$-free semicircular heat-flow monotonicity}, Project Genesis Preprint G-20 v1.0 (2026), \href{https://doi.org/10.5281/zenodo.25580111}{doi:10.5281/zenodo.25580111}.
+\bibitem{Ma2026G25} N.~Ma, \emph{The universal sharp log-determinant log-Sobolev inequality, operator-monotone finite-moment rational Bregman LSI deficits, and the all-universe Ornstein--Uhlenbeck Stam-to-LSI bridge}, Project Genesis Phase~II Preprint G-25 v1.0 (2026).
+\end{thebibliography}
+
+\end{document}

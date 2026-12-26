@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Haar}{\mathrm{Haar}}
+\newcommand{\SLD}{\mathrm{SLD}}
+\newcommand{\KMB}{\mathrm{KMB}}
+\newcommand{\RLD}{\mathrm{RLD}}
+\newcommand{\WY}{\mathrm{WY}}
+
+\title{\textbf{Universal Hybrid Quantum--Classical Compact Lie Group\\
+Petz-Monotone Matrix Stam Inequality: Exact Two-Term\\
+Concavity-Plus-Pythagorean Residual, Non-Abelian Untwisted\\
+Refutation on $\mathrm{SU}(2)$, and ODE-Free Quantum KMB Heat-Flow EPI}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 24, 2026 \quad (Project Genesis Phase II Preprint G-24 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We weld the quantum Kubo--Mori--Bogoliubov (KMB) information-geometric branch (\textbf{M-D3}/\textbf{G-1}~\cite{Ma2026MD3}) with the non-abelian compact Lie group Stam and heat-flow EPI engine (\textbf{G-20}/\textbf{G-22}~\cite{Ma2026G20,Ma2026G22}), establishing a universal hybrid quantum--classical Petz-monotone matrix Stam inequality across \textbf{every symmetric Petz metric $f$}, \textbf{every compact connected Lie group $G$}, \textbf{every faithful quantum state $\rho \in \cD(\cH)$}, and \textbf{every classical group measure $\mu \in \mathcal{P}(G)$}:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal Hybrid Quantum--Classical Petz-Monotone Matrix Stam (Section~\ref{sec:hybrid}):} For any unitary representation $\pi : G \to U(\cH)$ with Hermitian generators $H_a := i\,d\pi(X_a)$, Clebsch--Gordan classical representation set $\Lambda_\pi := \operatorname{irrep}(\pi \otimes \bar{\pi}) \setminus \{\mathbf{1}\}$, and quantum group-convolution channel $\rho * \mu := \int_G V_g \rho V_g^*\,d\mu(g)$, dual variational optimization in the Petz-$f$ inner product splits the Stam residual into two non-negative terms---an exact \textbf{Kubo--Ando Petz concavity defect} ($\equiv 0$ iff $f = f_{\SLD}$, strictly positive for every non-SLD metric!) plus an exact \textbf{Hilbert-space Pythagorean residual}---yielding unconditionally
+\[
+  \Bigl(\bJ_f(\rho * \mu)\Bigr)^{-1}
+  \;\succeq\; \Bigl(\Phi_\mu^{\Ad}\bigl(\bJ_f(\rho)\bigr)\Bigr)^{-1}
+  + \Bigl(\bJ_R^{(\Lambda_\pi)}(\mu)\Bigr)^{-1}
+  \qquad \text{in } M_d(\R)_+,
+\]
+and the untwisted scalar Casimir trace Stam inequality $I_f(\rho * \mu)^{-1} \ge I_f(\rho)^{-1} + I_G^{(\Lambda_\pi)}(\mu)^{-1}$.
+\item \textbf{Exact Sylvester $\Q(i)$ Evaluation of Kubo--Ando Extreme Petz Metrics \& Non-Abelian Untwisted Matrix Refutation on $\mathrm{SU}(2)$ (Section~\ref{sec:refute}):} For every rational Kubo--Ando extreme Petz generator $f_s(t) = \frac{1+s}{2}\bigl(\frac{t}{t+s} + \frac{t}{1+st}\bigr)$ ($s \in [0, 1] \cap \Q$, spanning SLD at $s = 0$ and RLD at $s = 1$; \code{G24.thm1}--\code{G24.thm5}), exact $4\times 4$ Sylvester superoperators compute $\bJ_{f_s}$ without eigendecomposition. On the $2$-qubit system $V_q = \pi_{1/2}(q) \otimes I_2$ ($\Lambda_\pi = \{1\}$) over $\mathrm{SU}(2, \Q)$, the explicit unit vector $e_1 = (1, 0, 0)^\top$ refutes naive untwisted hybrid matrix Stam simultaneously for SLD ($s=0$), $f_{1/3}$, $f_{1/2}$, and RLD ($s=1$), proving $\Phi_\mu^{\Ad}$ is structurally mandatory in hybrid quantum--classical convolution.
+\item \textbf{ODE-Free Quantum KMB Bi-Invariant Lindblad Heat-Flow EPI (Section~\ref{sec:kmb}):} Along the bi-invariant quantum group-diffusion semigroup $\partial_t \rho_t = -\sum_{a=1}^d [H_a, [H_a, \rho_t]]$ ($\rho_t = \rho * h_t$), Petz's quantum de Bruijn identity $-\frac{d}{dt} D_{\mathrm{KL}}(\rho_t \| \rho_{\mathrm{eq}}) = I_{\KMB}(\rho_t)$ yields an ODE-free quantitative hybrid EPI (\code{G24.thm6}).
+\item \textbf{Zero-Float Exact $\Q(i)$ Verifier \& Eleventh Consecutive First-Try Lean~4.37.1 Kernel (Section~\ref{sec:audit}):} Independent two-machine box replay (2026-12-24; self-audit): pure-Python-3 exact $\Q/\Q(i)$ verifier (\code{EXIT 0}, 4/4 suites, $0.270\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{EXIT 0} on first compile, ZERO patches, ZERO warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 81P45, 94A17, 46L53, 22E30, 15A45, 68V20.\\
+\textbf{Keywords:} Quantum Petz Fisher information, Kubo--Mori--Bogoliubov metric, hybrid quantum--classical Stam inequality, compact Lie group channel, Lindblad heat-flow EPI, Lean~4 formalization.
+
+\section{Universal Hybrid Quantum--Classical Petz-Monotone Matrix Stam}\label{sec:hybrid}
+
+Let $G$ be a compact connected Lie group ($\dim\g = d$, orthonormal basis $\{X_1, \dots, X_d\}$ under an $\Ad$-invariant inner product, $\Ad_g \in O(\g)$), and let $\pi : G \to U(\cH)$ be a finite-dimensional unitary representation ($V_g := \pi(g)$) with Hermitian generators $H_a := i\,d\pi(X_a)$ ($V_{e^{t X_a}} = e^{-i t H_a}$). Let $\Lambda_\pi := \operatorname{irrep}(\pi \otimes \bar{\pi}) \setminus \{\mathbf{1}\} \subset \widehat{G}$ denote the finite set of non-trivial irreducible constituents of the adjoint representation $g \mapsto V_g (\cdot) V_g^*$ on $\cB(\cH)$. For any faithful state $\rho \in \cD_+(\cH)$ and any probability measure $\mu \in \mathcal{P}(G)$, define the quantum group-convolution state
+\[
+  \sigma \;:=\; \rho * \mu \;:=\; \int_G V_g \rho V_g^*\,d\mu(g) \;\in\; \cD_+(\cH).
+\]
+For any symmetric operator-monotone Petz function $f : (0, \infty) \to (0, \infty)$ ($f(1) = 1$, $t f(1/t) = f(t)$), define the Petz multiplication superoperator $\cJ_{\rho, f} := R_\rho\, f(L_\rho R_\rho^{-1})$ (where $L_\rho(A) = \rho A$, $R_\rho(A) = A \rho$), inner product $\langle A, B \rangle_{\rho, f} := \Tr(A^* \cJ_{\rho, f}(B))$, Petz logarithmic derivative $L_{\rho, f}(X_a) := \cJ_{\rho, f}^{-1}(-i[H_a, \rho])$, and $d\times d$ Petz quantum Fisher information matrix
+\[
+  \bigl(\bJ_f(\rho)\bigr)_{a, b} \;:=\; \bigl\langle L_{\rho, f}(X_a),\, L_{\rho, f}(X_b) \bigr\rangle_{\rho, f}
+  \;=\; \Tr\!\Bigl((-i[H_a, \rho])^*\,\cJ_{\rho, f}^{-1}(-i[H_b, \rho])\Bigr).
+\]
+Crucially, by the Kubo--Ando representation $f(t) = \int_{[0, 1]} f_s(t)\,d\nu_f(s)$ over the rational extreme generators $f_s(t) := \frac{1+s}{2}\bigl(\frac{t}{t+s} + \frac{t}{1+st}\bigr)$, the quadratic form $\rho \mapsto \langle A, A \rangle_{\rho, f}$ is \textbf{concave} on $\cD_+(\cH)$ for every Petz $f$ (affine iff $f = f_{\SLD}$).
+
+\begin{theorem}[Universal Hybrid Quantum--Classical Petz-Monotone Matrix Stam]\label{thm:hybrid}
+For \textbf{every} compact connected Lie group $G$, \textbf{every} finite-dimensional unitary representation $V_g = \pi(g)$, \textbf{every} symmetric Petz function $f$, \textbf{every} faithful quantum state $\rho \in \cD_+(\cH)$, and \textbf{every} probability measure $\mu \in \mathcal{P}(G)$ (zero smoothness, centrality, symmetry, or $\mathrm{ID}$ assumptions) with invertible $\bJ_q := \bJ_f(\rho) \succ 0$ and $\bJ_{\mathrm{cl}} := \bJ_R^{(\Lambda_\pi)}(\mu) \succ 0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Two-Term Concavity-Plus-Pythagorean Residual \& Adjoint-Twisted Hybrid Matrix Stam:} Let $\Phi_\mu^{\Ad}(M) := \int_G \Ad_g M \Ad_g^\top\,d\mu(g)$ and $\widetilde{\bJ}_q := \Phi_\mu^{\Ad}(\bJ_f(\rho))$. For every vector $v \in \R^d$ and Hermitian $A \in \cB(\cH)$, with $W_1 := \widetilde{\bJ}_q^{-1}(\widetilde{\bJ}_q^{-1} + \bJ_{\mathrm{cl}}^{-1})^{-1}$, $W_2 := \bJ_{\mathrm{cl}}^{-1}(\widetilde{\bJ}_q^{-1} + \bJ_{\mathrm{cl}}^{-1})^{-1}$, $A_g := V_g^* A V_g$, and $Y_v(g) := L_{\rho, f}(\Ad_{g^{-1}} W_1 v) + \langle W_2 v, \bJ_R^{(\Lambda_\pi)}(g)\rangle I_{\cH}$,
+\begin{align*}
+  \Delta_{\mathrm{conc}, f}(A) &\;:=\; \langle A, A \rangle_{\rho * \mu, f} - \int_G \langle A_g, A_g \rangle_{\rho, f}\,d\mu(g) \;\ge\; 0, \\
+  \Bigl(\bJ_f(\rho * \mu)\Bigr)^{-1}
+  &\;\succeq\; \Bigl(\Phi_\mu^{\Ad}\bigl(\bJ_f(\rho)\bigr)\Bigr)^{-1}
+  + \Bigl(\bJ_R^{(\Lambda_\pi)}(\mu)\Bigr)^{-1}
+  \qquad \text{in } M_d(\R)_+.
+\end{align*}
+\item \textbf{Unconditional Untwisted Scalar Casimir Trace Stam:} With $I_f(\rho) := \Tr(\bJ_f(\rho))$ and $I_G^{(\Lambda_\pi)}(\mu) := \Tr(\bJ_R^{(\Lambda_\pi)}(\mu))$,
+\[
+  \frac{1}{I_f(\rho * \mu)} \;\ge\; \frac{1}{I_f(\rho)} + \frac{1}{I_G^{(\Lambda_\pi)}(\mu)}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any $v \in \R^d$ and $A = A^* \in \cB(\cH)$, let $\dot{\sigma}_v := -i[H_v, \rho * \mu]$ where $H_v := \sum_a v_a H_a$. Since $V_g^* H_v V_g = H_{\Ad_{g^{-1}} v}$, we have
+\[
+  \Tr(A\,\dot{\sigma}_v)
+  \;=\; \int_G \Tr\!\bigl(A_g\,(-i[H_{\Ad_{g^{-1}} v}, \rho])\bigr)\,d\mu(g)
+  \;=\; \int_G \bigl\langle A_g,\, L_{\rho, f}(\Ad_{g^{-1}} v) \bigr\rangle_{\rho, f}\,d\mu(g).
+\]
+Simultaneously, the function $g \mapsto \Tr(A\,V_g \rho V_g^*) = \Tr(A_g \rho)$ belongs to $\operatorname{span}\{\mathbf{1}\} \oplus V_{\Lambda_\pi}(g)$, so by definition of the truncated classical score $\bJ_R^{(\Lambda_\pi)}(g)$ of \textbf{G-22}~\cite{Ma2026G22},
+\begin{align*}
+  \Tr(A\,\dot{\sigma}_v)
+  &\;=\; \left.\frac{d}{dt}\right|_{t=0}\!\int_G \Tr(A\,V_{e^{t X_v} g}\rho V_{e^{t X_v} g}^*)\,d\mu(g)
+  \;=\; \int_G \Tr(A_g \rho)\,\langle v, \bJ_R^{(\Lambda_\pi)}(g)\rangle\,d\mu(g) \\
+  &\;=\; \int_G \bigl\langle A_g,\, \langle v, \bJ_R^{(\Lambda_\pi)}(g)\rangle I_{\cH} \bigr\rangle_{\rho, f}\,d\mu(g),
+\end{align*}
+using $\cJ_{\rho, f}(I_{\cH}) = \rho$ (since $f(1) = 1$). Combining both identities with $W_1 + W_2 = I_d$ gives $\Tr(A\,\dot{\sigma}_v) = \int_G \langle A_g, Y_v(g)\rangle_{\rho, f}\,d\mu(g)$. Pointwise orthogonality holds identically:
+\[
+  \bigl\langle L_{\rho, f}(X_a),\, I_{\cH} \bigr\rangle_{\rho, f}
+  \;=\; \Tr\!\bigl(\cJ_{\rho, f}(L_{\rho, f}(X_a))^*\,I_{\cH}\bigr)
+  \;=\; \Tr(-i[H_a, \rho]) \;=\; 0.
+\]
+Hence the second moment of $Y_v(g)$ decomposes orthogonally without cross terms:
+\[
+  \int_G \langle Y_v(g), Y_v(g)\rangle_{\rho, f}\,d\mu(g)
+  \;=\; v^\top\!\bigl(W_1^\top \widetilde{\bJ}_q W_1 + W_2^\top \bJ_{\mathrm{cl}} W_2\bigr)v
+  \;=\; v^\top\!\bigl(\widetilde{\bJ}_q^{-1} + \bJ_{\mathrm{cl}}^{-1}\bigr)^{-1} v.
+\]
+By Cauchy--Schwarz in $L^2(\mu; (\cB(\cH), \langle\cdot,\cdot\rangle_{\rho, f}))$ and Kubo--Ando concavity (deficit $\Delta_{\mathrm{conc}, f}(A) \ge 0$),
+\begin{align*}
+  \bigl|\Tr(A\,\dot{\sigma}_v)\bigr|^2
+  &\;\le\; \Bigl(\int_G \langle A_g, A_g\rangle_{\rho, f}\,d\mu(g)\Bigr)\,\Bigl(v^\top(\widetilde{\bJ}_q^{-1} + \bJ_{\mathrm{cl}}^{-1})^{-1} v\Bigr) \\
+  &\;\le\; \langle A, A\rangle_{\rho * \mu, f}\,\Bigl(v^\top(\widetilde{\bJ}_q^{-1} + \bJ_{\mathrm{cl}}^{-1})^{-1} v\Bigr).
+\end{align*}
+Taking the supremum over $A \ne 0$ yields $v^\top \bJ_f(\rho * \mu) v \le v^\top(\widetilde{\bJ}_q^{-1} + \bJ_{\mathrm{cl}}^{-1})^{-1} v$ for all $v \in \R^d$, and matrix-inversion antitonicity yields (i). (ii) follows identically by summing the scalar bound over an orthonormal basis $\{e_a\}_{a=1}^d$ and using $\Tr(\widetilde{\bJ}_q) = \Tr(\bJ_q)$.
+\end{proof}
+
+\section{Exact Sylvester $\mathbb{Q}(i)$ Petz Formulation \& $\mathrm{SU}(2)$ Untwisted Refutation}\label{sec:refute}
+
+For every rational Kubo--Ando extreme parameter $s \in [0, 1] \cap \Q$, the superoperator $\cJ_{\rho, f_s}$ satisfies $\cJ_{\rho, f_0} = \frac{1}{2}(L_\rho + R_\rho)$ (SLD), $\cJ_{\rho, f_1}^{-1} = \frac{1}{2}(L_\rho^{-1} + R_\rho^{-1})$ (RLD), and $\cJ_{\rho, f_s} = \frac{1+s}{2} L_\rho R_\rho\bigl((L_\rho + s R_\rho)^{-1} + (s L_\rho + R_\rho)^{-1}\bigr)$ for $0 < s < 1$ (\code{G24.thm1}--\code{G24.thm4}, \code{G24.thm8}). Thus $\bJ_{f_s}(\rho)$ and $\Delta_{\mathrm{conc}, f_s}(A)$ are computable in exact $\Q(i)$ arithmetic with zero floating-point error and zero eigendecomposition.
+
+\begin{proposition}[Exact Non-Abelian Untwisted Hybrid Matrix Refutation Across All Petz Extremes]\label{prop:refute}
+On the $2$-qubit system $\cH = \C^2 \otimes \C^2$ with representation $V_q = \pi_{1/2}(q) \otimes I_2$ ($\Lambda_\pi = \{1\}$, $\dim V_{\Lambda_\pi} = 9$), let $\rho := \frac{1}{2}(\rho_A \otimes |0\rangle\langle 0| + \rho_B \otimes |1\rangle\langle 1|)$ with non-commuting blocks $\rho_A = \frac{1}{2}(I + \frac{23}{25}\sigma_y)$, $\rho_B = \frac{1}{2}(I + \frac{1}{5}\sigma_x)$, and let $\mu \in \mathcal{P}(\mathrm{SU}(2, \Q))$ be the $10$-point rational-quaternion ensemble of Suite~2 in \code{verify_g24}. Then for \textbf{all four} exact Petz metrics $s \in \{0\,(\SLD),\, \frac{1}{3},\, \frac{1}{2},\, 1\,(\RLD)\}$, the adjoint-twisted hybrid Stam gap of Theorem~\ref{thm:hybrid}(i) is strictly positive definite, while the explicit integer unit vector $e_1 = (1, 0, 0)^\top \in \Z^3$ satisfies $e_1^\top\bigl(\bJ_{f_s}(\rho * \mu)^{-1} - \bJ_{f_s}(\rho)^{-1} - \bJ_R^{(\{1\})}(\mu)^{-1}\bigr) e_1 < 0$ in exact rational arithmetic.
+\end{proposition}
+
+\section{ODE-Free Quantum KMB Bi-Invariant Lindblad Heat-Flow EPI}\label{sec:kmb}
+
+Let $\rho_t := \rho * h_t$ evolve under the bi-invariant Lindblad group-diffusion semigroup $\partial_t \rho_t = -\sum_{a=1}^d [H_a, [H_a, \rho_t]]$ with equilibrium state $\rho_{\mathrm{eq}} := \rho * \Haar_G$. Because $h_t$ is central on $G$, $(\rho * h_{c_1 t}) * (\mu * h_{c_2 t}) \equiv (\rho * \mu) * h_t$ for all $c_1 + c_2 = 1$.
+
+\begin{corollary}[ODE-Free Quantum KMB Hybrid Heat-Flow EPI (\code{G24.thm6})]\label{cor:kmb}
+For any faithful $\rho \in \cD_+(\cH)$, any $\mu \in \mathcal{P}(G)$, and any $c_1 + c_2 = 1$ ($c_r > 0$), Petz's exact quantum de Bruijn identity $-\frac{d}{dt} D_{\mathrm{KL}}(\rho_t \| \rho_{\mathrm{eq}}) = I_{\KMB}(\rho_t)$ combined with Theorem~\ref{thm:hybrid}(ii) yields
+\begin{align*}
+  &c_1 D_{\mathrm{KL}}(\rho \| \rho_{\mathrm{eq}}) + c_2 D_{\mathrm{KL}}(\mu \| \Haar_G) - D_{\mathrm{KL}}(\rho * \mu \| \rho_{\mathrm{eq}}) \\
+  &\quad \ge\; \int_0^\infty \!\left[c_1^2 I_{\KMB}(\rho_{c_1 t}) + c_2^2 I_G^{\mathrm{cl}}(\mu_{c_2 t}) - \bigl(I_{\KMB}(\rho_{c_1 t})^{-1} + I_G^{\mathrm{cl}}(\mu_{c_2 t})^{-1}\bigr)^{-1}\right]\!dt \;\ge\; 0.
+\end{align*}
+\end{corollary}
+
+\section{Exact $\mathbb{Q}(i)$ Verifier \& Eleventh Consecutive First-Try Lean~4.37.1 Audits}\label{sec:audit}
+
+All algebraic certificates passed independent replay on two machines under QNS Standard~B (2026-12-24; box-replay self-audit, external theorems unaudited):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Float Exact $\Q/\Q(i)$ Pure-Python-3 Verifier (0-Diff):} \code{verify_g24_quantum_petz_hybrid_lie_group_stam_v1_20261224.py} (\code{EXIT 0}, 4/4 suites, elapsed $0.270\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{8c4e34824c640b3bb51cda9f89e42fc280639cfccf47ea0a11f17a80145b9e14}, 0-Diff match).
+\item \textbf{Zero-Import Pure-\code{Init} Lean~4.37.1 Kernel (11th Consecutive FIRST-TRY ZERO-PATCH, 10th Consecutive ZERO-WARNING):} \code{G24_Quantum_Petz_Hybrid_Lie_Group_Stam_Kernel_V1.lean} (\code{EXIT 0} on first compile, original untouched, 0 patches, 0 warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 imports, 0 Mathlib, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\item \textbf{Real-Number Mathlib4 Lake Suite (23-in-1 \code{v19.0}):} \code{G24_Mathlib_Real_Quantum_Petz_Hybrid_Stam_V1.lean} is bundled with all 20 prior modules (including the exact box-verified \code{G6_Real} fix from \code{mathlib-v18-box-build-report.md}) plus \code{G22_Real} and \code{G23_Real} in \code{QNS_Mathlib_Real_Suite_v19_20261224.zip} (23 modules, 71 theorems/lemmas over $\R$, 0 \code{sorry}, \code{PENDING_MATHLIB_BUILD} for the 3 new Phase~II modules).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026MD3} N.~Ma, \emph{Free-fermion KMB pinching, QMLSI, and the $N=3$ Pythagorean-comma dephasing boundary}, QNS Origin Series~III Preprint M-D3 v3.0 (2026), \href{https://doi.org/10.5281/zenodo.25554707}{doi:10.5281/zenodo.25554707}.
+\bibitem{Ma2026G20} N.~Ma, \emph{Universal linear-heat-flow quantitative entropy power inequality, closed-form finite-moment Mardia-skewness non-Gaussianity and free non-semicircularity bounds, and operator-valued $\mathcal{B}$-free semicircular heat-flow monotonicity}, Project Genesis Preprint G-20 v1.0 (2026), \href{https://doi.org/10.5281/zenodo.25580111}{doi:10.5281/zenodo.25580111}.
+\bibitem{Ma2026G22} N.~Ma, \emph{Non-abelian compact Lie group Peter--Weyl matrix-valued Stam inequality: exact adjoint-twisted Pythagorean residual, unconditional Casimir trace Stam, non-abelian untwisted matrix refutation on $\mathrm{SO}(3)$, and exact closed-form $\mathrm{SU}(2)$ bi-invariant heat-flow KL divergence bounds}, Project Genesis Phase~II Preprint G-22 v1.0 (2026).
+\end{thebibliography}
+
+\end{document}

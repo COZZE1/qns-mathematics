@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+\emergencystretch=6em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\SLD}{\mathrm{SLD}}
+\newcommand{\RLD}{\mathrm{RLD}}
+\newcommand{\LSI}{\mathrm{LSI}}
+\newcommand{\Cas}{\mathrm{Cas}}
+
+\title{\textbf{Grand Synthesis Monograph M-S4: The Universal Hopf / Compact Quantum Group\\
+Non-Commutative Stam Architecture --- Chiral Duality, Kac vs.\ Non-Kac $\mathrm{SLD}$\\
+Dichotomy, Banica--Speicher Free Quantum Groups, and $q$-Gibbs LSI Sandwiches}\\[0.4em]
+\large Project Genesis Phase III Closure (\textbf{G-28}--\textbf{G-31}) \& Complete 54-Preprint Archive Registry}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 24, 2026 \quad (Grand Synthesis Monograph M-S4 v1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This fourth Grand Synthesis Monograph (\textbf{M-S4 v1.0}) closes \textbf{Project Genesis Phase~III} (\textbf{G-28}--\textbf{G-31}~\cite{Ma2026G28,Ma2026G29,Ma2026G30,Ma2026G31}) and consolidates the complete QNS Origin Series~I--III and Project Genesis Phase~I--III archive (\textbf{54} standalone non-overlapping preprints plus \textbf{4} Grand Synthesis Monographs, \textbf{60} zero-import pure-\code{Init} Lean~4.37.1 kernels comprising \textbf{463} public theorems, \textbf{61} zero-float pure-Python-3 exact $\Q/\Q(i)$ verifiers, and the \textbf{30}-module real-number Mathlib4 suite \code{v25.0} comprising \textbf{92} theorems over $\R$; box-replay self-audit calibre, external theorems unaudited). Beyond unifying the four Phase~III papers into a single structural atlas, \textbf{M-S4} proves two cross-paper synthesis laws:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Continuous Deformation Bridge $\mathrm{SU}_q(2) \to O_2^+ / U_2^+$ (\code{MS4.thm1}, Suite~1):} The isotropic near-Haar $\mathrm{SU}_q(2)$ spectral ratio $r(q) := \frac{q(q^2 + 1)}{q^4 + q^2 + 1}$ is palindromic ($r(q^{-1}) \equiv r(q)$) and attains its unique global maximum $\frac{2}{3}$ (matching Kac-type $O_2^+ \cong \mathrm{SU}_{-1}(2)$ and $U_2^+$) at $q = 1$, with exact rational gap
+\[
+  \frac{2}{3} - \frac{q(q^2 + 1)}{q^4 + q^2 + 1}
+  \;=\; \frac{(q - 1)^2(2 q^2 + q + 2)}{3(q^4 + q^2 + 1)} \;\ge\; 0 \qquad (\forall\, q > 0).
+\]
+\item \textbf{Universal All-$N$ Kac vs.\ Non-Kac $\SLD$ Dichotomy \& 7-Witness Refutation Atlas (\code{MS4.thm3}, \code{MS4.thm7}, Suite~2):} Every Kac-type Banica--Speicher easy quantum group ($S_N^+ \subset H_N^+ \subset O_N^+$, $U_N^+$) preserves the identical Euclidean identity weight simultaneously under Right-GNS ($\Phi_R$), Left-GNS ($\Phi_L$), and Symmetrized Jordan ($\SLD$), whereas every non-Kac compact quantum group ($\mathrm{SU}_q(2)$ for $q \in (0, 1)$, Van Daele--Wang $U_N^+(F)$ for $F^2 \not\propto I_N$) exhibits full-rank $\SLD$ obstruction (rank~$9$ vs.~$8$ on $\mathrm{SU}_q(2)$, rank~$64$ vs.~$63$ on $U_3^+(F)$). Across six flagship non-abelian/quantum groups, \textbf{7} exact integer witnesses strictly refute untwisted matrix Stam in $\Q/\Q(i)$.
+\item \textbf{Palindromic Fourth-Order Rational $q$-Gibbs LSI Sandwich \& All-$N$ Additive Fisher Lattice (\code{MS4.thm2}, \code{MS4.thm4}--\code{MS4.thm5}, Suites~3--4):} Both inner bounds of the $O((1 - q)^4)$-sharp rational sandwich for $\alpha_{\LSI}(q)$ are palindromically invariant under $q \leftrightarrow q^{-1}$, and the Banica--Speicher lattice obeys the exact additive near-Haar Fisher unification $I_{\mathfrak{t}_N}^{\Cas} + I_{\mathrm{off}}^{\Cas} = I_{O_N^+}^{\Cas}$ ($I_{\mathrm{off}}^{\Cas} / I_{O(N)}^{\Cas} = 2$, $I_{\mathrm{off}}^{\Cas} / I_{\mathfrak{t}_N}^{\Cas} = N$) and $I_{\mathfrak{u}(1)}^{\Cas} + I_{\mathfrak{su}(N)}^{\Cas} = N\chi^2$.
+\item \textbf{Twentieth Consecutive First-Try Zero-Patch Lean~4.37.1 Kernel (Section~\ref{sec:audit}):} Independent two-machine box replay (2026-12-24; self-audit): pure-Python-3 verifier (\code{EXIT 0}, 4/4 suites, $0.002\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{EXIT 0} on first compile, ZERO patches, ZERO warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 20G42, 46L67, 46L54, 81P45, 94A17, 68V20.\\
+\textbf{Keywords:} Hopf--Stam mother principle, Woronowicz $\mathrm{SU}_q(2)$, Banica--Wang free quantum groups ($O_N^+, S_N^+, U_N^+, H_N^+$), Kac vs.\ non-Kac $\mathrm{SLD}$ dichotomy, $q$-Gibbs LSI bounds, Lean~4 formalization.
+
+\section{The Universal Hopf / Sub-Coalgebra Stam Mother Principle \& 7-Witness Refutation Atlas}\label{sec:mother}
+
+Whereas Phase~I (\textbf{M-S2}) and Phase~II (\textbf{M-S3}) unified six classical, free, operator-valued, compact Lie, hybrid/pure quantum, and discrete/Boolean probability universes, Phase~III (\textbf{G-28}--\textbf{G-31}) lifts the entire Stam architecture to arbitrary compact quantum groups $\cO(\mathbb{G})$ and non-abelian finite group algebras $\C[\Gamma]$.
+
+\begin{theorem}[Universal Dual-Chiral Hopf / Sub-Coalgebra Matrix Stam (\textbf{G-28}--\textbf{G-31})]\label{thm:mother}
+Let $\cC \subset \cO(\mathbb{G})$ be any finite-dimensional sub-coalgebra of a compact quantum group equipped with right- and left-invariant derivation frames $\{R_a\}, \{L_a\}$ and adjoint coactions $\Ad^{(R)}, \Ad^{(L)}$. For any states $\varphi_1, \varphi_2$ on $\cO(\mathbb{G})$ with invertible sub-coalgebra Fisher matrices:
+\begin{align*}
+  \bI_R(\varphi_1 * \varphi_2)^{-1} &\;\succeq\; \Phi_{\varphi_2}^{\Ad_R}(\bI_R(\varphi_1))^{-1} + \bI_R(\varphi_2)^{-1},\\
+  \bI_L(\varphi_1 * \varphi_2)^{-1} &\;\succeq\; \bI_L(\varphi_1)^{-1} + \Phi_{\varphi_1}^{\Ad_L}(\bI_L(\varphi_2))^{-1}.
+\end{align*}
+Adjoint twisting is strictly necessary across both finite non-abelian groups and compact quantum groups, certified in exact $\Q/\Q(i)$ by the complete 7-witness Phase~III refutation atlas in Table~\ref{tab:witnesses}.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Complete Phase~III 7-Witness Untwisted Matrix Stam Refutation Atlas (Exact $\Q/\Q(i)$, 0-Diff).}\label{tab:witnesses}
+\small
+\begin{tabular}{@{}clcll@{}}
+\toprule
+\textbf{\#} & \textbf{Paper} & \textbf{Group / Sector} & \textbf{Dim} & \textbf{Exact Integer Refutation Witness $v$} \\
+\midrule
+1 & \textbf{G-28} & Symmetric group $S_3$ (Cayley graph) & $3$ & $e_1 = (1, 0, 0)^\top \in \Z^3$ \\
+2 & \textbf{G-28} & Woronowicz $\mathrm{SU}_{3/5}(2)$ (\code{R-R} sector) & $3$ & $v = (1, -1, 0)^\top \in \Z^3$ \\
+3 & \textbf{G-29} & Woronowicz $\mathrm{SU}_{3/5}(2)$ (\code{L-L} sector) & $3$ & $v = (1, 1, 0)^\top \in \Z^3$ \\
+4 & \textbf{G-30} & Free orthogonal $O_2^+$ ($\mathfrak{sl}_2(\R)$) & $3$ & $v = (1, 0, -1)^\top \in \Z^3$ \\
+5 & \textbf{G-30} & Quantum permutation $S_4^+$ ($\mathfrak{sl}_3(\R)$) & $8$ & $e_6 = (0, 0, 0, 0, 0, 1, 0, 0)^\top \in \Z^8$ \\
+6 & \textbf{G-31} & Free unitary $U_2^+$ ($\mathfrak{su}(2)$) & $3$ & $v = (1, 1, -1)^\top \in \Z^3$ \\
+7 & \textbf{G-31} & Free hyperoctahedral $H_3^+$ ($\mathfrak{sl}_3^{\mathrm{off}}(\R)$) & $6$ & $e_1 = (1, 0, 0, 0, 0, 0)^\top \in \Z^6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal All-$N$ Kac vs.\ Non-Kac $\mathrm{SLD}$ Modular Casimir Dichotomy \& Continuous Bridge}\label{sec:dichotomy}
+
+The single sharpest structural divide discovered across Phase~III is the \textbf{Kac vs.\ Non-Kac $\SLD$ Modular Casimir Dichotomy}, unifying \textbf{G-28}, \textbf{G-29}, \textbf{G-30}, and \textbf{G-31}:
+
+\begin{theorem}[Universal Kac vs.\ Non-Kac Dichotomy \& Continuous $\mathrm{SU}_q(2) \to O_2^+/U_2^+$ Bridge]\label{thm:bridge}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Kac vs.\ Non-Kac $\SLD$ Rank Theorem (\code{MS4.thm3}, \code{MS4.thm7}):} On every Kac-type easy/free quantum group ($S_N^+ \subset H_N^+ \subset O_N^+$, $U_N^+$), $\Phi_R$, $\Phi_L$, and $\Phi_{\SLD} = \frac{1}{2}(\Phi_R + \Phi_L)$ all preserve the identical Euclidean identity weight $I_d$ simultaneously, even on non-tracial states ($\bI_R \ne \bI_L$). Conversely, on non-Kac $\mathrm{SU}_q(2)$ ($q \in (0, 1)$) and Van Daele--Wang $U_N^+(F)$ ($F^2 \not\propto I_N$), Right-GNS preserves $W_R(E_{kl}) = f_l^{-2}$ while Left-GNS preserves $W_L(E_{kl}) = f_k^{-2}$ ($f_k^4 - f_l^4 = (f_k - f_l)(f_k + f_l)(f_k^2 + f_l^2) \ne 0$). The complete $d^2$-variable $\SLD$ invariance linear system over $\Q$ has full rank $d^2$ ($W \equiv 0$: rank~$9$ on $\mathrm{SU}_q(2)$, rank~$64$ on $U_3^+(\operatorname{diag}(4,2,1))$), dropping by $1$ to $d^2 - 1$ \emph{if and only if} the quantum group is Kac type ($q = 1$ or $F^2 \propto I_N$).
+\item \textbf{Continuous Deformation Global Maximum Bridge (\code{MS4.thm1}, Suite~1):} The $\mathrm{SU}_q(2)$ isotropic near-Haar ratio $r(q) = \frac{q(q^2 + 1)}{q^4 + q^2 + 1}$ satisfies $r(q^{-1}) \equiv r(q)$ and
+\[
+  \frac{2}{3} - r(q) \;=\; \frac{(q - 1)^2(2 q^2 + q + 2)}{3(q^4 + q^2 + 1)} \;\ge\; 0 \qquad (\forall\, q > 0),
+\]
+with strict inequality for all $q \ne 1$ (since $8(2 q^2 + q + 2) = (4 q + 1)^2 + 15 \ge 15 > 0$) and unique global maximum $\frac{2}{3}$ attained at $q = 1$, matching Kac-type $O_2^+$ and $U_2^+$ identically. Simultaneously, classical Killing ($W_1$) and Euclidean ($I_3$) Woronowicz vacuum amplifications strictly exceed $1$ for all $q \in (0, 1)$ (\code{MS4.thm6}) and collapse to $1$ iff $q = 1$.
+\item \textbf{Palindromic Fourth-Order Rational $q$-Gibbs LSI Sandwich (\code{MS4.thm2}, Suite~3):} On $\mathrm{SU}_q(2)$-covariant non-tracial $q$-Gibbs thermal channels, the exact LSI constant $\alpha_{\LSI}(q) = \frac{1 - q^2}{(1 + q^2)\log(q^{-2})}$ obeys the $q \leftrightarrow q^{-1}$-invariant fourth-order sandwich
+\[
+  \frac{q}{1 + q^2}
+  \;\le\; \frac{3 q(1 + q)^2}{(1 + q^2)(q^2 + 10 q + 1)}
+  \;\le\; \alpha_{\LSI}(q)
+  \;\le\; \frac{1 + 4 q + q^2}{6(1 + q^2)}
+  \;\le\; \frac{1}{2}
+  \qquad (\forall\, q > 0).
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Quantum Lie-Algebra Geometry \& Additive Near-Haar Fisher Lattice}\label{sec:lattice}
+
+Table~\ref{tab:lattice} synthesizes the complete quantum Lie-algebra geometry and exact near-Haar Casimir Fisher intensities $I^{\Cas}/\chi^2$ across the entire Banica--Speicher easy quantum group lattice and non-Kac deformations (\code{MS4.thm4}--\code{MS4.thm5}, Suite~4).
+
+\begin{table}[h]
+\centering
+\caption{Complete Phase~III Quantum Lie-Algebra Geometry, $\SLD$ Status, and Near-Haar Fisher Lattice.}\label{tab:lattice}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Quantum Group} & \textbf{Kac} & \textbf{Invariant Space ($\dim$)} & \textbf{$\SLD$ Weight} & \textbf{Near-Haar $I^{\Cas}/\chi^2$} \\
+\midrule
+Classical $O(N)$ & Yes & $\mathfrak{so}(N)$ \ ($\frac{N(N-1)}{2}$) & $I_d$ & $\frac{N - 1}{2}$ \\
+Free $O_N^+$ ($N \ge 2$) & Yes & $\mathfrak{sl}_N(\R)$ \ ($N^2 - 1$) & $I_d$ & $\frac{N^2 - 1}{N} = (2 + \frac{2}{N})\frac{N-1}{2}$ \\
+Hyperoct.\ $H_N^+$ ($N \ge 2$) & Yes & $\mathfrak{t}_N \oplus \mathfrak{sl}_N^{\mathrm{off}}$ \ ($(N-1)+N(N-1)$) & $I_{N-1} \oplus I_{N(N-1)}$ & $\frac{N-1}{N} + (N - 1) = \frac{N^2 - 1}{N}$ \\
+Perm.\ $S_N^+$ ($N \ge 4$) & Yes & $\mathfrak{sl}_{N-1}(\R)$ \ ($N(N-2)$) & $I_{N(N-2)}$ & $\frac{N(N - 2)}{N - 1}$ \ ($\frac{8}{3}$ at $S_4^+$) \\
+Free Unitary $U_N^+$ & Yes & $\mathfrak{u}(1) \oplus \mathfrak{su}(N)$ \ ($1+(N^2-1)$) & $1 \oplus I_{N^2-1}$ & $\frac{1}{N} + \frac{N^2 - 1}{N} = N$ \\
+$\mathrm{SU}_q(2)$ ($q \in (0,1)$) & \textbf{No} & $\mathfrak{sl}_2^{(q)}$ \ ($3$) & \textbf{No-Go} (rk $9$) & $\frac{q^4 + q^2 + 1}{q(q^2 + 1)} > \frac{3}{2}$ \\
+$U_N^+(F)$ ($F^2 \not\propto I_N$) & \textbf{No} & $\mathfrak{sl}_N^{(F)}$ \ ($N^2 - 1$) & \textbf{No-Go} (rk $64$) & $W_R = f_l^{-2} \ne W_L = f_k^{-2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In particular, the perpendicular splitting of $H_N^+$ reveals the exact geometric origin of the strict $> 2\times$ near-Haar Fisher amplification of $O_N^+$ over classical $O(N)$ discovered in \textbf{G-30}: the off-diagonal block $\mathfrak{sl}_N^{\mathrm{off}}(\R)$ contributes exactly $2 \times I_{O(N)}^{\Cas}$ (doubling $\mathfrak{so}(N)$ via $\Sym^{\mathrm{off}}(N)$), while the Cartan diagonal block $\mathfrak{t}_N$ contributes the exact extra $\frac{2}{N} \times I_{O(N)}^{\Cas}$ ($I_{\mathrm{off}}^{\Cas} / I_{\mathfrak{t}_N}^{\Cas} \equiv N$).
+
+\section{Complete 54-Preprint / 4-Monograph Archive \& Triple-Track Audit Registry}\label{sec:audit}
+
+All Phase~III algebraic certificates and the master \textbf{M-S4} synthesis verifier passed independent two-machine replay under QNS Standard~B (2026-12-24; box-replay self-audit calibre, external theorems unaudited, no automatic Zenodo uploads; draft standalone non-overlapping counting calibre distinct from website MB listing calibre):
+
+\begin{table}[h]
+\centering
+\caption{Phase~III Two-Machine Box-Replay Audit Registry (\textbf{G-28}--\textbf{G-31} \& \textbf{M-S4}, 2026-12-24).}\label{tab:phase3}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Release} & \textbf{Python 3.12.3 (0-Diff)} & \textbf{Canonical SHA-256 (prefix)} & \textbf{Lean 4.37.1 Pure-\code{Init} (8/8)} \\
+\midrule
+\textbf{G-28 V1} & \code{EXIT 0} ($0.609\,\mathrm{s}$) & \code{b57e0aed2f201436...} & 1st-try 0-patch, 0-warn (16th streak) \\
+\textbf{G-29 V1} & \code{EXIT 0} ($0.812\,\mathrm{s}$) & \code{6fff7e185ec51b6a...} & 1st-try 0-patch, 0-warn (17th streak) \\
+\textbf{G-30 V1} & \code{EXIT 0} ($2.519\,\mathrm{s}$) & \code{d35e5403c9cb1a29...} & 1st-try 0-patch, 0-err (18th; 1 notice \code{hN}) \\
+\textbf{G-31 V1} & \code{EXIT 0} ($2.800\,\mathrm{s}$) & \code{90e3803b78948977...} & 1st-try 0-patch, 0-warn (19th streak) \\
+\textbf{M-S4 V1} & \code{EXIT 0} ($0.002\,\mathrm{s}$) & \code{c60619129a40d568...} & 1st-try 0-patch, 0-warn (\textbf{20th streak}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Grand Combined Archive Totals (Through Phase~III Closure \textbf{M-S4 v1.0}, \code{MS4.thm8}):}
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Publications (Zero-Overlap Draft Calibre):} \textbf{54} standalone preprints (Series~I: 19, Series~II: 3, Series~III: 3, Phase~I \textbf{G-1}--\textbf{G-21}: 19, Phase~II \textbf{G-22}--\textbf{G-27}: 6, Phase~III \textbf{G-28}--\textbf{G-31}: 4) plus \textbf{4} Grand Synthesis Monographs (\textbf{M-S1 v2.0}, \textbf{M-S2 v1.0}, \textbf{M-S3 v1.0}, \textbf{M-S4 v1.0}).
+\item \textbf{Track 1 (Zero-Import Pure-\code{Init} Lean~4.37.1 Kernels):} \textbf{60} kernels / \textbf{463} public theorems (0 imports, 0 Mathlib, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}), capped by \textbf{20 consecutive first-try zero-patch kernels} (\textbf{G-15}--\textbf{G-31}, \textbf{M-S2}, \textbf{M-S3}, \textbf{M-S4}).
+\item \textbf{Track 2 (Zero-Float Pure-Python-3 Exact $\Q/\Q(i)$ Verifiers):} \textbf{61} standalone scripts (100\% two-machine SHA-256 0-Diff).
+\item \textbf{Track 3 (Real-Number Mathlib4 Suite, Lean~4.14.0 / Mathlib~v4.14.0):} \code{v20} box-verified untouched at \textbf{24/24} modules with 0 errors, 0 warnings, 0 \code{sorry} (74 theorems over $\R$); \code{v25} (\code{QNS_Mathlib_Real_Suite_v25_20261224.zip}) bundles \textbf{30} modules / \textbf{92} theorems over $\R$, 0 \code{sorry} (\code{G26_Real}--\code{G31_Real} \code{PENDING_MATHLIB_BUILD}).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026G28} N.~Ma, \emph{The universal Hopf / sub-coalgebra non-commutative Stam mother principle, compact quantum group $\mathrm{SU}_q(2)$ modular-weight uniqueness \& untwisted refutation, and non-abelian finite-group Cayley-graph matrix Stam}, Project Genesis Phase~III Preprint G-28 v1.0 (2026).
+\bibitem{Ma2026G29} N.~Ma, \emph{Chiral left/right Hopf--Stam duality, the symmetrized Jordan ($\mathrm{SLD}$) modular Casimir no-go theorem on $\mathrm{SU}_q(2)$, and non-tracial $q$-Gibbs thermal quantum channels with fourth-order sharp rational LSI sandwiches}, Project Genesis Phase~III Preprint G-29 v1.0 (2026).
+\bibitem{Ma2026G30} N.~Ma, \emph{Banica--Wang free quantum groups ($O_N^+$ and $S_N^+$): quantum Lie-algebra explosion $\mathfrak{so}(N) \hookrightarrow \mathfrak{sl}_N(\R)$, Kac-type double-Euclidean \& $\mathrm{SLD}$ unitarity, untwisted refutations on $O_2^+$ and $S_4^+$, and all-$N$ near-Haar LSI}, Project Genesis Phase~III Preprint G-30 v1.0 (2026).
+\bibitem{Ma2026G31} N.~Ma, \emph{Wang's free unitary ($U_N^+$), Banica--Bichon--Collins free hyperoctahedral ($H_N^+$) perpendicular Lie-algebra splitting, and the universal all-$N$ Kac vs.\ non-Kac $U_N^+(F)$ $\mathrm{SLD}$ modular Casimir dichotomy}, Project Genesis Phase~III Preprint G-31 v1.0 (2026).
+\end{thebibliography}
+
+\end{document}

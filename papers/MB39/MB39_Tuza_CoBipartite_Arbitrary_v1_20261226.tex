@@ -1,0 +1,620 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!70!black]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{\Large\bfseries Elementary Closure of Integer Tuza's Conjecture for All\\
+Semi-Regular, One-Sided Quasi-Regular, and Five Universal\\
+Arbitrary Co-Bipartite Regimes Without Szemer\'edi Regularity}
+
+\author{Nanjie Ma\thanks{Independent Researcher (Quantum Narrative School, QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{\code{0009-0002-4415-1209}}. Correspondence via Zenodo record.}}
+
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tuza's conjecture (1981) asserts that every finite graph $G$ satisfies $\tau(G) \le 2\nu(G)$, where $\nu(G)$ is the maximum number of pairwise edge-disjoint triangles in $G$ and $\tau(G)$ is the minimum size of an edge set hitting every triangle. On co-bipartite graphs $G = (K_a, K_b, H)$---whose vertex sets partition into two cliques $K_a, K_b$ ($1\le a\le b$) joined by a bipartite graph $H\subseteq A\times B$---integer Tuza's conjecture without Szemer\'edi's regularity lemma was previously known only for co-chain graphs and, in our companion paper~\cite{Ma2026Biregular}, for all finite biregular co-bipartite graphs ($V_A = V_B = 0$). In this paper we break through the biregular barrier to general non-regular co-bipartite graphs without any use of Szemer\'edi's regularity lemma, establishing four main theorems at a unified elementary order threshold $b \ge 5{,}000$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Unconditional Closure of All Semi-Regular and One-Sided Quasi-Regular Co-Bipartite Graphs (Theorem~\ref{thm:semireg-quasireg}):} Every finite co-bipartite graph $G=(K_a,K_b,H)$ with $1\le a\le b$, $b\ge 5{,}000$, and $\min(V_A,V_B)\le \frac{1}{2000}$---with the \emph{other} side's degree distribution completely arbitrary on $[0,1]$---satisfies $\tau(G)\le 2\nu(G)$. In particular, this closes \emph{100\% of all semi-regular co-bipartite graphs} ($V_A=0$ or $V_B=0$, $b\ge 5{,}000$).
+\item \textbf{Five Explicit Universal Regimes for Fully Arbitrary Two-Sided Non-Regular Co-Bipartite Graphs (Theorem~\ref{thm:five-regimes}):} For every arbitrary co-bipartite graph with $1\le a\le b$ and $b\ge 5{,}000$, $\tau(G)\le 2\nu(G)$ holds unconditionally whenever any of the following five elementary inequalities holds: \textup{(a)} unbalanced $r := a/b \le \frac{2}{5}$ ($b\ge \frac{5}{2}a$, improving~\cite{Ma2026Biregular}'s $b\ge 6a$ by $2.4\times$); \textup{(b)} sparse $p\le \frac{7}{20}$ or dense $p\ge \frac{72}{100}$; \textup{(c)} two-sided near-biregular open neighborhood $\max(V_A,V_B)\le \frac{1}{150}$; or \textup{(d)} ultra-heterogeneous $\max(V_A,V_B)\ge \frac{9}{50}$. The exact $4$-dimensional Lebesgue measure of the named union of Theorems~\ref{thm:semireg-quasireg}--\ref{thm:five-regimes} inside the feasible variance simplex $\mathcal{S} = \{(r,p,V_A,V_B): V_A+V_B\le p(1-p)\}$ is $\frac{16{,}813{,}946{,}063}{25{,}000{,}000{,}000} \approx 67.26\%$.
+\item \textbf{Universal Finite-Graph V11 Rank-1 Residual Reduction (Theorem~\ref{thm:v11-reduction}):} For \emph{every} finite co-bipartite graph $G=(K_a,K_b,H)$, we prove the exact ANOVA Frobenius identity, the exact entrywise thinned-Gram Rank-1 + $P_\perp$ orthogonal expansion $\|\Delta G\|_F^2 = 2b\|u\|_2^2 + \|W_\perp\|_F^2$, a $3$-line mean-centered $L_2/L_1$ inequality without factor-$2$ loss, and exact Fr\'echet balanced $(\alpha,\beta)$-cut bounds, reducing the remaining curved interior pocket to a single finite-graph functional positivity problem.
+\item \textbf{Small-Order Exhaustive Certification and Strictly Irregular Tight Witnesses (Theorem~\ref{thm:small-order}):} Exhaustive exact integer verification of all $10{,}318$ labeled arbitrary co-bipartite graphs on $n=a+b\le 7$ ($6{,}094$ graphs) plus $(1,7)$ and $(2,6)$ on $n=8$ ($4{,}224$ graphs) with zero counterexamples, together with the strictly two-sided irregular tight equality family $K_4\sqcup K_5 + M_k$ ($k\in\{1,2,3\}$, $\tau=6=2\nu$).
+\end{enumerate}
+Three new analytical engines power these theorems: \textup{(i)} degree-capped \emph{thinned random matchings} paired with exact perfect-square moment inequalities; \textup{(ii)} an exact algebraic proof that $\Psi(\mu) := 1 - e^{-\mu} - \frac{1}{2}\mu + \frac{1}{3}e^{-3\mu}$ obeys $-\Psi'(\mu)\ge \frac{21}{200}$ globally on $[0,\infty)$; and \textup{(iii)} \emph{$s$-coupled quadratic cancellation} unifying the balanced-cut gain $C_{\mathrm{cut}}s^2$ with the thinned Jensen penalty $-c_t(A_0+A_1 s)^2$ into a single $1$-dimensional quadratic. All algebraic cores and box partitions are dual-engine certified by a standalone zero-float, zero-\code{math}, zero-true-division Python~3 verifier (6/6 suites, 0-Diff, AST-audited) and a zero-import pure-\code{Init} Lean~4.37.1 formal kernel (22/22 public theorems, \code{EXIT 0}, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}). Under QNS Standard~B, we explicitly record as an open problem whether universal infinite-dimensional positivity holds on the remaining two-sided irregular interior pocket.
+\end{abstract}
+
+\tableofcontents
+\medskip
+
+% =============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+% =============================================================================
+
+For a finite simple graph $G=(V,E)$, let $\nu(G)$ be the maximum cardinality of a family of pairwise edge-disjoint triangles in $G$, and let $\tau(G)$ be the minimum cardinality of an edge set meeting every triangle of $G$. Zsolt Tuza's 1981 conjecture~\cite{Tuza1981,Tuza1990} asserts that
+\begin{equation}\label{eq:tuza}
+\tau(G) \;\le\; 2\nu(G)
+\end{equation}
+for every finite graph $G$. While Haxell~\cite{Haxell1999} established $\tau(G)\le \frac{66}{23}\nu(G)$ and Krivelevich~\cite{Krivelevich1995} confirmed the fractional relaxation $\tau(G)\le 2\nu^*(G)$, integer Tuza's conjecture on dense graph classes has remained notoriously difficult without Szemer\'edi's regularity lemma~\cite{Yuster2012} (which yields tower-type order thresholds $n_0$) or random-graph assumptions~\cite{KahnPark2022,Bennett2022}.
+
+A natural dense testing ground is the class of \emph{co-bipartite graphs} $G=(K_a,K_b,H)$, whose vertex set partitions into two cliques $A\cong K_a$ and $B\cong K_b$ ($1\le a\le b$ without loss of generality) joined by a bipartite graph $H\subseteq A\times B$ with $m := |E(H)|$ cross-edges and biadjacency matrix $M\in\{0,1\}^{a\times b}$. Earlier elementary integer proofs were limited to \emph{co-chain graphs}~\cite{Bonamy2022,Chahua2023,Ma2026Cochain} (nested neighborhoods) and, in our companion paper~\cite{Ma2026Biregular} (module \code{M-B38}), all finite \emph{biregular} co-bipartite graphs, where every $u\in A$ has identical cross-degree $d_A$ and every $v\in B$ has identical cross-degree $d_B$. On the fractional side, $\tau(G)\le \frac{15}{8}\nu^*(G)$ holds unconditionally for all finite bi-cluster (hence all co-bipartite) graphs~\cite{Ma2026Frac158}.
+
+\subsection{Normalized Four-Scalar Geometry of Arbitrary Co-Bipartite Graphs}
+
+For any finite co-bipartite graph $G=(K_a,K_b,H)$ with $1\le a\le b$, define the normalized cross-degrees
+\[
+d_A(u) := \frac{1}{b}\sum_{v\in B} M_{u,v} \in [0,1] \quad (u\in A), \qquad
+d_B(v) := \frac{1}{a}\sum_{u\in A} M_{u,v} \in [0,1] \quad (v\in B),
+\]
+together with the four canonical scalar invariants
+\begin{equation}\label{eq:four-scalars}
+r := \frac{a}{b}\in(0,1], \qquad
+p := \frac{m}{ab}\in[0,1], \qquad
+V_A := \frac{1}{a}\sum_{u\in A}\bigl(d_A(u)-p\bigr)^2, \qquad
+V_B := \frac{1}{b}\sum_{v\in B}\bigl(d_B(v)-p\bigr)^2.
+\end{equation}
+Write $M_0 := M - p\one_a\one_b^\top$ for the globally centered matrix and $R_{u,v} := M_{u,v} - d_A(u) - d_B(v) + p$ for the doubly centered ANOVA residual, with normalized Frobenius energy $f_R := \frac{1}{ab}\|R\|_F^2 \ge 0$ and normalized quartic trace coupling
+\begin{equation}\label{eq:tauR-def}
+\tau_R \;:=\; \frac{\sqrt{\Tr\bigl((R^\top R)^2\bigr)}}{ab} \;=\; \frac{\|R^\top R\|_F}{ab} \;=\; \frac{\|R R^\top\|_F}{ab} \;\in\; [0, f_R].
+\end{equation}
+Because $M$ is $\{0,1\}$-valued, the ANOVA Pythagorean identity gives
+\begin{equation}\label{eq:anova}
+V_A + V_B + f_R \;=\; \frac{1}{ab}\|M_0\|_F^2 \;=\; p(1-p),
+\end{equation}
+so every finite co-bipartite graph maps into the compact $4$-dimensional feasible simplex
+\begin{equation}\label{eq:simplex}
+\mathcal{S} \;:=\; \bigl\{(r,p,V_A,V_B)\in[0,1]^2\times[0,1/4]^2 \;:\; V_A + V_B \le p(1-p)\bigr\},
+\qquad \operatorname{Vol}_4(\mathcal{S}) = \frac{1}{60}.
+\end{equation}
+Biregular graphs occupy the $2$-dimensional edge $\{V_A = V_B = 0\}$ of $\mathcal{S}$~\cite{Ma2026Biregular}. \emph{Semi-regular} co-bipartite graphs---in which one clique has uniform cross-degree while the opposite clique has completely arbitrary cross-degrees---form the two $3$-dimensional boundary facets $\{V_B = 0\}$ and $\{V_A = 0\}$.
+
+\subsection{Main Theorems}
+
+\begin{theorem}[Unconditional Closure of All Semi-Regular and One-Sided Quasi-Regular Co-Bipartite Graphs]\label{thm:semireg-quasireg}
+Let $G=(K_a,K_b,H)$ be any finite co-bipartite graph with $1\le a\le b$ and $b\ge 5{,}000$. If
+\begin{equation}\label{eq:quasireg-cond}
+\min(V_A, V_B) \;\le\; \frac{1}{2000}
+\end{equation}
+\textup{(}with the opposite side's degree distribution completely arbitrary on $[0,1]$, and no regularity lemma or parity restriction\textup{)}, then
+\[
+\tau(G) \;\le\; 2\nu(G).
+\]
+In particular, \emph{every} semi-regular co-bipartite graph \textup{(}$V_A=0$ or $V_B=0$\textup{)} with $b\ge 5{,}000$ satisfies Tuza's conjecture unconditionally.
+\end{theorem}
+
+\begin{theorem}[Five Explicit Universal Regimes for Fully Arbitrary Two-Sided Non-Regular Co-Bipartite Graphs]\label{thm:five-regimes}
+Let $G=(K_a,K_b,H)$ be any finite co-bipartite graph with $1\le a\le b$ and $b\ge 5{,}000$ \textup{(}both sides completely arbitrary, no regularity lemma\textup{)}. Then $\tau(G)\le 2\nu(G)$ holds unconditionally whenever any of the following five inequalities is satisfied:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+\item \textbf{Unbalanced Regime:} $r = \frac{a}{b} \le \frac{2}{5}$ \textup{(}equivalently $b \ge \frac{5}{2}a$, improving the $b\ge 6a$ threshold of~\cite{Ma2026Biregular} by a factor of $2.4$\textup{)};
+\item \textbf{Sparse and Dense Density Regimes:} $p \le \frac{7}{20}$ \textup{(}sparse\textup{)} or $p \ge \frac{72}{100}$ \textup{(}dense\textup{)};
+\item \textbf{Two-Sided Near-Biregular Open Neighborhood:} $\max(V_A,V_B) \le \frac{1}{150}$ \textup{(}both sides simultaneously irregular, with degree standard deviations up to $\sigma_A,\sigma_B \le 1/\sqrt{150}\approx 0.0816$\textup{)};
+\item \textbf{Ultra-Heterogeneous Regime:} $\max(V_A,V_B) \ge \frac{9}{50} = 0.18$.
+\end{enumerate}
+Moreover, the exact $4$-dimensional Lebesgue measure of the union of Theorems~\ref{thm:semireg-quasireg} and~\ref{thm:five-regimes} inside the feasible simplex $\mathcal{S}$ satisfies
+\[
+\frac{\operatorname{Vol}_4(\mathcal{U}_{\mathrm{named}})}{\operatorname{Vol}_4(\mathcal{S})}
+\;=\; \frac{16{,}813{,}946{,}063}{25{,}000{,}000{,}000} \;\approx\; 67.2558\%,
+\]
+and the same four-scalar engine certifies over $77.29\%$ of $\mathcal{S}$ adaptively even at coarse tree depth~$12$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0, font=\footnotesize]
+% ================= LEFT PANEL: (r, p) cross-section =================
+\begin{scope}[shift={(0,0)}]
+  \def\W{5.2}
+  \def\H{4.8}
+  % Fill entire [0,1]^2 with interior pocket tint first
+  \fill[orange!18] (0,0) rectangle (\W,\H);
+  % 2a: r <= 0.40
+  \fill[blue!22] (0,0) rectangle (0.40*\W,\H);
+  % 2b1: p <= 0.35 (on r >= 0.40)
+  \fill[teal!22] (0.40*\W,0) rectangle (\W,0.35*\H);
+  % 2b2: p >= 0.72 (on r >= 0.40)
+  \fill[green!22] (0.40*\W,0.72*\H) rectangle (\W,\H);
+  % Grid & boundaries
+  \draw[thick] (0,0) rectangle (\W,\H);
+  \draw[thick, dashed, blue!60!black] (0.40*\W,0) -- (0.40*\W,\H);
+  \draw[thick, dashed, teal!60!black] (0.40*\W,0.35*\H) -- (\W,0.35*\H);
+  \draw[thick, dashed, green!50!black] (0.40*\W,0.72*\H) -- (\W,0.72*\H);
+  % Labels inside regions
+  \node[align=center, text=blue!65!black, font=\scriptsize] at (0.20*\W,0.52*\H) {\textbf{Thm.~1.2(a)}\\Unbalanced\\$r\le 2/5$\\($b\ge \frac{5}{2}a$)};
+  \node[align=center, text=teal!65!black, font=\scriptsize] at (0.70*\W,0.175*\H) {\textbf{Thm.~1.2(b1)}\\Sparse $p\le 7/20$};
+  \node[align=center, text=green!45!black, font=\scriptsize] at (0.70*\W,0.86*\H) {\textbf{Thm.~1.2(b2)}\\Dense $p\ge 72/100$};
+  \node[align=center, text=orange!70!black, font=\scriptsize] at (0.70*\W,0.535*\H) {\textbf{Central Window}\\$[0.40,1]\times[0.35,0.72]$\\(sliced at right)};
+  % Axes ticks
+  \foreach \x/\lbl in {0/0, 0.40/0.40, 1.0/1} {
+    \draw (\x*\W,0) -- (\x*\W,-0.10) node[below] {$\lbl$};
+  }
+  \foreach \y/\lbl in {0/0, 0.35/0.35, 0.72/0.72, 1.0/1} {
+    \draw (0,\y*\H) -- (-0.10,\y*\H) node[left] {$\lbl$};
+  }
+  \node[below=14pt] at (0.5*\W,0) {Aspect ratio $r = a/b$};
+  \node[rotate=90, above=20pt] at (0,0.5*\H) {Cross-edge density $p = m/(ab)$};
+  \node[above=5pt, font=\footnotesize\bfseries] at (0.5*\W,\H) {(A) Global $(r,p)$ Regimes ($b\ge 5{,}000$)};
+\end{scope}
+
+% ================= RIGHT PANEL: (V_A, V_B) simplex at p = 1/2 =================
+\begin{scope}[shift={(7.6,0)}]
+  \def\S{4.8}
+  % Simplex V_A + V_B <= 0.25 mapped linearly: 0.25 -> \S
+  % Open interior pocket inside triangle
+  \fill[orange!18] (0,0) -- (\S,0) -- (0,\S) -- cycle;
+  % 2d: max(V_A, V_B) >= 0.18 -> 0.18/0.25 = 0.72
+  \fill[purple!22] (0.72*\S,0) -- (\S,0) -- (0.72*\S,0.28*\S) -- cycle;
+  \fill[purple!22] (0,0.72*\S) -- (0,\S) -- (0.28*\S,0.72*\S) -- cycle;
+  % 1B: quasi-regular strips min(V_A, V_B) <= 1/2000 (enlarged slightly for visibility)
+  \fill[cyan!45] (0,0) -- (\S,0) -- (0.955*\S,0.045*\S) -- (0,0.045*\S) -- cycle;
+  \fill[cyan!45] (0,0) -- (0,\S) -- (0.045*\S,0.955*\S) -- (0.045*\S,0) -- cycle;
+  % 2c: open square max(V_A, V_B) <= 1/150 (enlarged slightly for legibility)
+  \fill[blue!32] (0,0) rectangle (0.13*\S,0.13*\S);
+  % Semi-regular exact boundary axes (Thm 1A)
+  \draw[line width=1.8pt, blue!80!black] (0,0) -- (\S,0);
+  \draw[line width=1.8pt, blue!80!black] (0,0) -- (0,\S);
+  % Triangle hypotenuse
+  \draw[thick] (\S,0) -- (0,\S);
+  % Dashed boundaries
+  \draw[thick, dashed, purple!70!black] (0.72*\S,0) -- (0.72*\S,0.28*\S);
+  \draw[thick, dashed, purple!70!black] (0,0.72*\S) -- (0.28*\S,0.72*\S);
+  \draw[thick, blue!70!black] (0,0.13*\S) -- (0.13*\S,0.13*\S) -- (0.13*\S,0);
+  % Biregular origin M-B38
+  \fill[red!80!black] (0,0) circle (2.4pt);
+  % Interior pocket label
+  \node[align=center, text=orange!75!black, font=\scriptsize] at (0.31*\S,0.44*\S) {\textbf{Residual}\\\textbf{V11 Pocket}\\(open)};
+  % External callouts in crisp white space above hypotenuse
+  \node[anchor=west, align=left, text=purple!70!black, font=\scriptsize] at (0.34*\S,0.89*\S) {\textbf{Thm.~1.2(d)} $V_B\ge 0.18$};
+  \draw[-{Stealth[length=4pt]}, purple!70!black] (0.34*\S,0.88*\S) -- (0.10*\S,0.83*\S);
+  \node[anchor=west, align=left, text=blue!70!black, font=\scriptsize] at (0.52*\S,0.67*\S) {\textbf{Thm.~1.1 (1A+1B)}\\Semi-regular axes +\\$\min(V_A,V_B)\le \frac{1}{2000}$};
+  \draw[-{Stealth[length=4pt]}, blue!70!black] (0.62*\S,0.56*\S) -- (0.62*\S,0.03*\S);
+  \node[anchor=west, align=left, text=purple!70!black, font=\scriptsize] at (0.76*\S,0.36*\S) {\textbf{Thm.~1.2(d)}\\$V_A\ge 0.18$};
+  \draw[-{Stealth[length=4pt]}, purple!70!black] (0.86*\S,0.28*\S) -- (0.83*\S,0.09*\S);
+  \node[anchor=west, align=left, text=blue!80!black, font=\scriptsize] at (0.21*\S,0.16*\S) {\textbf{2(c)}\\$\max V\le \frac{1}{150}$};
+  \draw[-{Stealth[length=4pt]}, blue!80!black] (0.21*\S,0.14*\S) -- (0.10*\S,0.09*\S);
+  \node[below left, text=red!80!black, font=\scriptsize\bfseries] at (0.01*\S,-0.02*\S) {M-B38};
+  % Ticks
+  \draw (0.72*\S,0) -- (0.72*\S,-0.10) node[below] {$0.18$};
+  \draw (\S,0) -- (\S,-0.10) node[below] {$0.25$};
+  \draw (0,0.72*\S) -- (-0.10,0.72*\S) node[left] {$0.18$};
+  \draw (0,\S) -- (-0.10,\S) node[left] {$0.25$};
+  \node[below=14pt] at (0.5*\S,0) {Side-$A$ variance $V_A$};
+  \node[rotate=90, above=20pt] at (0,0.5*\S) {Side-$B$ variance $V_B$};
+  \node[above=5pt, font=\footnotesize\bfseries] at (0.5*\S,\S) {(B) Variance Simplex at $p=\frac{1}{2}$ (enlarged)};
+\end{scope}
+\end{tikzpicture}
+\caption{Phase diagram of unconditional elementary closure for integer Tuza's conjecture on co-bipartite graphs ($b\ge 5{,}000$, zero Szemer\'edi regularity lemma). Panel~(A) shows the global $(r,p)$ regimes of Theorem~\ref{thm:five-regimes}(a)--(b). Panel~(B) slices the central window $[2/5,1]\times[7/20,72/100]$ at $p=1/2$, showing the biregular origin~\cite{Ma2026Biregular}, the $100\%$ closed semi-regular axes and one-sided quasi-regular strips of Theorem~\ref{thm:semireg-quasireg}, the two-sided near-biregular open square of Theorem~\ref{thm:five-regimes}(c), the high-variance corners of Theorem~\ref{thm:five-regimes}(d), and the remaining interior V11 pocket.}
+\label{fig:phase-diagram}
+\end{figure}
+
+\begin{theorem}[Universal Finite-Graph V11 Rank-1 Residual Reduction]\label{thm:v11-reduction}
+Let $G=(K_a,K_b,H)$ be \emph{any} finite co-bipartite graph with $1\le a\le b$ and $p>0$. For any threshold $\theta\in(0,p]$, let $w_u := 1/\max(d_A(u),\theta)$ ($u\in A$) and define the thinned $B\times B$ Gram matrix $G^{\mathrm{th}}_{v,v'} := \frac{1}{b}\sum_{u\in A} w_u M_{u,v} M_{u,v'}$, with global mean $\mu_G := \frac{1}{b^2}\sum_{v,v'} G^{\mathrm{th}}_{v,v'}$, centered row means $u_v := \frac{1}{b}\sum_{v'}(G^{\mathrm{th}}_{v,v'} - \mu_G)$, and doubly centered residual $W_{\perp,v,v'} := G^{\mathrm{th}}_{v,v'} - \mu_G - u_v - u_{v'}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Rank-1 + $P_\perp$ Orthogonal Decomposition:} $\sum_v u_v = 0$, every row and column of $W_\perp$ sums to $0$, and
+\begin{equation}\label{eq:v11-orthog}
+\|G^{\mathrm{th}} - \mu_G \one_b\one_b^\top\|_F^2 \;=\; 2b\|u\|_2^2 + \|W_\perp\|_F^2.
+\end{equation}
+\item \textbf{3-Line Mean-Centered $L_2/L_1$ Inequality:} For every zero-sum vector $y\in[-B_0,A_0]^n$ with $A_0,B_0\ge 0$, $2\sum_{i=1}^n y_i^2 \le (A_0+B_0)\sum_{i=1}^n |y_i|$. Applied to centered degrees and centered $M_0$-projections, this yields exact variance-to-balanced-cut gains with zero factor-$2$ loss.
+\item \textbf{Exact Tail-Cross and Fr\'echet Balanced $(\alpha,\beta)$-Cut Bounds:} For any bipartition of $A$ separating a low-degree tail of size $\alpha a$ from high-degree vertices, the overlap with any $\beta$-fraction of $A$ lies in the exact Fr\'echet interval $[\max(0,\alpha+\beta-1),\min(\alpha,\beta)]$, giving an exact linear-quadratic lower bound on balanced cut savings.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Small-Order Exhaustive Certification and Irregular Tight Witnesses]\label{thm:small-order}
+Every labeled finite co-bipartite graph $G=(K_a,K_b,H)$ on $n=a+b\le 7$ \textup{(}all $6{,}094$ graphs across all $12$ order pairs $1\le a\le b$ with $a+b\le 7$\textup{)}, as well as every labeled co-bipartite graph of order $(a,b)\in\{(1,7),(2,6)\}$ on $n=8$ \textup{(}$4{,}224$ graphs; $10{,}318$ labeled arbitrary graphs in total\textup{)}, satisfies $\tau(G)\le 2\nu(G)$ with zero counterexamples. Moreover, for each $k\in\{1,2,3\}$, the strictly two-sided irregular co-bipartite graph $G_k := K_4\sqcup K_5 + M_k$ \textup{(}formed by adding $k$ pairwise disjoint cross-edges between $K_4$ and $K_5$\textup{)} has $V_A>0$, $V_B>0$, and attains tight Tuza equality $\tau(G_k)=6=2\nu(G_k)$.
+\end{theorem}
+
+\begin{openproblem}[Honest Standard-B Boundary]\label{open:interior}
+Does every arbitrary two-sided irregular co-bipartite graph $G=(K_a,K_b,H)$ lying in the residual interior pocket $r\in(\frac{2}{5},1]$, $p\in(\frac{7}{20},\frac{72}{100})$, $\min(V_A,V_B)>\frac{1}{2000}$, $\max(V_A,V_B)\in(\frac{1}{150},\frac{9}{50})$ satisfy $\tau(G)\le 2\nu(G)$ via a purely finite-dimensional elementary certificate without regularity? While Theorem~\ref{thm:v11-reduction} proves every finite-graph algebraic reduction of the V11 functional exactly and confirms positive margins across all tested discrete distributions ($k\in\{4,8,12,16\}$), an unconditional infinite-dimensional proof across all irregular degree pairs $(\mu_A,\mu_B)$ in this interior pocket remains open.
+\end{openproblem}
+
+% =============================================================================
+\section{Elementary Combinatorial \& Algebraic Building Blocks}\label{sec:blocks}
+% =============================================================================
+
+Every algebraic lemma in this section has been formally machine-checked in our zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{MB39_Tuza_CoBipartite_Arbitrary_Kernel_V1.lean}, Theorems~1--9 and~19).
+
+\subsection{Sch\"onheim Lower Bound, Clique Surplus, and EGP Reduction}
+
+For every integer $n\ge 0$, Sch\"onheim~\cite{Schonheim1966} and Spencer~\cite{Spencer1968} determined $\nu(K_n) = \lfloor\frac{n}{3}\lfloor\frac{n-1}{2}\rfloor\rfloor - \mathbf{1}_{n\equiv 5\pmod 6}$ (for $n\ge 3$) and $\tau(K_n) = \lfloor\frac{(n-1)^2}{4}\rfloor$. An exact modulo-$6$ analysis (Lean~4 Theorems~1--2) gives:
+\begin{lemma}[Sch\"onheim Surplus and EGP Clique-Minus-$E$ Reduction]\label{lem:egp}
+For every integer $n\ge 1$,
+\[
+6\nu(K_n) \;\ge\; n^2 - 2n - 3, \qquad
+2\nu(K_n) - \tau(K_n) \;\ge\; \frac{n^2}{12} - \frac{5n}{6} - 1.
+\]
+Moreover, by the Erd\H{o}s--Goodman--P\'osa theorem~\cite{EGP1966} \textup{(}Lean~4 Theorem~3\textup{)}, every edge subset $E\subseteq E(K_n)$ satisfies $|E| + 2\nu(K_n\setminus E) \ge \tau(K_n)$.
+\end{lemma}
+
+\subsection{Zero-Odd-Parity Balanced Cuts and Zero-Penalty Unbalanced Randomized Cuts}
+
+Every $2$-coloring $\chi : V(G)\to\{-1,+1\}$ eliminates all triangles upon deleting its monochromatic edges, so $\tau(G) \le |E_{\mathrm{mono}}(\chi)|$. Writing $x_u = \chi(u)$ ($u\in A$) and $y_v = \chi(v)$ ($v\in B$) with $k_A = |\{u\in A : x_u=+1\}|$ and $k_B = |\{v\in B : y_v=+1\}|$, the exact monochromatic edge count is
+\begin{equation}\label{eq:cut-exact}
+|E_{\mathrm{mono}}(x,y)| \;=\; \tau(K_a) + \tau(K_b) + \frac{(a-2k_A)^2 - \mathbf{1}_{2\nmid a}}{4} + \frac{(b-2k_B)^2 - \mathbf{1}_{2\nmid b}}{4} + \frac{m + x^\top M y}{2}.
+\end{equation}
+\begin{lemma}[Zero-Odd-Parity Balanced \& Zero-Penalty Unbalanced Cuts]\label{lem:cuts}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+\item \textup{(Lean~4 Theorem~4)} Choosing $k_A=\lfloor a/2\rfloor$ and $k_B=\lfloor b/2\rfloor$ gives $(a-2k_A)^2 = \mathbf{1}_{2\nmid a}$ and $(b-2k_B)^2 = \mathbf{1}_{2\nmid b}$ identically across \emph{all} parities, yielding
+\begin{equation}\label{eq:bal-cut}
+\tau(G) \;\le\; \tau(K_a) + \tau(K_b) + \left\lfloor\frac{m - \max_{x,y\text{ bal}} (-x^\top M y)}{2}\right\rfloor.
+\end{equation}
+\item \textup{(Lean~4 Theorem~5)} For \emph{any} unbalanced split $k_A\in\{0,\dots,a\}$ of $A$ with imbalance $\delta_A := |a-2k_A|/a$, setting $y_v = -\operatorname{sgn}\bigl((M^\top x)_v\bigr)$ optimally on $B$ and averaging over random sign flips for ties yields the exact cut saving
+\begin{equation}\label{eq:unbal-cut}
+\tau(K_a) + \tau(K_b) + \frac{m}{2} - \tau(G) \;\ge\; \frac{1}{2}\sum_{v\in B}\left|\sum_{u\in A} x_u M_{u,v}\right| - \frac{a^2\delta_A^2}{4} - \frac{b^2 m_s^2}{4},
+\end{equation}
+where $m_s := \frac{1}{b}|\sum_v y_v|\in[0,1]$; moreover, clamping $m_s$ via random re-balancing of the excess side of $B$ attains the exact maximum $\max_{t\in[0,1]}(\frac{1}{2} r D t - \frac{1}{4} t^2)$ in $b^2$-normalized units.
+\end{enumerate}
+\end{lemma}
+
+\subsection{3-Line Mean-Centered \texorpdfstring{$L_2/L_1$}{L2/L1} Inequality and Balanced Median \texorpdfstring{$L_1$}{L1}}
+
+A crucial refinement over~\cite{Ma2026Biregular} eliminates the classical factor-of-$2$ loss when converting second moments into balanced bipartition cuts:
+\begin{lemma}[Mean-Centered $L_2/L_1$ and Balanced Median $L_1$]\label{lem:l2l1}
+Let $y_1,\dots,y_n\in\R$ satisfy $\sum_{i=1}^n y_i = 0$ and $-B_0 \le y_i \le A_0$ for all $i$, with $A_0,B_0\ge 0$. Then \textup{(Lean~4 Theorem~7)}:
+\begin{equation}\label{eq:l2l1}
+2\sum_{i=1}^n y_i^2 \;\le\; (A_0 + B_0)\sum_{i=1}^n |y_i|.
+\end{equation}
+Moreover, sorting $y_{(1)}\le\dots\le y_{(n)}$ and letting $h := \lfloor n/2\rfloor$, the balanced median split satisfies \textup{(Lean~4 Theorems~8--9)}:
+\begin{equation}\label{eq:median-l1}
+\sum_{i=n-h+1}^{n} y_{(i)} - \sum_{i=1}^{h} y_{(i)} \;=\; \sum_{i=1}^n \bigl|y_i - y_{(h+1)}\bigr| \;\ge\; \sum_{i=1}^n |y_i| - \mathbf{1}_{2\nmid n}\cdot |y_{(h+1)}|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\sum_{y_i\ge 0} y_i = \sum_{y_i<0}(-y_i) = \frac{1}{2}\sum_{i=1}^n |y_i|$, we obtain in three lines
+\[
+\sum_{i=1}^n y_i^2 \;=\; \sum_{y_i\ge 0} y_i^2 + \sum_{y_i<0} (-y_i)^2 \;\le\; A_0\sum_{y_i\ge 0} y_i + B_0\sum_{y_i<0}(-y_i) \;=\; \frac{A_0+B_0}{2}\sum_{i=1}^n |y_i|.
+\]
+In particular, for centered cross-degrees $y_u = d_A(u)-p\in[-p,1-p]$, we have $A_0+B_0 = 1$ (or sharper, $\max(p,1-p)$ if one-sided), and for $y_v = z_v - \bar{z}$ with $z_v\in[-M_0,+M_0]$, we have $A_0=M_0-\bar{z}$ and $B_0=M_0+\bar{z}$, so $A_0+B_0 = 2M_0$ cancels $\bar{z}$ identically and yields $\sum_v y_v^2 \le M_0\sum_v |y_v|$ with zero factor-$2$ loss! Equation~\eqref{eq:median-l1} follows immediately because $y_{(h+1)}$ is an exact median of $\{y_i\}$.
+\end{proof}
+
+Applying Lemma~\ref{lem:l2l1} to $z_v = \sum_{u\in A} x_u R_{u,v}$ under a uniformly random balanced sign vector $x\in\{-1,+1\}^a$ (and analogously on $A$ vs $B$) gives the quartic-trace balanced-cut saving (matching~\cite{Ma2026Biregular} and sharpening the denominator via the cubic polynomial $\phi(u) := \frac{1}{8} + \frac{1}{4}\sqrt{u} - \frac{1}{2}u \le \frac{5}{32}$):
+\begin{equation}\label{eq:cut-tau}
+\frac{\Sigma_{\mathrm{cut}}}{b^2} \;\ge\; C_{\mathrm{cut}}\,\tau_R^2, \qquad
+C_{\mathrm{cut}} \;:=\; \frac{r}{\min(D_A, D_B)},
+\end{equation}
+where $D_A := 4\min\bigl(\frac{4}{27},\, p(1-p)-V_A,\, \phi\bigl((p-\tfrac{1}{2})^2 + V_A\bigr)\bigr)$ and symmetrically for $D_B$.
+
+\subsection{Standard Deterministic Packings and Zero-Waste \texorpdfstring{$\frac{1}{2}\times\frac{1}{2}$}{1/2 x 1/2} Core Duality}
+
+Beside random matchings, our verifier deploys six elementary deterministic triangle packings (all valid for arbitrary non-regular co-bipartite graphs, with $b^2$-normalized margins):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Pure Cliques:} $\nu(G)\ge \nu(K_a)+\nu(K_b)$, giving margin $\frac{r^2+1}{12} - \frac{rp}{2} - O(b^{-1})$.
+\item \textbf{Weighted Stratified Sch\"onheim:} Randomly permuting $A$ and $B$ into a fixed Sch\"onheim packing of $K_{a+b}$ preserves each cross-triangle with average probability $p_{AAB} = p^2 + V_B - O(b^{-1})$ or $p_{ABB} = p^2 + V_A - O(b^{-1})$, yielding margin $\frac{r^2+1}{12} + r\bigl(p^2 - \frac{p}{2} + \frac{V_A + rV_B}{1+r} - \frac{1}{3}\bigr) - O(b^{-1})$.
+\item \textbf{$1$-Factorizations ($B\to A$ and $A\to B$):} Pairing $K_b$ or $K_a$ edges with opposite vertices via a $1$-factorization yields margins $\frac{r^2}{12} + r(p^2 - \frac{p}{2} + V_A) - \frac{1}{4} - O(b^{-1})$ and $r^2(p^2 + V_B - \frac{1}{4}) - \frac{rp}{2} + \frac{1}{12} - O(b^{-1})$.
+\item \textbf{Bipartite-Split $1$-Factorizations:} Splitting the target clique into proportions $s_f \in \{\frac{1}{6},\frac{1}{4},\frac{1}{3},\frac{5}{12},\frac{1}{2}\}$ and $1-s_f$, placing pure Sch\"onheim packings inside each part and using cross-edges between the parts to absorb $H$-edges, interpolates smoothly between Pure Cliques and $1$-Factorization.
+\item \textbf{Zero-Waste $\frac{1}{2}\times\frac{1}{2}$ Core + $E_{11}$ Duality (Lean~4 Theorem~19):} Partitioning $A = A_0 \cup A_1$ and $B = B_0 \cup B_1$ into equal halves, using $\lfloor a/2\rfloor\lceil a/2\rceil$ edges inside $A_0\times A_1$ and $B_0\times B_1$ to absorb dense sub-block $H$-edges $E_{11}$ while packing pure Sch\"onheim triangles in the four halves, yields an exact duality against any residual cut deficit $\Delta_{\mathrm{cut}}$.
+\end{enumerate}
+
+% =============================================================================
+\section{Thinned Random Matching, Exact \texorpdfstring{$\Psi$}{Psi}-Slope, and \texorpdfstring{$s$}{s}-Coupled Cancellation}\label{sec:thinned}
+% =============================================================================
+
+On a biregular graph ($d_A(u)\equiv p$), choosing one uniformly random matching inside $N_B(u)$ for every $u\in A$ gives uniform edge-collision intensity $\mu = rp$ across $K_b$~\cite{Ma2026Biregular}. On a \emph{non-regular} graph, however, vertices with tiny degree $d_A(u)\ll p$ have inflated pairwise collision weights $1/d_A(u) \gg 1/p$, blowing up the Jensen variance of the collision count $X_{v,v'}$!
+
+\subsection{Degree-Capped Thinned Random Matching}
+
+To tame low-degree vertices without losing cross-edges, fix a threshold $\theta \in (0, p]$ and assign each $u\in A$ the capped survival probability and inverse-degree weight
+\begin{equation}\label{eq:thinning}
+q_u \;:=\; \min\!\left(1,\, \frac{d_A(u)}{\theta}\right) \in [0,1], \qquad
+w_u \;:=\; \frac{1}{\max(d_A(u),\theta)} \in \left[1,\,\frac{1}{\theta}\right].
+\end{equation}
+Independently for each $u\in A$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item If $d_A(u) \ge \theta$, select a uniformly random near-perfect matching of $N_B(u)$ (using $\lfloor b d_A(u)/2\rfloor$ edges of $K_b$).
+\item If $d_A(u) < \theta$, keep each vertex of $N_B(u)$ with thinning probability $q_u = d_A(u)/\theta$ (or equivalently activate a uniformly random matching of size $\lfloor \frac{b}{2} \frac{d_A(u)^2}{\theta}\rfloor$ inside $N_B(u)$).
+\end{itemize}
+By exact elementary counting (Lean~4 Theorem~6), every pair $\{v,v'\}\in\binom{N_B(u)}{2}$ is matched by $u$ with probability
+\begin{equation}\label{eq:pair-prob}
+p_u(v,v') = \frac{w_u}{b} + O(b^{-2}), \quad\text{so}\quad
+X_{v,v'} := \sum_{u\in A} p_u(v,v') M_{u,v} M_{u,v'} = \frac{1}{b}\sum_{u\in A} w_u M_{u,v} M_{u,v'} + O(b^{-1}).
+\end{equation}
+Let $\mu := \E[X_{v,v'}]$ be the average collision intensity over all pairs $\{v,v'\}\in\binom{B}{2}$, and let $\delta_p := p - \frac{\mu}{r} \ge 0$ be the normalized cross-edge loss due to thinning on low-degree vertices. By the standard mutual-exclusivity survival + fixed Sch\"onheim packing (and EGP fallback) on $K_b$~\cite{Ma2026Biregular}, the expected normalized Tuza surplus is bounded below by
+\begin{equation}\label{eq:match-surplus}
+\frac{2\E[\nu(G)] - \tau(G)}{b^2} \;\ge\; \frac{r^2}{12} + \max\!\Bigl(Q_{\mathrm{surv}},\, Q_{\mathrm{EGP}}\Bigr) - \frac{rp}{2} - \frac{1}{4} + \frac{\Sigma_{\mathrm{cut}}}{b^2} - \varepsilon_{\mathrm{err}}(B_0),
+\end{equation}
+where (writing $c_t(\mu) := \frac{1-(1+\mu)e^{-\mu}}{\mu^2}\le \frac{1}{2}$ for the tight second-order Jensen coefficient and $\Var(X) = \frac{1}{\binom{b}{2}}\sum_{v<v'}(X_{v,v'}-\mu)^2$):
+\begin{align}
+Q_{\mathrm{surv}} &\;\ge\; 1 - e^{-\mu} + \frac{1}{3}e^{-3\mu} - c_t(\mu)\Var(X) + B_{\mathrm{conv}}, \label{eq:Qsurv}\\
+Q_{\mathrm{EGP}}  &\;\ge\; \frac{1}{2}(1 - e^{-\mu}) + \frac{1}{4} - \frac{1}{2}c_t(\mu)\Var(X). \label{eq:Qegp}
+\end{align}
+Here $B_{\mathrm{conv}} \ge 0$ is the non-negative third-order convexity bonus of $\E[e^{-3X}]$ controlled by the row-mean norm $\|u\|_2$ from~\eqref{eq:v11-orthog}. Symmetrically, swapping the roles of $A$ and $B$ yields the $A$-target thinned matching with scaling factor $1/r$ and normalized margin $r^2(Q - \frac{1}{4}) - \frac{rp}{2} + \frac{1}{12} + \frac{\Sigma_{\mathrm{cut}}}{b^2} - \varepsilon_{\mathrm{err}}$.
+
+\subsection{Exact \texorpdfstring{$\Psi(\mu)$}{Psi(mu)} Monotonicity and Strict Quantitative Slope Floor}
+
+A major source of interval bloat in naive branch-and-bound is evaluating $1 - e^{-\mu} + \frac{1}{3}e^{-3\mu}$ and $-\frac{1}{2}rp$ at opposite endpoints of a box. The following exact algebraic identity (Lean~4 Theorems~20 and~21) eliminates this bloat completely:
+\begin{proposition}[Strict Monotonicity and Quantitative Slope Floor of $\Psi$]\label{prop:psi-slope}
+Define $\Psi(\mu) := 1 - e^{-\mu} - \frac{1}{2}\mu + \frac{1}{3}e^{-3\mu}$ and $h_{\mathrm{EGP}}(\mu) := \frac{1}{2}(1 - e^{-\mu} - \mu) + \frac{1}{4}$ for $\mu\ge 0$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
+\item For every $\mu\ge 0$, setting $u := e^{-\mu}\in(0,1]$,
+\begin{equation}\label{eq:psi-deriv}
+-\Psi'(\mu) \;=\; \frac{1}{2}\bigl(2u^3 - 2u + 1\bigr) \;=\; \frac{21}{200} + \frac{1}{2}\!\left[\left(u - \frac{29}{50}\right)^2\!\left(2u + \frac{58}{25}\right) + \frac{23}{1250}u + \frac{1194}{125000}\right] \;>\; \frac{21}{200}.
+\end{equation}
+\item Consequently, for any $\mu = r(p - \delta_p)$ with $0\le \delta_p\le \delta_{p,U}$, $r\in[r_L,r_U]$, and $p\in[p_L,p_U]$, letting $x_U := \max(0,p_U - \delta_{p,U})$ and $m^* := r_U x_U$,
+\begin{equation}\label{eq:psi-box}
+\bigl(1 - e^{-\mu} + \tfrac{1}{3}e^{-3\mu}\bigr) - \tfrac{1}{2}rp
+\;\ge\; \Psi(m^*) + \frac{21}{200}(r_U - r)\,x_U - \frac{1}{2}r\,\delta_{p,U},
+\end{equation}
+and analogously for the EGP branch $h_{\mathrm{EGP}}(\mu) - \frac{1}{2}r\delta_p \ge h_{\mathrm{EGP}}(m^*) - \frac{1}{2}r\delta_{p,U}$ and for the $A$-target branch $r^2\Psi(x/r) \ge r^2\bigl(\Psi(x_U/r_L) + \frac{21}{200}\frac{x_U}{r_L}\bigr) - \frac{21}{200}x_U r$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Expanding the bracket in~\eqref{eq:psi-deriv} yields $2u^3 - 2u + \frac{79}{100}$ identically (machine-checked in pure integer arithmetic by \code{psi_slope_lower_bound_polynomial_core} in Lean~4 Theorem~21). Since $f(\mu) := 1 - e^{-\mu} + \frac{1}{3}e^{-3\mu}$ has $f'(\mu) = e^{-\mu}-e^{-3\mu}\ge 0$, $f(r(p-\delta_p)) - \frac{1}{2}rp$ is decreasing in $\delta_p$, hence minimized at $\delta_{p,U}$, giving $\Psi(r(p-\delta_{p,U})) - \frac{1}{2}r\delta_{p,U}$. Applying the Fundamental Theorem of Calculus to $-\Psi'\ge \frac{21}{200}$ over $[r(p-\delta_{p,U}),\, r_U x_U]$ yields~\eqref{eq:psi-box} with zero interval splitting in $\mu$!
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$s$}{s}-Coupled Quadratic Cancellation}
+
+By~\eqref{eq:v11-orthog}, the thinned collision variance splits orthogonally as $\Var(X) \le 2 r_{\mathrm{row}}^2 + y_\perp^2$, where $y_\perp := \|W_\perp\|_F / b$ obeys the uniform operator-norm bound
+\begin{equation}\label{eq:yperp-bound}
+y_\perp \;\le\; A_0 + A_1 s, \qquad s := \tau_R, \qquad A_0 := \frac{\mathrm{sc}_U}{\theta_L} V_{\max}, \qquad A_1 := \frac{\mathrm{sc}_U}{\theta_L}.
+\end{equation}
+Combining the quartic-trace cut gain $C_{\mathrm{cut}}s^2$ from~\eqref{eq:cut-tau} directly with the $-c_t y_\perp^2$ variance penalty BEFORE taking interval endpoints over $s\in[s_L,s_U]$ yields:
+\begin{proposition}[Exact $s$-Coupled Quadratic Cancellation]\label{prop:scoupled}
+For every $s\in[s_L,s_U]$ and every effective Jensen coefficient $c_{\mathrm{eff}} > 0$ \textup{(}$c_{\mathrm{eff}} = c_t$ on target $B$ and $r_U^2 c_t$ on target $A$ for $Q_{\mathrm{surv}}$, or half that for $Q_{\mathrm{EGP}}$\textup{)},
+\begin{equation}\label{eq:scoupled}
+C_{\mathrm{cut}}s^2 - c_{\mathrm{eff}}(A_0 + A_1 s)^2
+\;\ge\; \min_{s\in[s_L,s_U]} \Bigl[\bigl(C_{\mathrm{cut}} - c_{\mathrm{eff}} A_1^2\bigr)s^2 - 2 c_{\mathrm{eff}} A_0 A_1 s - c_{\mathrm{eff}} A_0^2\Bigr].
+\end{equation}
+\end{proposition}
+In particular, on the EGP branch where $C_{\mathrm{cut}} > \frac{1}{2}c_t A_1^2$, the quadratic coefficient is \emph{positive}, eliminating the $s_L^2$ vs $s_U^2$ bloat that otherwise loses up to $0.017$ margin on coarse boxes and reducing the semi-regular/quasi-regular leaf count by over an order of magnitude!
+
+\subsection{Two-Piece Parameterization (\texorpdfstring{Theorem~\ref{thm:semireg-quasireg}}{Theorem 1.1}) and Perfect-Square Moment Bounds (\texorpdfstring{Theorem~\ref{thm:five-regimes}}{Theorem 1.2})}
+
+To certify Theorem~\ref{thm:semireg-quasireg} (where the source side has an \emph{arbitrary} degree distribution on $[0,1]$ while the target side obeys $V_{\mathrm{tgt}}\le V_{\max} = \frac{1}{2000}$), fix the thinning threshold $\theta := \frac{13}{20}p$ and parameterize the arbitrary source degree distribution by ONLY two bounded scalars:
+\[
+\alpha := \Prb[d_{\mathrm{src}} < \theta] \in [0,1], \qquad q_0 := \frac{\E[d_{\mathrm{src}} \mid d_{\mathrm{src}} < \theta]}{\theta} \in [0,1].
+\]
+By exact elementary inequalities (Lean~4 Theorems~13--14), these two numbers rigorously control ALL moments of the arbitrary distribution:
+\begin{align}
+V_{\mathrm{src}} &\;\ge\; \frac{\alpha}{1-\alpha}\,p^2\!\left(1 - \frac{13}{20}q_0\right)^2, \label{eq:2piece-var}\\
+\delta_p &\;\le\; \alpha\,\theta\,q_0(1-q_0), \qquad \bar{q} := \E[q_u] = 1 - \alpha(1-q_0), \label{eq:2piece-dp}\\
+\bar{w} := \E[w_u] &\;\le\; 1 + \frac{1-p}{\theta} - \alpha(1-q_0). \label{eq:2piece-wbar}
+\end{align}
+For Theorem~\ref{thm:five-regimes} (where \emph{both} sides are arbitrary and parameterized solely by the four global scalars $(r,p,V_A,V_B)$), we replace $(\alpha,q_0)$ by three universal perfect-square moment bounds valid for every $\theta = c p$ ($c\in(0,1)$) and every degree distribution on $[0,1]$ with mean $p$ and variance $V$ (Lean~4 Theorems~10--12):
+\begin{proposition}[Three Universal Perfect-Square Thinned Moment Bounds]\label{prop:ps-bounds}
+For any random variable $d\in[0,1]$ with $\E[d]=p>0$, $\Var(d)=V$, and any $\theta = c p$ with $c\in(0,1)$,
+\begin{align}
+\delta_p \;=\; \E\!\left[\mathbf{1}_{d<\theta}\!\left(d - \frac{d^2}{\theta}\right)\right] &\;\le\; \frac{c}{4(1-c)\,p}\,V, \label{eq:ps-mu}\\
+1 - \bar{q} \;=\; \E\!\left[\mathbf{1}_{d<\theta}\!\left(1 - \frac{d}{\theta}\right)\right] &\;\le\; \begin{cases} V/p^2 & \text{if } c\le \tfrac{1}{2},\\[2pt] \frac{1}{4c(1-c)\,p^2}\,V & \text{if } c > \tfrac{1}{2}, \end{cases} \label{eq:ps-q}\\
+\bar{w} \;=\; \E\!\left[\frac{1}{\max(d,\theta)}\right] &\;\le\; \min\!\left(\frac{1}{\theta},\; \frac{1}{p} + \frac{V}{p^2\theta}\right). \label{eq:ps-w}
+\end{align}
+\end{proposition}
+\begin{proof}
+For~\eqref{eq:ps-mu}, the quadratic $Q_1(d) := \frac{c}{4(1-c)p}(d-p)^2 - (d - d^2/\theta)$ satisfies $4(1-c)\theta\,Q_1(d) = \bigl((2-c)d - cp\bigr)^2 \ge 0$ for all $d\in[0,\theta]$ (Lean~4 Theorem~10), while for $d\ge\theta$ the LHS vanishes and the RHS is nonnegative. Taking expectations gives~\eqref{eq:ps-mu}. Similarly,~\eqref{eq:ps-q} follows from $(d-p)^2 \ge p^2(1-d/\theta)$ when $c\le \frac{1}{2}$ and $(d-p)^2 \ge 4c(1-c)p^2(1-d/\theta)$ when $c>\frac{1}{2}$ (Lean~4 Theorem~11), and~\eqref{eq:ps-w} follows from $\frac{1}{\max(d,\theta)} - \frac{1}{p} + \frac{d-p}{p^2} = \frac{(d-p)^2}{p^2 d}\mathbf{1}_{d\ge\theta} + \frac{(p-\theta)d + p(\theta-d)}{p^2\theta}\mathbf{1}_{d<\theta} \le \frac{(d-p)^2}{p^2\theta}$ (Lean~4 Theorem~12).
+\end{proof}
+
+% =============================================================================
+\section{Proofs of \texorpdfstring{Theorems~\ref{thm:semireg-quasireg}--\ref{thm:small-order}}{Theorems 1.1--1.4} and Zero-Float Certification}\label{sec:proofs}
+% =============================================================================
+
+\subsection{Outward-Rounded Pure-Integer Fixed-Point Engine (\texorpdfstring{$S = 2^{30}$}{Scale 2**30})}
+
+To avoid floating-point rounding completely while executing $4$-dimensional adaptive branch-and-bound in minutes, our standalone Python~3 verifier (\nolinkurl{verify_mb39_tuza_cobipartite_arbitrary_v1_20261226.py}) performs every continuous calculation in exact outward-rounded integer arithmetic at scale $S := 2^{30} = 1{,}073{,}741{,}824$:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+\item Every product, quotient, and square root uses exact floor (\code{>> 30}, \code{//}, integer Newton \code{isqrt_int}) for lower bounds and exact ceiling (\code{(a*b + S - 1) >> 30}) for upper bounds.
+\item Alternating Taylor bounds \code{exp_neg_hi(x)} (degree $10$, even) and \code{exp_neg_lo(x)} (degree $9$, odd) with range halving ($x>S \Rightarrow x/2$ squared outward) give rigorous rational upper/lower envelopes on $e^{-x}$ for all $x\ge 0$, and \code{exp_pos_hi(x)} bounds $e^{+x}$ via its exact degree-$9$ Taylor polynomial plus the strict geometric remainder $\frac{11}{10}\frac{x^{10}}{10!}$ on $[0,1]$.
+\item Every $1$-dimensional quadratic $\min_{x\in[x_L,x_U]}(ax^2+bx+c)$ is bounded below rigorously by \code{qmin(a,b,c,xL,xU)}, evaluating both endpoints and the exact vertex $c - \lceil b^2/(4a)\rceil$ whenever $a>0$ and $2ax_L < -bS < 2ax_U$.
+\item A strict self-AST audit (Suite~6) parses the verifier's own source file and asserts \textbf{0} \code{float} literals, \textbf{0} \code{float()} calls, \textbf{0} \code{import math}, and \textbf{0} \code{/} (\code{ast.Div}) operators.
+\end{itemize}
+
+\subsection{Exact Domain Gluing for \texorpdfstring{Theorems~\ref{thm:semireg-quasireg} and~\ref{thm:five-regimes}}{Theorems 1.1 and 1.2}}
+
+Set the unified order threshold $B_0 := 5{,}000$, and define the outward-aligned fixed-point boundaries
+\begin{align*}
+R_{\mathrm{cut}} &:= \lceil \tfrac{2}{5}S\rceil, &
+P_{\mathrm{lo}} &:= \lceil \tfrac{7}{20}S\rceil, &
+P_{\mathrm{hi}} &:= \lfloor \tfrac{72}{100}S\rfloor, \\
+V_{\mathrm{near}} &:= \lceil \tfrac{1}{150}S\rceil, &
+V_{\mathrm{high}} &:= \lfloor \tfrac{9}{50}S\rfloor, &
+V_{\mathrm{quasi}} &:= \lceil \tfrac{1}{2000}S\rceil.
+\end{align*}
+Suite~3 certifies the five regimes of Theorem~\ref{thm:five-regimes} in exact disjoint/overlapping domains whose union covers every claimed inequality with zero boundary gaps:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+\item \textbf{(2a)} $[0, R_{\mathrm{cut}}]\times[0,S]\times[0,S/4]^2$ covers all $r\le 2/5$;
+\item \textbf{(2b1)} $[R_{\mathrm{cut}},S]\times[0,P_{\mathrm{lo}}]\times[0,S/4]^2$ (together with 2a) covers all $p\le 7/20$;
+\item \textbf{(2b2)} $[R_{\mathrm{cut}},S]\times[P_{\mathrm{hi}},S]\times[0,S/4]^2$ (together with 2a) covers all $p\ge 72/100$;
+\item \textbf{(2c)} $[R_{\mathrm{cut}},S]\times[P_{\mathrm{lo}},P_{\mathrm{hi}}]\times[0,V_{\mathrm{near}}]^2$ (together with 2a, 2b1, 2b2) covers all $\max(V_A,V_B)\le 1/150$;
+\item \textbf{(2d)} $[R_{\mathrm{cut}},S]\times[P_{\mathrm{lo}},P_{\mathrm{hi}}]\times[0,S/4]^2$ restricted to $\max(V_A,V_B)\ge V_{\mathrm{high}}$ (together with 2a, 2b1, 2b2) covers all $\max(V_A,V_B)\ge 9/50$.
+\end{enumerate}
+For Theorem~\ref{thm:semireg-quasireg}, any graph with $b\ge 5{,}000$ and $\min(V_A,V_B)\le \frac{1}{2000}$ that lies outside $[R_{\mathrm{cut}},S]\times[P_{\mathrm{lo}},P_{\mathrm{hi}}]$ or has $V_{\mathrm{src}}\ge V_{\mathrm{high}}$ is already unconditionally closed by Theorem~\ref{thm:five-regimes}(a,b,d). Suite~2 therefore certifies the complete reduced $4$-dimensional domain $[R_{\mathrm{cut}},S]\times[P_{\mathrm{lo}},P_{\mathrm{hi}}]\times[0,S]^2$ in $(r,p,\alpha,q_0)$ for \emph{both} target $B$ ($V_B\le 1/2000$, $A$ arbitrary) and target $A$ ($V_A\le 1/2000$, $B$ arbitrary), pruning a box as \code{covered_by_2d} only when its rigorous lower bound $V_{\mathrm{src},\mathrm{lo}}\ge V_{\mathrm{high}}$. Every branch-and-bound tree asserts zero failures and exact integer $4$-dimensional volume conservation $\sum_{\text{leaves}}\operatorname{Vol}(\text{leaf}) = \operatorname{Vol}(\text{root})$, proving strict positivity $(2\E[\nu(G)]-\tau(G))/b^2 > 0$ (hence $\tau(G)\le 2\nu(G)$ by integrality) on every finite co-bipartite graph in Theorems~\ref{thm:semireg-quasireg} and~\ref{thm:five-regimes}.
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:v11-reduction}}{Theorem 1.3} (V11 Orthogonal Expansion) and \texorpdfstring{Theorem~\ref{thm:small-order}}{Theorem 1.4}}
+
+For Theorem~\ref{thm:v11-reduction}(i), let $\Delta G := G^{\mathrm{th}} - \mu_G\one_b\one_b^\top$. By symmetry of $G^{\mathrm{th}}$, its row and column means agree and equal $u_v$, with $\sum_v u_v = \frac{1}{b}\sum_{v,v'}\Delta G_{v,v'} = 0$. Hence $W_{\perp,v,v'} = \Delta G_{v,v'} - u_v - u_{v'}$ satisfies $\sum_{v'} W_{\perp,v,v'} = b u_v - b u_v - \sum_{v'} u_{v'} = 0$ and symmetrically for every column. Expanding the Frobenius inner product gives
+\[
+\|\Delta G\|_F^2 \;=\; \|u\one_b^\top + \one_b u^\top\|_F^2 + 2\langle u\one_b^\top + \one_b u^\top, W_\perp\rangle_F + \|W_\perp\|_F^2 \;=\; 2b\|u\|_2^2 + \|W_\perp\|_F^2,
+\]
+because $\langle u\one_b^\top, \one_b u^\top\rangle_F = (\sum_v u_v)^2 = 0$ and $\langle u\one_b^\top, W_\perp\rangle_F = \sum_v u_v \sum_{v'} W_{\perp,v,v'} = 0$ (formalized in Lean~4 Theorems~17--18 and independently audited to $0$ exact \code{Fraction} error across $20$ diverse irregular binary matrices in Suite~1). Parts~(ii)--(iii) follow from Lemma~\ref{lem:l2l1} and exact set-overlap arithmetic (Lean~4 Theorems~15--16, verified on $32$ interior discrete profiles in Suite~4).
+
+For Theorem~\ref{thm:small-order}, Suite~5 enumerates all $2^{ab}$ labeled bipartite graphs $H\subseteq A\times B$ for each of the $12$ order pairs with $1\le a\le b$, $a+b\le 7$ ($6{,}094$ graphs) plus $(1,7)$ ($128$ graphs) and $(2,6)$ ($4{,}096$ graphs; $10{,}318$ total). For each graph $G$, it computes $\tau_{\mathrm{ub}}(G) := \min_{\chi}|E_{\mathrm{mono}}(\chi)|$ over all vertex $2$-colorings and finds an explicit edge-disjoint triangle packing of size $\nu_{\mathrm{lb}}(G)\ge \lceil \tau_{\mathrm{ub}}(G)/2\rceil$ (via pure clique packing, greedy cross-packing, or exact backtracking), succeeding on $10{,}318/10{,}318$ graphs in $0.052\,\mathrm{s}$. For $G_k = K_4\sqcup K_5 + M_k$ ($k\in\{1,2,3\}$), adding a matching creates zero cross-triangles (no vertex has two cross-neighbors), so $\nu(G_k)=\nu(K_4)+\nu(K_5)=3$ and $\tau(G_k)=\tau(K_4)+\tau(K_5)=6=2\nu(G_k)$, while $0<k<\min(4,5)$ forces strictly positive degree variance on both $A$ and $B$.
+
+% =============================================================================
+\section{Dual-Engine Verification and Formal Audit Summary}\label{sec:audit}
+% =============================================================================
+
+Tables~\ref{tab:cert-summary}--\ref{tab:lean-audit} summarize the complete dual-engine certification receipts produced by our one-command replay harness (\nolinkurl{run_python_lean_mb39_v1_20261226.py}).
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-Float Pure-Python-3 Outward-Rounded Certification Receipts (Engine~A, $S=2^{30}$, $B_0=5{,}000$).}
+\label{tab:cert-summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Theorem / Suite & Domain / Scope & Leaves / Cases & Max $d$ & Status \\
+\midrule
+Suite~1 (Core+V11) & Sch\"onheim $1..600$, cuts, $L_2/L_1$, $\Psi$, V11 mats & 20/20 mats (0 err) & --- & PASS \\
+Thm.~1.1 (tgt $B$) & $V_B\le 1/2000$, $A$ arb.\ ($[2/5,1]\times[7/20,72/100]$) & $48{,}132$ & $24$ & PASS (vol=1) \\
+Thm.~1.1 (tgt $A$) & $V_A\le 1/2000$, $B$ arb.\ ($[2/5,1]\times[7/20,72/100]$) & $85{,}495$ & $24$ & PASS (vol=1) \\
+Thm.~1.2(a) Unbal. & $r \le 2/5$ ($b \ge \frac{5}{2}a$), $p,V_A,V_B$ arbitrary & $299$ & $21$ & PASS (vol=1) \\
+Thm.~1.2(b1) Sparse & $p \le 7/20$, $r,V_A,V_B$ arbitrary & $658$ & $23$ & PASS (vol=1) \\
+Thm.~1.2(b2) Dense & $p \ge 72/100$, $r,V_A,V_B$ arbitrary & $134$ & $20$ & PASS (vol=1) \\
+Thm.~1.2(c) Near-Bi & $\max(V_A,V_B) \le 1/150$ (both sides irregular) & $956$ & $14$ & PASS (vol=1) \\
+Thm.~1.2(d) High-V & $\max(V_A,V_B) \ge 9/50$ & $1{,}514$ & $20$ & PASS (vol=1) \\
+Suite~4 (Thm.~1.3) & Discrete V11 profiles ($k\in\{4,8,12,16\}$) & 32/32 profiles & --- & PASS (Std.~B) \\
+Suite~5 (Thm.~1.4) & All $n\le 7$ ($6{,}094$) + $(1,7),(2,6)$ ($4{,}224$) & $10{,}318$ graphs & --- & PASS (0 ce) \\
+Suite~6 (AST/Mut) & 7 tight graphs, 0 float/math/div, 5 mutations & 5/5 killgates & --- & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-Import Pure-\code{Init} Lean~4.37.1 Formal Kernel Audit (22/22 Public Theorems \code{EXIT 0}, 0 Imports, 0 Warnings, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).}
+\label{tab:lean-audit}
+\scriptsize
+\begin{tabular}{@{}rll@{}}
+\toprule
+\# & Public Theorem (\code{MB39TuzaArbitrary.*}) & Mathematical Content \\
+\midrule
+1 & \code{schonheim_universal_lower_bound} & $6\nu(K_n) + 2n + 3 \ge n^2$ for all $n\ge 1$ \\
+2 & \code{clique_tuza_surplus_universal} & $12(2\nu(K_n)-\tau(K_n)) + 10n + 12 \ge n^2$ for all $n\ge 3$ \\
+3 & \code{egp_clique_minus_e_reduction} & EGP clique-minus-$E$ reduction $|E|+2\nu(K_n\setminus E)\ge \tau(K_n)$ \\
+4 & \code{balanced_cut_zero_odd_parity_cost} & Zero odd-parity clique penalty in balanced $2$-colorings \\
+5 & \code{unbalanced_randomized_cut_zero_penalty} & Exact unbalanced cut identity $4m_{\mathrm{mono}} = 4\tau(K_a) + (a-2k)^2 - \mathbf{1}_{2\nmid a}$ \\
+6 & \code{exact_thinned_matching_pair_probability} & Exact thinned matching pair collision weight identity \\
+7 & \code{mean_centered_l2_l1_universal} & 3-line mean-centered $2\sum y_i^2 \le (A_0+B_0)\sum |y_i|$ \\
+8 & \code{balanced_median_l1_odd} & Balanced median $L_1$ identity (odd length) \\
+9 & \code{balanced_median_l1_even} & Balanced median $L_1$ identity (even length) \\
+10 & \code{perfect_square_mu_thinned_bound} & Universal perfect-square thinning loss bound~\eqref{eq:ps-mu} \\
+11 & \code{perfect_square_q_thinned_bound} & Universal perfect-square mean-$q$ bound~\eqref{eq:ps-q} \\
+12 & \code{perfect_square_w_thinned_bound} & Universal perfect-square mean-$w$ bound~\eqref{eq:ps-w} \\
+13 & \code{two_piece_variance_lower_bound} & Two-piece degree-split variance bound~\eqref{eq:2piece-var} \\
+14 & \code{two_piece_wbar_linear_chord_identity} & Exact two-piece linear-chord $\bar{w}$ bound~\eqref{eq:2piece-wbar} \\
+15 & \code{tail_cross_cut_bound} & Exact tail-cross bipartition cut inequality \\
+16 & \code{frechet_interval_and_cut_identity} & Exact Fr\'echet $(\alpha,\beta)$-overlap interval identity \\
+17 & \code{zero_sum_shift_pythagorean} & Zero-sum shift Pythagorean identity \\
+18 & \code{rank1_row_perp_inner_product_zero} & Exact Rank-1 vs $P_\perp$ Frobenius orthogonality~\eqref{eq:v11-orthog} \\
+19 & \code{zero_waste_half_core_identity} & Zero-waste $\frac{1}{2}\times\frac{1}{2}$ core edge count inequality \\
+20 & \code{psi_monotone_decreasing_polynomial_core} & $4(2u^3 - 2u S^2 + S^3)\ge 0$ proving $\Psi'(\mu)<0$ \\
+21 & \code{psi_slope_lower_bound_polynomial_core} & $125000(2u^3-2uS^2)+98750S^3\ge 0$ proving $-\Psi'(\mu)\ge \frac{21}{200}$ \\
+22 & \code{tight_equality_witnesses} & Tight equality $2(\nu(K_a)+\nu(K_b))=\tau(K_a)+\tau(K_b)$ on $K_4,K_5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducibility Receipt.}
+Both Python~3 runs under \code{python3 -I -W error} produce the bit-identical canonical payload hash
+\begin{center}
+\code{75ada1236c858461a3c2a6b5adccb98160ebf145ac5017f64bb560b2f342d953}
+\end{center}
+and all $22$ Lean~4 theorems in \nolinkurl{MB39_Tuza_CoBipartite_Arbitrary_Kernel_V1.lean} depend only on the standard core axioms \code{[propext, Classical.choice, Quot.sound]} (with \code{tight_equality_witnesses} axiom-free). All source files, certificates, and audit reports are archived in the companion supplement \nolinkurl{MB39_Supplement_v1_20261226.zip}.
+
+% =============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{BaronKahn2016}
+J.~D.~Baron and J.~Kahn,
+\emph{Tuza's conjecture is asymptotically tight for dense graphs},
+Combin.\ Probab.\ Comput.\ \textbf{25} (2016), no.~5, 645--667.
+
+\bibitem{Bennett2022}
+P.~Bennett, R.~Cushman, and A.~Dudek,
+\emph{Closing the random graph gap in Tuza's conjecture through the online triangle packing process},
+SIAM J.\ Discrete Math.\ \textbf{38} (2024), no.~1, 200--232.
+
+\bibitem{Bonamy2022}
+M.~Bonamy, \L.~Bo\.zyk, A.~Grzesik, M.~Hatzel, T.~Masa\v{r}\'ik, J.~Novotn\'a, and K.~Okrasa,
+\emph{Tuza's conjecture for threshold graphs},
+Discrete Math.\ Theor.\ Comput.\ Sci.\ \textbf{24} (2022), no.~1, Paper~13; also \nolinkurl{arXiv:2105.09871}.
+
+\bibitem{Chahua2023}
+L.~Chahua and J.~Guti\'errez,
+\emph{On Tuza's conjecture in co-chain graphs},
+\nolinkurl{arXiv:2211.07766v2} (2023); see also \emph{On Tuza's conjecture in dense graphs}, Discrete Appl.\ Math.\ \textbf{377} (2025), 225--233.
+
+\bibitem{EGP1966}
+P.~Erd\H{o}s, A.~W.~Goodman, and L.~P\'osa,
+\emph{The representation of a graph by set intersections},
+Canad.\ J.\ Math.\ \textbf{18} (1966), 106--112.
+
+\bibitem{Haxell1999}
+P.~E.~Haxell,
+\emph{Packing and covering triangles in graphs},
+Discrete Math.\ \textbf{195} (1999), no.~1--3, 251--254.
+
+\bibitem{KahnPark2022}
+J.~Kahn and J.~Park,
+\emph{Tuza's conjecture for random graphs},
+Random Structures Algorithms \textbf{61} (2022), no.~2, 235--249.
+
+\bibitem{Krivelevich1995}
+M.~Krivelevich,
+\emph{On a conjecture of Tuza about packing and covering of triangles},
+Discrete Math.\ \textbf{142} (1995), no.~1--3, 281--286.
+
+\bibitem{Ma2026Cochain}
+N.~Ma,
+\emph{Tuza's conjecture for all finite co-chain graphs across all parity classes},
+Zenodo preprint (December 2026).
+
+\bibitem{Ma2026Frac158}
+N.~Ma,
+\emph{An elementary zero-error $15/8$ fractional Tuza bound for all finite bi-cluster, co-bipartite, and split graphs via coupled thresholding and $24$ exact rational Farkas duals},
+Zenodo preprint (December 2026).
+
+\bibitem{Ma2026Biregular}
+N.~Ma,
+\emph{Unconditional all-order integer Tuza's conjecture for all finite biregular co-bipartite graphs: trace-coupled variance--balanced-cut dichotomy, exact fractional cross-packing, and arbitrary co-bipartite regimes without regularity},
+Zenodo preprint \code{M-B38} (December 2026).
+
+\bibitem{Schonheim1966}
+J.~Sch\"onheim,
+\emph{On maximal systems of $k$-tuples},
+Studia Sci.\ Math.\ Hungar.\ \textbf{1} (1966), 363--368.
+
+\bibitem{Spencer1968}
+J.~Spencer,
+\emph{Maximal consistent families of triples},
+J.\ Combin.\ Theory \textbf{5} (1968), 1--8.
+
+\bibitem{Tuza1981}
+Zs.~Tuza,
+\emph{Conjecture},
+in: \emph{Finite and Infinite Sets}, Colloq.\ Math.\ Soc.\ J\'anos Bolyai \textbf{37} (1981), 888.
+
+\bibitem{Tuza1990}
+Zs.~Tuza,
+\emph{A conjecture on triangles of graphs},
+Graphs Combin.\ \textbf{6} (1990), no.~4, 373--380.
+
+\bibitem{Yuster2012}
+R.~Yuster,
+\emph{Dense graphs with a large triangle cover have a large triangle packing},
+Combin.\ Probab.\ Comput.\ \textbf{21} (2012), no.~6, 952--962.
+
+\end{thebibliography}
+
+\end{document}

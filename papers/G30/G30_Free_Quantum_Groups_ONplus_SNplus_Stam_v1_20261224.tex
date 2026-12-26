@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+\emergencystretch=6em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\SLD}{\mathrm{SLD}}
+\newcommand{\Cas}{\mathrm{Cas}}
+
+\title{\textbf{Banica--Wang Free Quantum Groups ($O_N^+$ and $S_N^+$):\\
+Quantum Lie-Algebra Explosion $\mathfrak{so}(N) \hookrightarrow \mathfrak{sl}_N(\mathbb{R})$, Kac-Type Double-Euclidean\\
+\& $\mathrm{SLD}$ Unitarity, Untwisted Refutations on $O_2^+$ and $S_4^+$, and All-$N$ Near-Haar LSI}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 24, 2026 \quad (Project Genesis Phase III Preprint G-30 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We fuse the free-probability universe and the Hopf / compact quantum group architecture (\textbf{G-28}--\textbf{G-29}~\cite{Ma2026G28,Ma2026G29}) by solving non-commutative Hopf--Stam theory on Banica--Wang's \textbf{free orthogonal quantum groups $O_N^+$ ($N \ge 2$)} and \textbf{quantum permutation groups $S_N^+$ ($N \ge 4$)}:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Quantum Lie-Algebra Explosion $\mathfrak{so}(N) \hookrightarrow \mathfrak{sl}_N(\R)$ \& Kac-Type Double-Euclidean + $\SLD$ Unitarity (Section~\ref{sec:ON}):} On $\cO(O_N^+)$, non-commuting entries $u_{ij}$ break classical $\mathfrak{so}(N)$ adjoint closure via the commutator leak $\sum_{k<l} A_{kl}([u_{ik}, u_{jl}] - [u_{il}, u_{jk}]) \ne 0$, forcing the minimal $\Ad_{O_N^+}$-invariant derivation space to explode from dimension $\frac{N(N-1)}{2}$ to all traceless real matrices $\mathfrak{sl}_N(\R)$ of dimension $N^2 - 1$ (\code{G30.thm1}). By contrast with the non-Kac $\mathrm{SU}_q(2)$ $\SLD$ No-Go Theorem (\textbf{G-29}), a five-line completeness proof shows that on every Kac-type $O_N^+$, Right-GNS ($\Phi_R$), Left-GNS ($\Phi_L$), \emph{and} Symmetrized Jordan ($\SLD$, $\frac{1}{2}(\Phi_R + \Phi_L)$) all preserve the identical Euclidean identity weight $I_{N^2-1}$, even on genuinely non-tracial states ($\bI_R \ne \bI_L$). On $O_2^+$, both chiral $3\times 3$ twisted matrix Stam inequalities hold strictly while $v = (1, 0, -1)^\top \in \Z^3$ strictly refutes untwisted matrix Stam in exact $\Q(i)$.
+\item \textbf{Wang's Quantum Permutation Group $S_N^+$ ($N \ge 4$) \& $8\times 8$ $S_4^+$ Untwisted Refutation (Section~\ref{sec:SN}):} Conjugating an $N\times N$ magic unitary $p$ by $W_N \in O(N)$ splits $p = 1 \oplus v$ into an $(N-1)\times(N-1)$ orthogonal standard corepresentation $v$, whose non-commuting projections mix $\mathfrak{so}(N-1)$ into $\Sym_0(N-1)$ and close on $\mathfrak{sl}_{N-1}(\R)$ (dimension $N(N - 2)$; \code{G30.thm3}). On $S_4^+$ (using exact rational rank-$1$ projections and Hadamard $W_4 \in O(4, \Q)$), both chiral $8\times 8$ twisted matrix Stam inequalities hold strictly on non-tracial states while the unit vector $e_6 = (0, 0, 0, 0, 0, 1, 0, 0)^\top \in \Z^8$ strictly refutes untwisted $8\times 8$ matrix Stam.
+\item \textbf{Exact All-$N$ Near-Haar Free-Quantum LSI Ratios \& Strict $> 2\times$ Fisher Amplification (Section~\ref{sec:lsi}):} Schur orthogonality and $\mathfrak{sl}_N(\R)$ completeness yield $\chi^2 / I_{O_N^+}^{\Cas} \equiv \frac{N}{N^2 - 1}$ ($\frac{2}{3}$ at $O_2^+$; \code{G30.thm4}), strictly amplifying near-Haar Casimir Fisher information over classical $O(N)$ by $I_{O_N^+}^{\Cas} / I_{O(N)}^{\Cas} = 2 + \frac{2}{N} > 2$ for every $N \ge 2$ (\code{G30.thm2}), and giving $\chi^2 / I_{S_N^+}^{\Cas} \equiv \frac{N - 1}{N(N - 2)}$ ($\frac{3}{8}$ at $S_4^+$).
+\item \textbf{Zero-Float Exact $\Q(i)$ Verifier \& Eighteenth Consecutive First-Try Lean~4.37.1 Kernel (Section~\ref{sec:audit}):} Independent two-machine box replay (2026-12-24; self-audit): pure-Python-3 exact $\Q/\Q(i)$ verifier (\code{EXIT 0}, 4/4 suites, $2.519\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{EXIT 0} on first compile, ZERO patches, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 errors, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}; 1 unused-variable linter notice on \code{hN} at line~42, original untouched).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 20G42, 46L67, 46L54, 94A17, 68V20.\\
+\textbf{Keywords:} Free orthogonal quantum group $O_N^+$, quantum permutation group $S_N^+$, magic unitary, Kac-type double-Euclidean unitarity, non-commutative Stam inequality, Lean~4 formalization.
+
+\section{Free Orthogonal Quantum Groups $O_N^+$ ($N \ge 2$): Lie-Algebra Explosion \& Kac-Type Double-Euclidean Unitarity}\label{sec:ON}
+
+Wang's free orthogonal quantum group $\cO(O_N^+)$ ($N \ge 2$) is the universal unital $*$-algebra generated by self-adjoint entries $u_{ij} = u_{ij}^*$ ($1 \le i, j \le N$) satisfying $u u^\top = u^\top u = I_N$, with coproduct $\Delta(u_{ij}) = \sum_{k=1}^N u_{ik} \otimes u_{kj}$~\cite{Wang1995}.
+
+\begin{theorem}[Quantum Lie-Algebra Explosion \& Kac-Type Double-Euclidean + $\SLD$ Unitarity]\label{thm:ON}
+For every $N \ge 2$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Failure of $\mathfrak{so}(N)$ Closure \& Explosion to $\mathfrak{sl}_N(\R)$ (\code{G30.thm1}, \code{G30.thm5}):} For any skew-symmetric $A \in \mathfrak{so}(N)$, $(u A u^\top)_{ij} + (u A u^\top)_{ji} = \sum_{k<l} A_{kl}([u_{ik}, u_{jl}] - [u_{il}, u_{jk}]) \ne 0$, whereas $\Tr(u M u^\top) = \Tr(M)\mathbf{1}$ identically. Thus the minimal $\Ad_{O_N^+}$-invariant derivation space explodes from $\mathfrak{so}(N)$ ($\dim \frac{N(N-1)}{2}$) to $\mathfrak{sl}_N(\R)$ ($\dim (N^2 - 1)$), adding $\frac{(N-1)(N+2)}{2} \ge 2$ symmetric traceless directions.
+\item \textbf{Five-Line Double-Euclidean \& $\SLD$ Unitarity (Suites~1--2):} Let $\{E_a\}_{a=1}^{N^2 - 1}$ be any orthonormal basis of $\mathfrak{sl}_N(\R)$ ($\Tr(E_a^\top E_b) = \delta_{ab}$) and set $\Ad_{b a} := \Tr(E_b^\top u E_a u^\top) \in \cO(O_N^+)$. Then identically in $\cO(O_N^+)$:
+\[
+  \sum_{a=1}^{N^2 - 1} \Ad_{b' a}\,\Ad_{b a}^*
+  \;\equiv\; \sum_{a=1}^{N^2 - 1} \Ad_{b a}^*\,\Ad_{b' a}
+  \;\equiv\; \delta_{b', b}\,\mathbf{1}
+  \qquad (\forall\, b, b').
+\]
+Consequently, on every state $\varphi$ (including genuinely non-tracial states with $\bI_R \ne \bI_L$), Right-GNS ($\Phi_R$), Left-GNS ($\Phi_L$), \emph{and} Symmetrized Jordan ($\SLD$, $\frac{1}{2}(\Phi_R + \Phi_L)$) all preserve the Euclidean identity weight $I_{N^2-1}$.
+\item \textbf{Dual Chiral Matrix Stam \& $O_2^+$ Untwisted Refutation (Suite~1):} Both chiral matrix Stam inequalities
+\begin{align*}
+  \bI_R(\varphi_1 * \varphi_2)^{-1} &\;\succeq\; \Phi_{\varphi_2}^{\Ad_R}(\bI_R(\varphi_1))^{-1} + \bI_R(\varphi_2)^{-1},\\
+  \bI_L(\varphi_1 * \varphi_2)^{-1} &\;\succeq\; \bI_L(\varphi_1)^{-1} + \Phi_{\varphi_1}^{\Ad_L}(\bI_L(\varphi_2))^{-1}
+\end{align*}
+and unconditional Euclidean scalar Casimir Stam hold on $\mathfrak{sl}_N(\R)$ for all $N \ge 2$. On $O_2^+$, explicit rational non-tracial ensembles built from $H_2 = \frac{1}{5}\begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix}$ strictly satisfy both chiral matrix Stam inequalities while $v = (1, 0, -1)^\top \in \Z^3$ strictly refutes untwisted matrix Stam in exact $\Q(i)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (ii), adjoin $E_0 := N^{-1/2} I_N$ to obtain an orthonormal basis of $M_N(\R)$, so $\sum_{a=0}^{N^2-1} (E_a)_{kl}(E_a)_{rs} = \delta_{kr}\delta_{ls}$. Because $\Ad_{b 0} = \Tr(E_b^\top u E_0 u^\top) = N^{-1/2}\Tr(E_b^\top) = 0$ for all $b \ge 1$ and $\Ad_{b a}^* = \sum_{i,j,k,l} (E_b)_{ij}(E_a)_{kl}\,u_{jl} u_{ik}$, we compute directly
+\begin{align*}
+  \sum_{a=1}^{N^2-1} \Ad_{b' a}\,\Ad_{b a}^*
+  &= \sum_{a=0}^{N^2-1} \sum (E_{b'})_{i' j'}(E_b)_{ij}(E_a)_{kl}(E_a)_{rs}\,u_{i' k} u_{j' l} u_{j s} u_{i r} \\
+  &= \sum (E_{b'})_{i' j'}(E_b)_{ij}\,u_{i' k}\Bigl(\sum_l u_{j' l} u_{j l}\Bigr) u_{i k} \\
+  &= \sum (E_{b'})_{i' j}(E_b)_{ij}\Bigl(\sum_k u_{i' k} u_{i k}\Bigr)
+   = \Tr(E_{b'}^\top E_b)\mathbf{1} = \delta_{b', b}\mathbf{1}.
+\end{align*}
+The reversed order $\sum_a \Ad_{b a}^* \Ad_{b' a} = \delta_{b', b}\mathbf{1}$ follows identically by contracting $\sum_k u_{ik} u_{i' k} = \delta_{i i'}\mathbf{1}$ first and $\sum_l u_{jl} u_{j' l} = \delta_{j j'}\mathbf{1}$ second. Part (iii) then follows from \textbf{G-28} Theorem~1.1.
+\end{proof}
+
+\section{Quantum Permutation Groups $S_N^+$ ($N \ge 4$) \& $8\times 8$ $S_4^+$ Refutation}\label{sec:SN}
+
+Wang's quantum permutation group $\cO(S_N^+)$ ($N \ge 4$) is generated by an $N\times N$ \textbf{magic unitary} $p = (p_{ij})$ of projections ($p_{ij}^2 = p_{ij} = p_{ij}^*$) whose rows and columns sum to $\mathbf{1}$~\cite{Wang1998}. Conjugating $p$ by any $W_N \in O(N)$ with first row $N^{-1/2}\mathbf{1}_N^\top$ block-diagonalizes $p = 1 \oplus v$ into an $(N-1)\times(N-1)$ orthogonal corepresentation $v$ satisfying $v_{ab}^* = v_{ab}$ and $v v^\top = v^\top v = I_{N-1}$.
+
+\begin{theorem}[$S_N^+$ Standard-Irrep Matrix Stam \& Exact $8\times 8$ $S_4^+$ Refutation]\label{thm:SN}
+For every $N \ge 4$, Theorem~\ref{thm:ON} applies verbatim to the $(N-1)$-dimensional standard corepresentation $v$ of $S_N^+$ on the $(N - 1)^2 - 1 = N(N - 2)$-dimensional algebra $\mathfrak{sl}_{N-1}(\R)$ (\code{G30.thm3}). On $S_4^+$ ($\dim \mathfrak{sl}_3(\R) = 8$, Suite~3), exact rational magic unitaries built from non-commuting rank-$1$ projections $P = \operatorname{diag}(1, 0)$, $Q_1 = \frac{1}{5}\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$, $Q_2 = \frac{1}{25}\begin{pmatrix} 9 & 12 \\ 12 & 16 \end{pmatrix}$ (\code{G30.thm6}) and Hadamard $W_4 \in O(4, \Q)$ certify strict $\mathfrak{so}(3)$ mixing, strict Hermitian PD $8\times 8$ \code{R-R} and \code{L-L} twisted matrix Stam on non-tracial states, exact $0$-Diff weighted Casimir trace preservation across $\Phi_R$, $\Phi_L$, and $\SLD$, and strict untwisted $8\times 8$ matrix Stam refutation at the unit basis witness $e_6 = (0, 0, 0, 0, 0, 1, 0, 0)^\top \in \Z^8$.
+\end{theorem}
+
+\section{All-$N$ Near-Haar Free-Quantum LSI Ratios \& Strict $> 2\times$ Amplification}\label{sec:lsi}
+
+\begin{theorem}[Exact All-$N$ Free-Quantum Near-Haar LSI Ratios (\code{G30.thm2}, \code{G30.thm4}, Suite~4)]\label{thm:lsi}
+For any near-Haar perturbation $\varphi = h + \epsilon\delta$ with nonzero fundamental moment matrix $M$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item On $O_N^+$ ($N \ge 2$), Schur orthogonality $h_{O_N^+}(u_{ik} u_{jl}) = \frac{1}{N}\delta_{ij}\delta_{kl}$ and $\sum_{a=1}^{N^2-1} E_a E_a^\top = \frac{N^2 - 1}{N} I_N$ give $\chi^2 / I_{O_N^+}^{\Cas} \equiv \frac{N}{N^2 - 1}$ (recovering $\frac{2}{3}$ at $O_2^+ \cong \mathrm{SU}_{-1}(2)$), strictly amplifying Casimir Fisher information over classical $O(N)$ ($\chi^2 / I_{O(N)}^{\Cas} = \frac{2}{N - 1}$) by
+\[
+  \frac{I_{O_N^+}^{\Cas}}{I_{O(N)}^{\Cas}} \;=\; \frac{2(N + 1)}{N} \;=\; 2 + \frac{2}{N} \;>\; 2 \qquad (\forall\, N \ge 2).
+\]
+\item On $S_N^+$ ($N \ge 4$), the standard $(N-1)$-dimensional irrep $v$ obeys $\chi^2 / I_{S_N^+}^{\Cas} \equiv \frac{N - 1}{N(N - 2)}$ ($\frac{3}{8}$ at $S_4^+$).
+\end{enumerate}
+\end{theorem}
+
+\section{Exact $\mathbb{Q}(i)$ Verifier, Eighteenth First-Try Lean~4.37.1 Kernel \& 29-in-1 Mathlib4 \texttt{v24}}\label{sec:audit}
+
+All algebraic certificates passed independent replay on two machines under QNS Standard~B (2026-12-24; box-replay self-audit, external theorems unaudited):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Float Exact $\Q/\Q(i)$ Pure-Python-3 Verifier (0-Diff):} \code{verify_g30_free_quantum_groups_ONplus_SNplus_stam_v1_20261224.py} (\code{EXIT 0}, 4/4 suites, elapsed $2.519\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{d35e5403c9cb1a29761c2052e98f55770c83feb5ca7316e2bf197f7aacc111eb}, 0-Diff match).
+\item \textbf{Zero-Import Pure-\code{Init} Lean~4.37.1 Kernel (18th Consecutive First-Try Zero-Patch):} \code{G30_Free_Quantum_Groups_ONplus_SNplus_Stam_Kernel_V1.lean} (\code{EXIT 0} on first compile, original untouched, 0 patches, 0 errors, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 imports, 0 Mathlib, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}; 1 unused-variable linter notice on \code{hN} at line~42).
+\item \textbf{29-in-1 Real-Number Mathlib4 Suite (\code{v24.0}):} \code{G30_Real} is bundled with \code{G26_Real}--\code{G29_Real} and all 24 box-verified zero-warning modules from \code{v20} in \code{QNS_Mathlib_Real_Suite_v24_20261224.zip} (29 modules, 89 theorems/lemmas over $\R$, 0 \code{sorry}, \code{PENDING_MATHLIB_BUILD} for \code{G26_Real}--\code{G30_Real}).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026G28} N.~Ma, \emph{The universal Hopf / sub-coalgebra non-commutative Stam mother principle, compact quantum group $\mathrm{SU}_q(2)$ modular-weight uniqueness \& untwisted refutation, and non-abelian finite-group Cayley-graph matrix Stam}, Project Genesis Phase~III Preprint G-28 v1.0 (2026).
+\bibitem{Ma2026G29} N.~Ma, \emph{Chiral left/right Hopf--Stam duality, the symmetrized Jordan ($\mathrm{SLD}$) modular Casimir no-go theorem on $\mathrm{SU}_q(2)$, and non-tracial $q$-Gibbs thermal quantum channels with fourth-order sharp rational LSI sandwiches}, Project Genesis Phase~III Preprint G-29 v1.0 (2026).
+\bibitem{Wang1995} S.~Wang, \emph{Free products of compact quantum groups}, Comm.\ Math.\ Phys.\ \textbf{167} (1995), 671--692.
+\bibitem{Wang1998} S.~Wang, \emph{Quantum symmetry groups of finite spaces}, Comm.\ Math.\ Phys.\ \textbf{195} (1998), 195--211.
+\end{thebibliography}
+
+\end{document}

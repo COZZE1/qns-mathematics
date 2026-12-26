@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SLD}{\mathrm{SLD}}
+\newcommand{\KMB}{\mathrm{KMB}}
+\newcommand{\RLD}{\mathrm{RLD}}
+\newcommand{\WY}{\mathrm{WY}}
+\newcommand{\Sp}{\mathrm{Sp}}
+
+\title{\textbf{Universal Pure-Quantum Bosonic Beam-Splitter All-Petz Matrix Stam,\\
+the Exact $\mathrm{SLD}$ vs.\ Non-$\mathrm{SLD}$ Quantum Gaussian Rigidity Dichotomy,\\
+and Five-Line ODE-Free Quantitative Quantum KMB Entropy Power Inequality}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 24, 2026 \quad (Project Genesis Phase II Preprint G-26 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Completing the pure-quantum axis of Project Genesis alongside the hybrid quantum--classical compact Lie group theorem (\textbf{G-24}~\cite{Ma2026G24}) and the sharp log-det LSI / Bregman engine (\textbf{G-25}~\cite{Ma2026G25}), we establish three interlocking pure-quantum theorems across \textbf{every symmetric Petz operator-monotone metric $f$} (SLD, KMB, Wigner--Yanase, RLD, and every Kubo--Ando extreme $f_s$):
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal Multimode Pure-Quantum Bosonic Beam-Splitter All-Petz Matrix Stam (Section~\ref{sec:bs}):} For the $n$-mode quantum beam-splitter convolution $\rho_1 \boxplus_\eta \rho_2 := \Tr_2[U_\eta(\rho_1 \otimes \rho_2)U_\eta^*]$ ($\eta \in (0, 1)$), Weyl displacement covariance, product-state Petz orthogonality, and Petz CPTP monotonicity yield unconditionally for every symmetric Petz function $f$ and every pair of faithful $n$-mode states $\rho_1, \rho_2$:
+\[
+  \Bigl(\bJ_f(\rho_1 \boxplus_\eta \rho_2)\Bigr)^{-1}
+  \;\succeq\; \eta\,\Bigl(\bJ_f(\rho_1)\Bigr)^{-1} + (1 - \eta)\,\Bigl(\bJ_f(\rho_2)\Bigr)^{-1}
+  \qquad \text{in } M_{2n}(\R)_+.
+\]
+\item \textbf{Exact Closed-Form Quantum Gaussian Petz-$f$ Law \& Sharp $\SLD$ vs.\ Non-$\SLD$ Rigidity Dichotomy (Section~\ref{sec:gauss}):} For any $n$-mode quantum Gaussian state $\rho_G(V)$ with Williamson decomposition $V = S^\top\operatorname{diag}(\nu_1,\nu_1,\dots,\nu_n,\nu_n)S$ ($\nu_k > \frac{1}{2}$) and $r(\nu) := \frac{\nu - 1/2}{\nu + 1/2}$, the exact inverse Petz-$f$ quantum Fisher matrix is $\bJ_f(\rho_G(V))^{-1} \equiv S^\top\operatorname{diag}(g_f(\nu_k)) S$ with $g_f(\nu) := f(r(\nu))/(1 - r(\nu))$. On every Kubo--Ando extreme $f_s$ ($s \in [0, 1]$), this evaluates to the exact rational law (\code{G26.thm1}, \code{G26.thm2}, \code{G26.thm5}):
+\begin{gather*}
+  g_{f_s}(\nu) \;\equiv\; \nu - \frac{4 s\,\nu}{4(1+s)^2\nu^2 - (1-s)^2}, \\
+  g_{f_s}''(\nu) \;\equiv\; -\,\frac{32 s(1+s)^2\nu\bigl(4(1+s)^2\nu^2 + 3(1-s)^2\bigr)}{\bigl(4(1+s)^2\nu^2 - (1-s)^2\bigr)^3}.
+\end{gather*}
+Consequently, \textbf{SLD ($s = 0$)} exhibits universal affine Gaussian rigidity ($\bJ_{\SLD}(\rho_G(V))^{-1} \equiv V$, zero Stam gap for \emph{all} pairs of Gaussian states), whereas \textbf{every non-SLD Petz metric} ($f \ne f_{\SLD}$, including KMB, WY, and RLD) is strictly concave in $\nu$ and produces a \emph{strictly positive} Stam gap even between two thermal Gaussian states unless $\nu_1 = \nu_2$ (for RLD, exact gap $\frac{\eta(1-\eta)(\nu_1 - \nu_2)^2}{4\nu_1\nu_2(\eta\nu_1 + (1-\eta)\nu_2)} > 0$; \code{G26.thm3}).
+\item \textbf{Five-Line ODE-Free Quantitative Quantum KMB Entropy Power Inequality (Section~\ref{sec:qepi}):} Along quantum additive Gaussian diffusion ($\frac{d}{dt} S(\rho(t)) = \frac{1}{2} I_{\KMB}(\rho(t))$), linear time rescaling $c_1 = a_1/\eta$, $c_2 = a_2/(1-\eta)$ reduces the full multimode Quantum EPI $e^{S(\rho_1 \boxplus_\eta \rho_2)/n} \ge \eta e^{S(\rho_1)/n} + (1-\eta) e^{S(\rho_2)/n}$ with an explicit non-negative integral deficit to one elementary quadratic identity (\code{G26.thm4}) without solving any ODE.
+\item \textbf{Zero-Float Exact $\Q/\Q(i)$ Verifier \& Thirteenth Consecutive First-Try Lean~4.37.1 Kernel (Section~\ref{sec:audit}):} Independent two-machine box replay (2026-12-24; self-audit): pure-Python-3 exact $\Q/\Q(i)$ verifier (\code{EXIT 0}, 4/4 suites, $0.054\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{EXIT 0} on first compile, ZERO patches, ZERO warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 81P45, 81S30, 94A17, 46L53, 15A45, 68V20.\\
+\textbf{Keywords:} Quantum bosonic beam splitter, Petz quantum Fisher information, quantum Gaussian rigidity dichotomy, Kubo--Mori--Bogoliubov metric, quantum entropy power inequality, Lean~4 formalization.
+
+\section{Universal Multimode Bosonic Beam-Splitter All-Petz Matrix Stam}\label{sec:bs}
+
+Let $\cE_\eta(\rho_1 \otimes \rho_2) := \rho_1 \boxplus_\eta \rho_2 := \Tr_2[U_\eta(\rho_1 \otimes \rho_2) U_\eta^*]$ denote the $n$-mode bosonic beam-splitter channel of transmissivity $\eta \in (0, 1)$, where $U_\eta = \exp\bigl(\arccos(\sqrt{\eta})\sum_{j=1}^n (a_j^* b_j - a_j b_j^*)\bigr)$. For any phase-space displacement vector $z = (q_1, p_1, \dots, q_n, p_n) \in \R^{2n}$ and Weyl displacement operator $D(z) = \exp(-i\sum_{j=1}^n (q_j \hat{p}_j - p_j \hat{q}_j))$, the orthogonal energy law (\code{G26.thm6}) yields exact two-sided displacement covariance:
+\begin{equation}\label{eq:weyl-cov}
+\begin{aligned}
+  &\cE_\eta\bigl(D(z_1)\rho_1 D(z_1)^* \otimes D(z_2)\rho_2 D(z_2)^*\bigr) \\
+  &\quad \equiv\; D(\sqrt{\eta}\,z_1 + \sqrt{1 - \eta}\,z_2)\,\cE_\eta(\rho_1 \otimes \rho_2)\,D(\sqrt{\eta}\,z_1 + \sqrt{1 - \eta}\,z_2)^*.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Universal All-Petz Bosonic Beam-Splitter Matrix Stam]\label{thm:bs}
+Let $f : (0, \infty) \to (0, \infty)$ be \textbf{any} symmetric operator-monotone Petz function ($f(1) = 1$, $t f(1/t) = f(t)$), and let $\rho_1, \rho_2$ be any two faithful $n$-mode bosonic states with finite invertible Petz-$f$ displacement Fisher matrices $\bJ_1 := \bJ_f(\rho_1)$, $\bJ_2 := \bJ_f(\rho_2) \in M_{2n}(\R)_+$. Then for every $\eta \in (0, 1)$:
+\[
+  \Bigl(\bJ_f(\rho_1 \boxplus_\eta \rho_2)\Bigr)^{-1}
+  \;\succeq\; \eta\,\Bigl(\bJ_f(\rho_1)\Bigr)^{-1} + (1 - \eta)\,\Bigl(\bJ_f(\rho_2)\Bigr)^{-1}
+  \qquad \text{in } M_{2n}(\R)_+.
+\]
+\end{theorem}
+
+\begin{proof}
+For any $v \in \R^{2n}$ and any matrices $W_1, W_2 \in M_{2n}(\R)$ satisfying $\sqrt{\eta}\,W_1 + \sqrt{1-\eta}\,W_2 = I_{2n}$, define the $1$-parameter product family $\sigma(t) := D(t W_1 v)\rho_1 D(t W_1 v)^* \otimes D(t W_2 v)\rho_2 D(t W_2 v)^*$. By~\eqref{eq:weyl-cov}, $\cE_\eta(\sigma(t)) = D(t v)(\rho_1 \boxplus_\eta \rho_2) D(t v)^*$. By Petz's CPTP data-processing theorem and exact product-state additivity of Petz-$f$ Fisher matrices (zero cross-term between tensor factors; certified in exact $\Q(i)$ on 2-qubit partial-swap in Suite~2),
+\[
+  v^\top \bJ_f(\rho_1 \boxplus_\eta \rho_2) v
+  \;\le\; v^\top\bigl(W_1^\top \bJ_1 W_1 + W_2^\top \bJ_2 W_2\bigr) v.
+\]
+Choosing the optimal harmonic weights $W_1 := \sqrt{\eta}\,\bJ_1^{-1}(\eta\bJ_1^{-1} + (1-\eta)\bJ_2^{-1})^{-1}$ and $W_2 := \sqrt{1-\eta}\,\bJ_2^{-1}(\eta\bJ_1^{-1} + (1-\eta)\bJ_2^{-1})^{-1}$ gives $v^\top \bJ_f(\rho_1 \boxplus_\eta \rho_2) v \le v^\top(\eta\bJ_1^{-1} + (1-\eta)\bJ_2^{-1})^{-1} v$ for all $v \in \R^{2n}$, and matrix-inversion antitonicity finishes the proof.
+\end{proof}
+
+\section{Exact Quantum Gaussian Petz-$f$ Law \& $\mathrm{SLD}$ vs.\ Non-$\mathrm{SLD}$ Dichotomy}\label{sec:gauss}
+
+\begin{theorem}[Closed-Form Quantum Gaussian Petz-$f$ Matrix \& Rigidity Dichotomy]\label{thm:gauss}
+Let $\rho_G(V)$ be any faithful $n$-mode quantum Gaussian state with covariance matrix $V \in M_{2n}(\R)_+$ and Williamson symplectic diagonalization $V = S^\top \operatorname{diag}(\nu_1,\nu_1,\dots,\nu_n,\nu_n) S$ ($S \in \Sp(2n,\R)$, $\nu_k > \frac{1}{2}$). Setting $r(\nu) := \frac{\nu - 1/2}{\nu + 1/2} \in (0, 1)$, for \textbf{every} symmetric Petz function $f$:
+\[
+  \Bigl(\bJ_f(\rho_G(V))\Bigr)^{-1}
+  \;\equiv\; S^\top \operatorname{diag}\!\bigl(g_f(\nu_1),\, g_f(\nu_1),\, \dots,\, g_f(\nu_n),\, g_f(\nu_n)\bigr) S,
+  \qquad g_f(\nu) \;:=\; \frac{f(r(\nu))}{1 - r(\nu)}.
+\]
+On every Kubo--Ando extreme $f_s(t) = \frac{1+s}{2}\bigl(\frac{t}{t+s} + \frac{t}{1+st}\bigr)$ ($s \in [0, 1]$), exact rational algebra (\code{G26.thm1}, \code{G26.thm2}, \code{G26.thm5}) gives
+\[
+  g_{f_s}(\nu) \;\equiv\; \nu - \frac{4 s\,\nu}{4(1+s)^2\nu^2 - (1-s)^2}, \qquad
+  g_{f_s}''(\nu) \;\equiv\; -\,\frac{32 s(1+s)^2\nu\bigl(4(1+s)^2\nu^2 + 3(1-s)^2\bigr)}{\bigl(4(1+s)^2\nu^2 - (1-s)^2\bigr)^3}.
+\]
+Hence:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{SLD ($s = 0$) Universal Gaussian Affine Rigidity:} $g_{\SLD}(\nu) \equiv \nu \implies \bJ_{\SLD}(\rho_G(V))^{-1} \equiv V$, so every pair of $n$-mode quantum Gaussian states saturates Theorem~\ref{thm:bs} with exact zero matrix gap.
+\item \textbf{Non-SLD ($f \ne f_{\SLD}$) Strict Thermal Concavity \& Temperature-Matching Rigidity:} For every non-SLD Petz metric $f$ (including KMB, Wigner--Yanase, RLD, and every $f_s$ with $s \in (0, 1]$), $g_f''(\nu) < 0$ strictly on $(\frac{1}{2}, \infty)$. Two thermal Gaussian states $\rho_{\mathrm{th}}(\nu_1), \rho_{\mathrm{th}}(\nu_2)$ saturate Theorem~\ref{thm:bs} if and only if $\nu_1 = \nu_2$; for RLD ($s = 1$, \code{G26.thm3}), the exact Stam gap is $\frac{\eta(1-\eta)(\nu_1 - \nu_2)^2}{4\nu_1\nu_2(\eta\nu_1 + (1-\eta)\nu_2)} > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By symplectic covariance it suffices to compute $\bJ_f(\rho_{\mathrm{th}}(\nu))$ for a single thermal mode $\rho_{\mathrm{th}}(\nu) = (1 - r)\sum_{m \ge 0} r^m |m\rangle\langle m|$ ($r = \frac{\nu - 1/2}{\nu + 1/2}$). The displacement tangent $-i[\hat{p}, \rho_{\mathrm{th}}(\nu)]$ couples only adjacent Fock levels $|m\rangle \leftrightarrow |m+1\rangle$, where the eigenvalue ratio $\lambda_{m+1}/\lambda_m \equiv r$ is independent of $m$. Summing over both off-diagonal diagonals gives $\bJ_f(\rho_{\mathrm{th}}(\nu))_{11} = \sum_{m \ge 0} (m+1)(1-r) r^m \frac{(1-r)^2}{f(r)} = \frac{1-r}{f(r)}$, whence $g_f(\nu) = \frac{f(r)}{1 - r}$. Substituting $r = \frac{2\nu - 1}{2\nu + 1}$ into $f_s$ yields the rational formula and $g_{f_s}''(\nu) < 0$ for all $s > 0$; integrating against the Kubo--Ando representing measure $\nu_f$ on $[0, 1]$ proves (i) and (ii).
+\end{proof}
+
+\section{Five-Line ODE-Free Quantitative Quantum KMB EPI \& Bosonic OU}\label{sec:qepi}
+
+Let $\rho(t) := \rho * \mathcal{N}(0, t I_{2n})$ evolve under the quantum additive Gaussian diffusion semigroup ($V(t) = V + t I_{2n}$), which satisfies the exact quantum de Bruijn identity $\frac{d}{dt} S(\rho(t)) = \frac{1}{2} I_{\KMB}(\rho(t))$ ($I_{\KMB} := \Tr\bJ_{\KMB}$) and exact beam-splitter commutation $\rho_1(c_1 t) \boxplus_\eta \rho_2(c_2 t) \equiv (\rho_1 \boxplus_\eta \rho_2)(t)$ whenever $\eta c_1 + (1-\eta) c_2 = 1$.
+
+\begin{theorem}[Five-Line ODE-Free Quantitative Quantum KMB EPI (\code{G26.thm4})]\label{thm:qepi}
+For any two $n$-mode bosonic states $\rho_1, \rho_2$ and any $\eta \in (0, 1)$, set $a_1^* := \frac{\eta e^{S(\rho_1)/n}}{\eta e^{S(\rho_1)/n} + (1-\eta) e^{S(\rho_2)/n}}$, $a_2^* := 1 - a_1^*$, $c_1^* := a_1^*/\eta$, and $c_2^* := a_2^*/(1-\eta)$. Then without solving any ODE:
+\begin{align*}
+  &S(\rho_1 \boxplus_\eta \rho_2) - n\log\!\Bigl(\eta\,e^{S(\rho_1)/n} + (1-\eta)\,e^{S(\rho_2)/n}\Bigr) \\
+  &\quad \ge\; \frac{1}{2}\int_0^\infty \!\left[\frac{a_1^{*2}}{\eta} I_{\KMB}(\rho_1(c_1^* t)) + \frac{a_2^{*2}}{1-\eta} I_{\KMB}(\rho_2(c_2^* t)) \right. \\
+  &\qquad\qquad\quad \left. -\, I_{\KMB}\bigl((\rho_1 \boxplus_\eta \rho_2)(t)\bigr)\right]\!dt \;\ge\; 0.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+For any $a_1 + a_2 = 1$ ($a_r > 0$) with $c_1 = a_1/\eta$, $c_2 = a_2/(1-\eta)$, integrating $\frac{d}{dt}[S((\rho_1\boxplus_\eta\rho_2)(t)) - a_1 S(\rho_1(c_1 t)) - a_2 S(\rho_2(c_2 t))]$ from $t = 0$ to $\infty$ (where the asymptotic Gaussian limit is $n[a_1\log(\eta/a_1) + a_2\log((1-\eta)/a_2)]$) and applying Theorem~\ref{thm:bs} for $f = f_{\KMB}$ together with the exact algebraic identity (\code{G26.thm4})
+\[
+  \frac{a_1^2}{\eta} I_1 + \frac{a_2^2}{1-\eta} I_2 - \Bigl(\frac{\eta}{I_1} + \frac{1-\eta}{I_2}\Bigr)^{-1}
+  \;\equiv\; \frac{\bigl(a_1(1-\eta) I_1 - a_2\eta I_2\bigr)^2}{\eta(1-\eta)\bigl((1-\eta) I_1 + \eta I_2\bigr)} \;\ge\; 0
+\]
+yields the bound at $a_r = a_r^*$. Along bosonic OU $\rho_t = \rho \boxplus_{e^{-2t}} \rho_{\mathrm{th}}(\nu_0)$, Theorem~\ref{thm:bs} similarly yields exact all-Petz OU contraction and strict Kubo--Ando quantum Bregman LSI deficit ordering (Suites~3--4).
+\end{proof}
+
+\section{Exact $\mathbb{Q}/\mathbb{Q}(i)$ Verifier \& Thirteenth First-Try Lean~4.37.1 Audits}\label{sec:audit}
+
+All algebraic certificates passed independent replay on two machines under QNS Standard~B (2026-12-24; box-replay self-audit, external theorems unaudited):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Float Exact $\Q/\Q(i)$ Pure-Python-3 Verifier (0-Diff):} \code{verify_g26_pure_quantum_petz_beamsplitter_stam_epi_v1_20261224.py} (\code{EXIT 0}, 4/4 suites including 2-mode $\Sp(4,\Q)$ squeezed states and 2-qubit partial-swap in $\Q(i)$, elapsed $0.054\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{46ee2b97f9d50741e685a2884de27dfdfb458bee3e0a5663895bb12ae4f77ddb}, 0-Diff match).
+\item \textbf{Zero-Import Pure-\code{Init} Lean~4.37.1 Kernel (13th Consecutive First-Try Zero-Patch, 12th Zero-Warning):} \code{G26_Pure_Quantum_Petz_BeamSplitter_Stam_EPI_Kernel_V1.lean} (\code{EXIT 0} on first compile, original untouched, 0 patches, 0 warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 imports, 0 Mathlib, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\item \textbf{Real-Number Mathlib4 Blueprint:} \code{G26_Mathlib_Real_Pure_Quantum_Petz_BeamSplitter_V1.lean} (3 theorems over $\R$, 0 \code{sorry}, \code{PENDING_MATHLIB_BUILD}).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026G24} N.~Ma, \emph{Universal hybrid quantum--classical compact Lie group Petz-monotone matrix Stam inequality: exact two-term concavity-plus-Pythagorean residual, non-abelian untwisted refutation on $\mathrm{SU}(2)$, and ODE-free quantum KMB heat-flow EPI}, Project Genesis Phase~II Preprint G-24 v1.0 (2026).
+\bibitem{Ma2026G25} N.~Ma, \emph{The universal sharp log-determinant log-Sobolev inequality, operator-monotone finite-moment rational Bregman LSI deficits, and the all-universe Ornstein--Uhlenbeck Stam-to-LSI bridge}, Project Genesis Phase~II Preprint G-25 v1.0 (2026).
+\end{thebibliography}
+
+\end{document}

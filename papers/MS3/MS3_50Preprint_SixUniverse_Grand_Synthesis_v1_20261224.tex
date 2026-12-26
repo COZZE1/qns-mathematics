@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bPsi}{\mathbf{\Psi}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Haar}{\mathrm{Haar}}
+\newcommand{\SLD}{\mathrm{SLD}}
+\newcommand{\KMB}{\mathrm{KMB}}
+\newcommand{\RLD}{\mathrm{RLD}}
+\newcommand{\LSI}{\mathrm{LSI}}
+\newcommand{\Breg}{\mathrm{Breg}}
+\newcommand{\vMF}{\mathrm{vMF}}
+\newcommand{\Pois}{\mathrm{Pois}}
+
+\title{\textbf{Grand Synthesis Monograph M-S3:\\
+The Complete 50-Preprint Six-Universe Information-Geometric Architecture,\\
+Phase II Closure (\texttt{G-22}--\texttt{G-27}), Exact Rigidity \& Refutation Atlas,\\
+and Triple-Track 423-Theorem Machine Audit Registry}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 24, 2026 \quad (QNS Grand Synthesis Monograph M-S3 v1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This grand synthesis monograph closes Phase~II of Project Genesis (\textbf{G-22}--\textbf{G-27}) and integrates the complete \textbf{50-preprint, six-universe} QNS/Project Genesis mathematical corpus (50 non-overlapping standalone preprints plus 3 synthesis monographs \textbf{M-S1~v2.0}, \textbf{M-S2~v1.0}, and \textbf{M-S3~v1.0}). Extending the dual mother engine established in \textbf{M-S2}~\cite{Ma2026MS2} (Analytic Hankel Congruence and Hilbert $C^*$-Module Non-Crossing Projection), Phase~II closes the remaining four structural frontiers:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Non-Abelian Compact Lie Groups (\textbf{G-22}):} Universal Peter--Weyl adjoint-twisted matrix Stam $\bJ_R^{(\Lambda)}(\mu_1 * \mu_2)^{-1} \succeq \Phi_{\mu_2}^{\Ad}(\bJ_R^{(\Lambda)}(\mu_1))^{-1} + \bJ_R^{(\Lambda)}(\mu_2)^{-1}$, unconditional Casimir trace Stam, exact $\mathrm{SO}(3)$ untwisted matrix refutation ($v = (-3, -1, -3)^\top$), and closed-form $\mathrm{SU}(2)$ heat-flow KL bounds ($98.32\%$--$99.93\%$ on $\vMF$).
+\item \textbf{Non-Normal Free Multiplicative Rescue (\textbf{G-23}):} Universal all-order, all-algebra $\cB$-free non-normal multiplicative Stam on $X_1 X_2$ via one-line commutator defect $\tau(|X_1 X_2|^2) - \tau((X_1 X_2)^2) = \frac{1}{2}\tau(|[X_1, X_2]|^2) \ge 0$, completely rescuing the self-adjoint $\R_+$ Marchenko--Pastur obstruction of \textbf{G-18} ($\mathrm{MP}_1 \boxtimes \mathrm{MP}_1$ flips from $-\frac{1}{3}$ to $+1, +\frac{8}{9}, >0$).
+\item \textbf{Hybrid Quantum--Classical \& Pure-Quantum All-Petz Channels (\textbf{G-24}, \textbf{G-26}):} Universal hybrid compact Lie group Petz-monotone matrix Stam (splitting the residual into Kubo--Ando concavity defect plus Hilbert Pythagorean residual, with $\mathrm{SU}(2)$ untwisted refutation $e_1$ across $s \in \{0, \frac{1}{3}, \frac{1}{2}, 1\}$), multimode pure-quantum bosonic beam-splitter all-Petz matrix Stam, the exact $\SLD$ (zero gap) vs.\ non-$\SLD$ ($g_{f_s}''(\nu) < 0$, temperature-matching) quantum Gaussian rigidity dichotomy, and a five-line ODE-free quantitative Quantum KMB EPI.
+\item \textbf{Sharp Log-Det LSI, Rational Bregman Deficits \& Discrete/Boolean Spaces (\textbf{G-25}, \textbf{G-27}):} Strict Loewner operator-monotonicity of both $\mathcal{B}_{\mathrm{ld}}(A)$ and its purely rational lower bound $\mathcal{R}_{\Breg}(A) = \frac{1}{4}\Tr(A + A^{-1} - 2 I_n)$ on $\{A \succeq I_n\}$, all-order finite-moment LSI deficit lower bounds, exact coupled-band $\cB$-free semicircular OU contraction with true $\bPsi_{\cB}(S_0) \equiv \bPsi_{\cB}^{(2)}(X)$, $\mathrm{SU}(2)$ $\vMF$ exact spin-$1/2$ rigidity, and universal discrete-lattice $\Z^n$ Poisson--Charlier + Boolean hypercube $\F_2^n$ Walsh--Fourier matrix Stam.
+\end{enumerate}
+\textbf{Triple-Track Machine Audit Totals (box-replay self-audit; external theorems unaudited):} \textbf{55 zero-import pure-\code{Init} Lean~4.37.1 kernels / 423 public theorems} (15 consecutive first-try zero-patch kernels \textbf{G-15}--\textbf{M-S3}, 14 consecutive zero-warning kernels \textbf{G-16}--\textbf{M-S3}, 0~\code{sorryAx}, 0~\code{Lean.ofReduceBool}), \textbf{56 zero-float Pure-Python-3 verifiers} (100\% 0-Diff), and the \textbf{Mathlib4 Real-Number Suite} (24/24 zero-warning box-verified in \code{v20}; 26 modules / 80 theorems over $\R$, 0~\code{sorry} in \code{v21} with \code{G26_Real}/\code{G27_Real} pending separate Mathlib build).
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 60E15, 46L54, 81P45, 94A17, 22E30, 39B62, 68V20.\\
+\textbf{Keywords:} Six-universe Stam unification, compact Lie groups, non-normal free multiplicative convolution, Petz quantum Fisher information, log-determinant LSI Bregman deficit, discrete Poisson--Charlier and Boolean Walsh--Fourier Stam, Lean~4 formalization.
+
+\section{The Complete Six-Universe Architecture (50 Standalone Preprints)}\label{sec:six}
+
+All 50 non-overlapping standalone preprints---Series~I (19), Series~II (3), Series~III (\textbf{M-D1}--\textbf{M-D3}: 3), Project Genesis Phase~I (\textbf{G-1}, \textbf{G-3}, \textbf{G-4}, \textbf{G-6}--\textbf{G-21}: 19), and Project Genesis Phase~II (\textbf{G-22}--\textbf{G-27}: 6)---plus 3 synthesis monographs (\textbf{M-S1~v2.0}, \textbf{M-S2~v1.0}, \textbf{M-S3~v1.0}) lock into a single six-universe information-geometric edifice summarized in Table~\ref{tab:universes}.
+
+\begin{table}[htbp]
+\centering
+\caption{The Complete Six-Universe Information-Geometric Architecture (50 Standalone Preprints).}
+\label{tab:universes}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{2.7cm}p{2.7cm}p{4.7cm}p{4.9cm}@{}}
+\toprule
+\textbf{Universe} & \textbf{Key Modules} & \textbf{Mother Stam / EPI / LSI Engine} & \textbf{Exact Boundary / Rigidity Witness} \\
+\midrule
+\textbf{1. Classical $\R^n$ \& Finite-Free} & \code{M-D1}, \code{M-D2}, \code{G-5}--\code{G-17}, \code{G-20}, \code{G-25} & Analytic Hankel congruence, Mardia--Woodbury, Matrix Log-Det LSI \& operator-monotone $\mathcal{R}_{\Breg}$ & \code{G-12} $K=4$ Costa refutation; \code{G-14} $d=8$ hyperbolicity; \code{G-15} monotone $K=4$ refutation \\
+\textbf{2. Free ($\boxplus, \boxtimes, \cB$-Free)} & \code{G-9}, \code{G-10}, \code{G-13}, \code{G-18}, \code{G-19}, \code{G-21}, \textbf{\code{G-23}}, \textbf{\code{G-25}} & Non-crossing bimodule projection; non-normal $X_1 X_2$ commutator rescue; $\cB$-free semicircular OU & \code{G-18} $\R_+$ refutation ($-\frac{1}{3}$) $\to$ \textbf{\code{G-23}} full rescue ($+1, +\frac{8}{9}$); \code{G-19} right $\cB$-mod $K=4$; \textbf{\code{G-25}} coupled band $\bPsi_{\cB}(S_0)^{-1} \prec \eta(1)$ \\
+\textbf{3. Compact Lie Groups ($G, \mathrm{SU}(2), \mathrm{SO}(3)$)} & \textbf{\code{G-22}}, \textbf{\code{G-25}} & Peter--Weyl adjoint-twisted matrix Stam, Casimir trace Stam, $\mathrm{SU}(2)$ heat-flow KL \& sharp LSI ($\frac{2}{3}$) & \textbf{\code{G-22}} $\mathrm{SO}(3)$ untwisted refutation ($v=(-3,-1,-3)^\top$); \textbf{\code{G-25}} $\mathrm{SU}(2)$ $\vMF(\kappa)$ exact spin-$1/2$ rigidity \\
+\textbf{4. Hybrid Quantum--Classical} & \code{M-D3}, \code{G-1}, \textbf{\code{G-24}} & Kubo--Ando concavity + Pythagorean two-term Petz-$f$ matrix Stam \& KMB Lindblad EPI & \code{M-D3} $N=3$ Pythagorean-comma boundary; \textbf{\code{G-24}} $\mathrm{SU}(2)$ untwisted refutation ($e_1$) for all $f_s$ \\
+\textbf{5. Pure-Quantum Bosonic Channels} & \textbf{\code{G-26}} & Multimode Weyl-covariant all-Petz beam-splitter matrix Stam \& 5-line ODE-free Quantum KMB EPI & \textbf{\code{G-26}} Exact $\SLD$ (zero gap) vs.\ non-$\SLD$ ($g_{f_s}''<0$, $\nu_1=\nu_2$) quantum Gaussian dichotomy \\
+\textbf{6. Discrete Lattices $\Z^n$ \& Boolean $\F_2^n$} & \textbf{\code{G-27}} & Poisson--Charlier forward-difference projection \& Walsh--Fourier XOR character projection & \textbf{\code{G-27}} All-order $\Pois(\lambda)$ rigidity; mesh-invariant $4 v_1 v_2$; sym 3-pt excess ($\frac{14}{3} > 2$); 1-bit super-Stam \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Phase II Core Theorems (\texttt{G-22}--\texttt{G-27}) \& Unified Anchor Identities}\label{sec:phase2}
+
+Each of the six Phase~II preprints contributes one structural anchor formally locked inside \code{MS3_50Preprint_SixUniverse_Synthesis_Kernel_V1.lean} (\code{MS3.thm1}--\code{MS3.thm6}) and re-verified in exact $\Q$ arithmetic in Suite~1 of \code{verify_ms3}:
+
+\begin{theorem}[Phase II Six-Pillar Closure (\code{MS3.thm1}--\code{MS3.thm6})]\label{thm:phase2}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Non-Abelian Compact Lie Group Peter--Weyl Matrix Stam (\textbf{G-22}~\cite{Ma2026G22}, \code{MS3.thm1}):} On any compact connected Lie group $G$ and finite representation set $\Lambda \subset \widehat{G}\setminus\{\mathbf{1}\}$, $\bJ_R^{(\Lambda)}(\mu_1 * \mu_2)^{-1} \succeq \Phi_{\mu_2}^{\Ad}(\bJ_R^{(\Lambda)}(\mu_1))^{-1} + \bJ_R^{(\Lambda)}(\mu_2)^{-1}$ and $I_G^{(\Lambda)}(\mu_1 * \mu_2)^{-1} \ge I_G^{(\Lambda)}(\mu_1)^{-1} + I_G^{(\Lambda)}(\mu_2)^{-1}$. Untwisted matrix Stam is strictly refuted on $\mathrm{SO}(3)$ by $v = (-3, -1, -3)^\top$.
+\item \textbf{Non-Normal Free Multiplicative Rescue (\textbf{G-23}~\cite{Ma2026G23}, \code{MS3.thm2}):} For any $\cB$-free invertible $X_1, X_2$ (no self-adjointness or unitarity required), non-crossing projection on the non-normal product $X_1 X_2$ restores universal all-order $\cB$-Loewner multiplicative Stam; its excess over the symmetrized product $X_1^{1/2} X_2 X_1^{1/2}$ is governed by the commutator defect $\tau(|X_1 X_2|^2) - \tau((X_1 X_2)^2) = \frac{1}{2}\tau(|[X_1, X_2]|^2) \ge 0$, rescuing $\mathrm{MP}_1 \boxtimes \mathrm{MP}_1$ at every order $L \ge 1$.
+\item \textbf{Hybrid Quantum--Classical All-Petz Matrix Stam (\textbf{G-24}~\cite{Ma2026G24}, \code{MS3.thm3}):} For every symmetric Petz metric $f$, every compact $G$, every faithful $\rho$, and every $\mu \in \mathcal{P}(G)$, $\bJ_f(\rho * \mu)^{-1} \succeq \Phi_\mu^{\Ad}(\bJ_f(\rho))^{-1} + \bJ_R^{(\Lambda_\pi)}(\mu)^{-1}$, splitting the residual into the Kubo--Ando concavity defect ($\equiv 0$ iff $f = f_{\SLD}$) plus a Hilbert Pythagorean residual; untwisted hybrid matrix Stam fails on $\mathrm{SU}(2)$ for all $s \in \{0, \frac{1}{3}, \frac{1}{2}, 1\}$ at $e_1$.
+\item \textbf{Sharp Log-Det LSI \& Operator-Monotone Rational Bregman Deficits (\textbf{G-25}~\cite{Ma2026G25}, \code{MS3.thm4}):} On $\{A \succeq I_n\}$, both $\mathcal{B}_{\mathrm{ld}}(A) = \frac{1}{2}(\Tr(A) - n - \log\det A)$ and $\mathcal{R}_{\Breg}(A) = \frac{1}{4}\Tr(A + A^{-1} - 2 I_n)$ are strictly Loewner operator-monotone, yielding unconditional all-order finite-moment LSI deficit lower bounds $\delta_{\LSI}(X) \ge \mathcal{R}_{\Breg}(A^{(K)}) = \frac{1}{4}\Tr((\Delta^{(K)})^2(I_n - \Delta^{(K)})^{-1})$ in $\R^n$, true-$\bPsi_{\cB}(S_0)$ $\cB$-free semicircular OU contraction, and exact $\mathrm{SU}(2)$ $\vMF(\kappa)$ spin-$1/2$ Fisher rigidity.
+\item \textbf{Pure-Quantum Bosonic Beam-Splitter All-Petz Matrix Stam \& 5-Line KMB EPI (\textbf{G-26}~\cite{Ma2026G26}, \code{MS3.thm5}):} For every symmetric Petz $f$ and every $n$-mode $\rho_1, \rho_2$, $\bJ_f(\rho_1 \boxplus_\eta \rho_2)^{-1} \succeq \eta\bJ_f(\rho_1)^{-1} + (1-\eta)\bJ_f(\rho_2)^{-1}$. On quantum Gaussian states, $g_{f_s}(\nu) = \nu - \frac{4 s \nu}{4(1+s)^2\nu^2 - (1-s)^2}$ produces exact affine rigidity for $\SLD$ ($s = 0$) versus strict concavity ($g_{f_s}''(\nu) < 0$, temperature-matching rigidity) for every non-$\SLD$ metric, plus a five-line ODE-free quantitative Quantum KMB EPI.
+\item \textbf{Discrete Lattice $\Z^n$ \& Boolean Hypercube $\F_2^n$ Matrix Stam (\textbf{G-27}~\cite{Ma2026G27}, \code{MS3.thm6}):} Double-sided forward-difference projection proves all-order $\Z^n$ Poisson--Charlier matrix Stam with exact Poisson rigidity, mesh-invariant superadditivity $4 v_1 v_2$, and strictly positive symmetric $K = 3$ discrete excess ($\frac{14}{3} > 2$); Walsh character factorization proves $\F_2^n$ XOR-convolution matrix Stam on arbitrary Walsh subsets $S$ with exact 1-bit super-Stam $\frac{(1-m_1^2)(1-m_2^2)}{4 m_1^2 m_2^2} > 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Phase II Locked SHA-256 Registry \& Triple-Track 423-Theorem Audit}\label{sec:audit}
+
+Table~\ref{tab:registry} locks all 7 independent box-replay canonical SHA-256 hashes verified across two machines (Python~3.12.3 + Lean~4.37.1, 2026-12-24; box-replay self-audit, external theorems unaudited, no Zenodo auto-upload).
+
+\begin{table}[htbp]
+\centering
+\caption{Locked Box-Replay Registry for Phase~II (\texttt{G-22}--\texttt{G-27}) and Grand Synthesis (\texttt{M-S3 v1.0}).}
+\label{tab:registry}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Module} & \textbf{Py Time} & \textbf{Canonical SHA-256 (0-Diff)} & \textbf{Lean 4.37.1} & \textbf{Streak} & \textbf{Mathlib4 $\R$} \\
+\midrule
+\code{M-S2} (anchor) & $0.001\,\mathrm{s}$ & \code{95d84eacf01c...da93c5394} & 8/8, 0-warn & 8th 1st-try & \code{v18} 20/20 \\
+\code{G-22 V1} & $4.842\,\mathrm{s}$ & \code{f737a59f74a3...76f1e7ab2d} & 8/8, 0-warn & 9th 1st-try & \code{v20} 0-warn PASS \\
+\code{G-23 V1} & $0.377\,\mathrm{s}$ & \code{04d57a4dd83e...a6ceea6fc03} & 8/8, 0-warn & 10th 1st-try & \code{v20} 0-warn PASS \\
+\code{G-24 V1} & $0.270\,\mathrm{s}$ & \code{8c4e34824c64...80145b9e14} & 8/8, 0-warn & 11th 1st-try & \code{v20} 0-warn PASS \\
+\code{G-25 V1} & $0.119\,\mathrm{s}$ & \code{012203a2fab9...29cf180dd} & 8/8, 0-warn & 12th 1st-try & \code{v20} 0-warn PASS \\
+\code{G-26 V1} & $0.054\,\mathrm{s}$ & \code{46ee2b97f9d5...ae4f77ddb} & 8/8, 0-warn & 13th 1st-try & \code{v21} pending build \\
+\code{G-27 V1} & $0.048\,\mathrm{s}$ & \code{dccece6e04a4...455f3cd4e} & 8/8, 0-warn & 14th 1st-try & \code{v21} pending build \\
+\textbf{\code{M-S3 V1}} & $0.0005\,\mathrm{s}$ & \code{d0dd44409fc2...34846b76d} & 8/8, 0-warn & \textbf{15th 1st-try} & (registry monograph) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Final Certified Triple-Track Totals (\code{MS3.thm7}, \code{MS3.thm8}; draft standalone non-overlapping counting calibre):}
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Corpus Scope:} \textbf{50 non-overlapping standalone preprints} ($19 + 3 + 3 + 19 + 6 = 50$) + \textbf{3 synthesis monographs} (\textbf{M-S1~v2.0}, \textbf{M-S2~v1.0}, \textbf{M-S3~v1.0}) covering all 6 universes.
+\item \textbf{Track 1 (Zero-Import Pure-\code{Init} Lean~4.37.1):} \textbf{55 kernels / 423 public theorems} ($48 + 6 + 1 = 55$, $367 + 48 + 8 = 423$), 0 imports, 0 Mathlib, 0~\code{sorryAx}, 0~\code{Lean.ofReduceBool}, culminating in \textbf{15 consecutive first-try zero-patch kernels} (\textbf{G-15}--\textbf{M-S3}) and \textbf{14 consecutive zero-warning kernels} (\textbf{G-16}--\textbf{M-S3}).
+\item \textbf{Track 2 (Zero-Float Pure-Python-3 Exact $\Q/\Q(i)$ Verifiers):} \textbf{56 standalone scripts} ($49 + 6 + 1 = 56$), 100\% cross-machine SHA-256 0-Diff.
+\item \textbf{Track 3 (Mathlib4 Real-Number $\R$ Formalization Suite, Lean~4.14.0 / Mathlib~v4.14.0):} \textbf{24/24 modules box-verified untouched with 0 warnings and 0~\code{sorry}} in \code{v20} (74 theorems/lemmas over $\R$ via \code{lake env lean}); expanded to \textbf{26 modules / 80 theorems/lemmas} in \code{QNS_Mathlib_Real_Suite_v21_20261224.zip} (\code{G26_Real} and \code{G27_Real} pending separate Mathlib build).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026MS2} N.~Ma, \emph{Grand synthesis monograph M-S2: Unified five-pillar mother identities, six exact boundary refutations, zero-overlap 22-release corpus registry, and dual-track formalization audit}, QNS Grand Synthesis Monograph M-S2 v1.0 (2026), \href{https://doi.org/10.5281/zenodo.25580953}{doi:10.5281/zenodo.25580953}.
+\bibitem{Ma2026G22} N.~Ma, \emph{Non-abelian compact Lie group Peter--Weyl matrix-valued Stam inequality: exact adjoint-twisted Pythagorean residual, unconditional Casimir trace Stam, non-abelian untwisted matrix refutation on $\mathrm{SO}(3)$, and exact closed-form $\mathrm{SU}(2)$ bi-invariant heat-flow KL divergence bounds}, Project Genesis Phase~II Preprint G-22 v1.0 (2026).
+\bibitem{Ma2026G23} N.~Ma, \emph{The universal non-normal free multiplicative Stam theorem: exact $\mathbb{R}_+$ rescue of Marchenko--Pastur via non-crossing projection on $X_1 X_2$, the exact one-line commutator defect identity, and all-order all-algebra $\mathcal{B}$-free non-unitary multiplicative bimodule closure}, Project Genesis Phase~II Preprint G-23 v1.0 (2026).
+\bibitem{Ma2026G24} N.~Ma, \emph{Universal hybrid quantum--classical compact Lie group Petz-monotone matrix Stam inequality: exact two-term concavity-plus-Pythagorean residual, non-abelian untwisted refutation on $\mathrm{SU}(2)$, and ODE-free quantum KMB heat-flow EPI}, Project Genesis Phase~II Preprint G-24 v1.0 (2026).
+\bibitem{Ma2026G25} N.~Ma, \emph{The universal sharp log-determinant log-Sobolev inequality, operator-monotone finite-moment rational Bregman LSI deficits, and the all-universe Ornstein--Uhlenbeck Stam-to-LSI bridge}, Project Genesis Phase~II Preprint G-25 v1.0 (2026).
+\bibitem{Ma2026G26} N.~Ma, \emph{Universal pure-quantum bosonic beam-splitter all-Petz matrix Stam, the exact $\mathrm{SLD}$ vs.\ non-$\mathrm{SLD}$ quantum Gaussian rigidity dichotomy, and five-line ODE-free quantitative quantum KMB entropy power inequality}, Project Genesis Phase~II Preprint G-26 v1.0 (2026).
+\bibitem{Ma2026G27} N.~Ma, \emph{Universal discrete-lattice $\mathbb{Z}^n$ Poisson--Charlier matrix Stam, Boolean hypercube $\mathbb{F}_2^n$ Walsh--Fourier XOR-convolution matrix Stam, exact Poisson rigidity, and discrete rational Bregman deficits}, Project Genesis Phase~II Preprint G-27 v1.0 (2026).
+\end{thebibliography}
+
+\end{document}

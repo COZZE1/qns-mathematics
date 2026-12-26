@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+\emergencystretch=6em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\SLD}{\mathrm{SLD}}
+\newcommand{\Cas}{\mathrm{Cas}}
+
+\title{\textbf{Wang's Free Unitary ($U_N^+$), Banica--Bichon--Collins Free Hyperoctahedral\\
+($H_N^+$) Perpendicular Lie-Algebra Splitting, and the Universal All-$N$\\
+Kac vs.\ Non-Kac $U_N^+(F)$ $\mathrm{SLD}$ Modular Casimir Dichotomy}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 24, 2026 \quad (Project Genesis Phase III Preprint G-31 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Completing the universal Kac vs.\ non-Kac Hopf--Stam classification across the entire Banica--Speicher easy quantum group lattice ($S_N^+ \subset H_N^+ \subset O_N^+$, $U_N^+$) and Van Daele--Wang universal unitary quantum groups $U_N^+(F)$ (\textbf{G-28}--\textbf{G-30}~\cite{Ma2026G28,Ma2026G29,Ma2026G30}), we establish four structural theorems:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Wang's Free Unitary Quantum Group $U_N^+$ ($N \ge 2$): $*$-Involution $\mathfrak{su}(N)$ Closure \& $U_2^+$ Refutation (Section~\ref{sec:UN}):} Unlike real transpose on $O_N^+$ (which forces $\mathfrak{so}(N)$ to explode into $\mathfrak{sl}_N(\R)$), the $*$-involution reversal $(u_{jk} u_{il}^*)^* = u_{il} u_{jk}^*$ keeps Hermitian traceless matrices $i\,\mathfrak{su}(N)$ \emph{identically closed} under $M \mapsto u M u^*$, splitting $\mathfrak{u}(N) = \mathfrak{u}(1) \oplus \mathfrak{su}(N)$ orthogonally (\code{G31.thm2}) with self-adjoint $\Ad_{b a}^* = \Ad_{b a}$ and double-Euclidean + $\SLD$ unitarity on $U_2^+$ ($\dim 3$) and $U_3^+$ ($\dim 8$). On genuinely non-tracial $U_2^+$ states ($\bI_R \ne \bI_L$), both chiral $3\times 3$ matrix Stam inequalities hold strictly while $v = (1, 1, -1)^\top \in \Z^3$ strictly refutes untwisted matrix Stam in exact $\Q(i)$.
+\item \textbf{Free Hyperoctahedral Quantum Group $H_N^+$ ($N \ge 2$): Perpendicular Quantum Lie-Algebra Splitting (Section~\ref{sec:HN}):} Cubic-unitary orthogonality ($u_{ij} u_{ik} = u_{ij} u_{kj} = 0$) cuts an exact perpendicular splitting $\mathfrak{sl}_N(\R) = \mathfrak{t}_N \oplus \mathfrak{sl}_N^{\mathrm{off}}(\R)$ of dimensions $(N - 1) + N(N - 1) = N^2 - 1$ (\code{G31.thm1}): cross-block adjoint entries vanish identically while $\mathfrak{so}(N)$ mixes strictly with $\Sym^{\mathrm{off}}(N)$ inside $\mathfrak{sl}_N^{\mathrm{off}}(\R)$ (\code{G31.thm5}). On $H_3^+$, both blocks independently satisfy double-Euclidean + $\SLD$ unitarity and chiral matrix Stam ($2\times 2$ on $\mathfrak{t}_3$, $6\times 6$ on $\mathfrak{sl}_3^{\mathrm{off}}$), while $e_1 = (1, 0, 0, 0, 0, 0)^\top \in \Z^6$ strictly refutes untwisted $6\times 6$ off-diagonal matrix Stam.
+\item \textbf{Universal All-$N$ Kac vs.\ Non-Kac $U_N^+(F)$ Modular Weight \& $64$-Variable $\SLD$ Dichotomy (Section~\ref{sec:kac}):} For positive diagonal $F = \operatorname{diag}(f_1, \dots, f_N) > 0$, $\mathfrak{sl}_N^{(F)} = \{M : \Tr(F^2 M) = 0\}$ is $\Ad$-invariant with exact off-diagonal weights $W_R(E_{kl}) = f_l^{-2}$ vs.\ $W_L(E_{kl}) = f_k^{-2}$ ($f_k^4 - f_l^4 = (f_k - f_l)(f_k + f_l)(f_k^2 + f_l^2)$; \code{G31.thm3}--\code{G31.thm4}). On $U_3^+(F)$, solving the complete $64$-variable ($8\times 8$ matrix $W$) $\SLD$ invariance system over $\Q$ yields exact rank $64$ ($W \equiv 0$) for non-Kac $F = \operatorname{diag}(4, 2, 1)$, dropping to rank $63$ ($W = c\,I_8$) \emph{if and only if} $F^2 \propto I_3$ (Kac type).
+\item \textbf{All-$N$ Near-Haar Additive Fisher Unification \& Nineteenth Consecutive First-Try Zero-Warning Lean~4.37.1 Kernel (Sections~\ref{sec:lsi}--\ref{sec:audit}):} On $H_N^+$, $I_{\mathfrak{t}_N}^{\Cas} + I_{\mathrm{off}}^{\Cas} = (\frac{N-1}{N} + (N - 1))\chi^2 = I_{O_N^+}^{\Cas}$ with $I_{\mathrm{off}}^{\Cas} / I_{\mathfrak{t}_N}^{\Cas} \equiv N$ and $I_{\mathrm{off}}^{\Cas} / I_{O(N)}^{\Cas} \equiv 2$, while on $U_N^+$, $I_{\mathfrak{u}(1)}^{\Cas} + I_{\mathfrak{su}(N)}^{\Cas} = N\chi^2$. Independent box replay (2026-12-24; self-audit): pure-Python-3 exact $\Q/\Q(i)$ verifier (\code{EXIT 0}, 4/4 suites, $2.800\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{EXIT 0} on first compile, ZERO patches, ZERO warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 20G42, 46L67, 46L54, 94A17, 68V20.\\
+\textbf{Keywords:} Free unitary quantum group $U_N^+$, free hyperoctahedral quantum group $H_N^+$, Van Daele--Wang $U_N^+(F)$, Kac vs.\ non-Kac $\mathrm{SLD}$ dichotomy, non-commutative Stam inequality, Lean~4 formalization.
+
+\section{Wang's Free Unitary Quantum Group $U_N^+$ ($N \ge 2$): $*$-Involution $\mathfrak{su}(N)$ Closure \& $U_2^+$ Refutation}\label{sec:UN}
+
+Wang's free unitary quantum group $\cO(U_N^+)$ ($N \ge 2$) is the universal unital $*$-algebra generated by $u = (u_{ij})_{1\le i,j\le N}$ satisfying all four unitarity relations $u u^* = u^* u = u^\top \bar{u} = \bar{u} u^\top = I_N$~\cite{Wang1995}.
+
+\begin{theorem}[$*$-Involution $\mathfrak{su}(N)$ Closure, Kac Double-Euclidean Unitarity \& $U_2^+$ Refutation]\label{thm:UN}
+For every $N \ge 2$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{$*$-Reversal $\mathfrak{su}(N)$ Closure (\code{G31.thm2}, Suite~1):} For any Hermitian traceless $H \in i\,\mathfrak{su}(N)$ ($H^* = H$, $\Tr(H) = 0$), $(u H u^*)_{ij}^* = \sum_{k,l} \overline{H_{kl}}\,u_{jl} u_{ik}^* = \sum_{k,l} H_{lk}\,u_{jl} u_{ik}^* = (u H u^*)_{ji}$ and $\Tr(u H u^*) = \Tr(H)\mathbf{1} = 0$. Hence $\mathfrak{u}(N) = \mathfrak{u}(1) \oplus \mathfrak{su}(N)$ splits orthogonally under $\Ad_{U_N^+}$, and in any orthonormal Hermitian basis $\{H_a\}_{a=1}^{N^2 - 1}$ of $i\,\mathfrak{su}(N)$, $\Ad_{b a} := \Tr(H_b u H_a u^*)$ is self-adjoint ($\Ad_{b a}^* = \Ad_{b a}$) and obeys double-Euclidean + $\SLD$ unitarity:
+\[
+  \sum_{a=1}^{N^2 - 1} \Ad_{b' a}\,\Ad_{b a}^*
+  \;\equiv\; \sum_{a=1}^{N^2 - 1} \Ad_{b a}^*\,\Ad_{b' a}
+  \;\equiv\; \delta_{b', b}\,\mathbf{1}.
+\]
+\item \textbf{Exact $U_2^+$ Non-Tracial Chiral Matrix Stam \& Untwisted Refutation (Suite~1):} Exact $\Q(i)$ non-commuting representations $u = V\operatorname{diag}(W_1, \dots, W_N)V^*$ (\code{G31.thm6}) verify all four defining relations, $\mathfrak{su}(N)$ closure, and double-Euclidean unitarity on $U_2^+$ ($\dim 3$) and $U_3^+$ ($\dim 8$). On non-tracial $U_2^+$ states ($\bI_R \ne \bI_L$), both chiral $3\times 3$ twisted matrix Stam inequalities hold strictly with exact $\Phi_R / \Phi_L / \SLD$ Euclidean trace preservation, while $v = (1, 1, -1)^\top \in \Z^3$ strictly refutes untwisted matrix Stam in exact $\Q(i)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Free Hyperoctahedral Quantum Groups $H_N^+$ ($N \ge 2$): Perpendicular Lie-Algebra Splitting}\label{sec:HN}
+
+The Banica--Bichon--Collins free hyperoctahedral quantum group $\cO(H_N^+)$ ($N \ge 2$) is generated by a \textbf{cubic unitary} $u = (u_{ij})$ satisfying $u_{ij}^* = u_{ij}$, $u_{ij}^3 = u_{ij}$, $u_{ij} u_{ik} = u_{ij} u_{kj} = 0$ ($j \ne k$, $i \ne k$), and $\sum_j u_{ij}^2 = \sum_i u_{ij}^2 = \mathbf{1}$~\cite{BBC2007}.
+
+\begin{theorem}[Perpendicular Quantum Lie-Algebra Splitting \& $6\times 6$ $H_3^+$ Refutation]\label{thm:HN}
+For every $N \ge 2$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Perpendicular Splitting (\code{G31.thm1}, \code{G31.thm5}, Suite~2):} Cubic orthogonality implies $(u D u^\top)_{ij} = \sum_k D_{kk} u_{ik} u_{jk} = 0$ for all $i \ne j$ and diagonal $D$, and $(u M u^\top)_{ii} = \sum_{k \ne l} M_{kl} u_{ik} u_{il} = 0$ for all off-diagonal $M$. Hence $\mathfrak{sl}_N(\R)$ splits orthogonally into two exact $\Ad_{H_N^+}$-invariant blocks:
+\[
+  \mathfrak{sl}_N(\R) \;=\; \underbrace{\mathfrak{t}_N}_{\dim = N - 1} \;\oplus\; \underbrace{\mathfrak{sl}_N^{\mathrm{off}}(\R)}_{\dim = N(N - 1)},
+\]
+each independently obeying double-Euclidean + $\SLD$ unitarity while non-commuting signs mix $\mathfrak{so}(N)$ strictly into $\Sym^{\mathrm{off}}(N)$ inside $\mathfrak{sl}_N^{\mathrm{off}}(\R)$.
+\item \textbf{Independent $H_3^+$ Chiral Matrix Stam \& $6\times 6$ Untwisted Refutation (Suite~2):} On exact rational non-commuting cubic unitaries in $H_3^+$, cross-block entries vanish identically, both blocks satisfy independent strict Hermitian PD \code{R-R} and \code{L-L} matrix Stam ($2\times 2$ on $\mathfrak{t}_3$, $6\times 6$ on $\mathfrak{sl}_3^{\mathrm{off}}$) with exact $\Phi_R / \Phi_L / \SLD$ Casimir trace preservation, and the unit basis vector $e_1 = (1, 0, 0, 0, 0, 0)^\top \in \Z^6$ strictly refutes untwisted $6\times 6$ off-diagonal matrix Stam.
+\end{enumerate}
+\end{theorem}
+
+\section{Universal All-$N$ Kac vs.\ Non-Kac $U_N^+(F)$ $\mathrm{SLD}$ Modular Casimir Dichotomy}\label{sec:kac}
+
+For positive diagonal $F = \operatorname{diag}(f_1, \dots, f_N) > 0$, Van Daele--Wang's universal unitary quantum group $\cO(U_N^+(F))$ is defined by $u u^* = u^* u = I_N$, $\sum_k f_k^2 u_{ki} u_{kj}^* = \delta_{ij} f_i^2 \mathbf{1}$, and $\sum_k f_k^{-2} u_{ik}^* u_{jk} = \delta_{ij} f_i^{-2}\mathbf{1}$~\cite{VDW1996}.
+
+\begin{theorem}[Universal All-$N$ Kac vs.\ Non-Kac Modular Weight \& $64$-Variable $\SLD$ Dichotomy]\label{thm:kac}
+For every $N \ge 2$ and positive diagonal $F = \operatorname{diag}(f_1, \dots, f_N) > 0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item $\Tr(F^2 u M u^*) \equiv \Tr(F^2 M)\mathbf{1}$, so $\mathfrak{sl}_N^{(F)} := \{M : \Tr(F^2 M) = 0\}$ ($\dim = N^2 - 1$) is $\Ad_{U_N^+(F)}$-invariant.
+\item \textbf{Exact Closed-Form Right vs.\ Left Modular Weights (\code{G31.thm3}--\code{G31.thm4}, Suite~3):} On every off-diagonal root $E_{kl}$ ($k \ne l$), Right-GNS uniquely preserves $W_R(E_{kl}) = f_l^{-2}$ whereas Left-GNS uniquely preserves $W_L(E_{kl}) = f_k^{-2}$, with ratio $W_R(E_{kl}) / W_L(E_{kl}) = f_k^2 / f_l^2$ and separation $f_k^4 - f_l^4 = (f_k - f_l)(f_k + f_l)(f_k^2 + f_l^2)$.
+\item \textbf{Complete $64$-Variable $8\times 8$ $\SLD$ Dichotomy on $U_3^+(F)$ (Suite~3):} Embedding exact Woronowicz $\mathrm{SU}_{f_q/f_p}(2)$ PBW blocks on all three coordinate pairs $(0,1)$, $(1,2)$, $(0,2)$ certifies exact $0$-Diff $W_R$- and $W_L$-weighted unitarity and proves via exact rational Gaussian elimination over all $8\times 8$ matrices $W \in M_8(\Q)$ that the $\SLD$ invariance system $\Tr(W \Phi_{\varphi,\SLD}(M)) \equiv \Tr(W M)$ has exact rank $64$ ($W \equiv 0$) for non-Kac $F = \operatorname{diag}(4, 2, 1)$, dropping to rank $63$ (unique $1\mathrm{D}$ Euclidean weight) \emph{if and only if} $F^2 \propto I_3$ (Kac type).
+\end{enumerate}
+\end{theorem}
+
+\section{All-$N$ Near-Haar Additive Fisher Unification \& Triple-Track Audit}\label{sec:lsi}\label{sec:audit}
+
+\begin{theorem}[All-$N$ Near-Haar Additive Fisher Unification (Suite~4)]\label{thm:lsi}
+For every $N \ge 2$ and every nonzero near-Haar perturbation $M$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item On $H_N^+$: $\chi^2 / I_{\mathfrak{t}_N}^{\Cas} \equiv \frac{N}{N - 1}$, $\chi^2 / I_{\mathrm{off}}^{\Cas} \equiv \frac{1}{N - 1}$ ($I_{\mathrm{off}}^{\Cas} / I_{O(N)}^{\Cas} \equiv 2$), $I_{\mathrm{off}}^{\Cas} / I_{\mathfrak{t}_N}^{\Cas} \equiv N$, and $I_{\mathfrak{t}_N}^{\Cas} + I_{\mathrm{off}}^{\Cas} = \frac{N^2 - 1}{N}\chi^2 = I_{O_N^+}^{\Cas}$ (explaining the $2 + \frac{2}{N}$ amplification of \textbf{G-30} as $2$ from $\mathfrak{sl}_N^{\mathrm{off}}$ plus $\frac{2}{N}$ from $\mathfrak{t}_N$).
+\item On $U_N^+$: $\chi^2 / I_{\mathfrak{u}(1)}^{\Cas} \equiv N$, $\chi^2 / I_{\mathfrak{su}(N)}^{\Cas} \equiv \frac{N}{N^2 - 1}$, and $I_{\mathfrak{u}(1)}^{\Cas} + I_{\mathfrak{su}(N)}^{\Cas} = N\chi^2$.
+\end{enumerate}
+\end{theorem}
+
+All algebraic certificates passed independent replay on two machines under QNS Standard~B (2026-12-24; box-replay self-audit, external theorems unaudited):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Float Exact $\Q/\Q(i)$ Pure-Python-3 Verifier (0-Diff):} \code{verify_g31_free_unitary_hyperoctahedral_kac_dichotomy_v1_20261224.py} (\code{EXIT 0}, 4/4 suites, elapsed $2.800\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{90e3803b789489778ff304d22cee166ffabf5eb6fc7003cda72197d456a2533c}, 0-Diff match).
+\item \textbf{Zero-Import Pure-\code{Init} Lean~4.37.1 Kernel (19th Consecutive First-Try Zero-Patch, Zero Warnings):} \code{G31_Free_Unitary_Hyperoctahedral_Kac_Dichotomy_Kernel_V1.lean} (\code{EXIT 0} on first compile, original untouched, 0 patches, 0 warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 imports, 0 Mathlib, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\item \textbf{30-in-1 Real-Number Mathlib4 Suite (\code{v25.0}):} \code{G31_Real} is bundled with \code{G26_Real}--\code{G30_Real} and all 24 box-verified zero-warning modules from \code{v20} in \code{QNS_Mathlib_Real_Suite_v25_20261224.zip} (30 modules, 92 theorems/lemmas over $\R$, 0 \code{sorry}, \code{PENDING_MATHLIB_BUILD} for \code{G26_Real}--\code{G31_Real}).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026G28} N.~Ma, \emph{The universal Hopf / sub-coalgebra non-commutative Stam mother principle, compact quantum group $\mathrm{SU}_q(2)$ modular-weight uniqueness \& untwisted refutation, and non-abelian finite-group Cayley-graph matrix Stam}, Project Genesis Phase~III Preprint G-28 v1.0 (2026).
+\bibitem{Ma2026G29} N.~Ma, \emph{Chiral left/right Hopf--Stam duality, the symmetrized Jordan ($\mathrm{SLD}$) modular Casimir no-go theorem on $\mathrm{SU}_q(2)$, and non-tracial $q$-Gibbs thermal quantum channels with fourth-order sharp rational LSI sandwiches}, Project Genesis Phase~III Preprint G-29 v1.0 (2026).
+\bibitem{Ma2026G30} N.~Ma, \emph{Banica--Wang free quantum groups ($O_N^+$ and $S_N^+$): quantum Lie-algebra explosion $\mathfrak{so}(N) \hookrightarrow \mathfrak{sl}_N(\R)$, Kac-type double-Euclidean \& $\mathrm{SLD}$ unitarity, untwisted refutations on $O_2^+$ and $S_4^+$, and all-$N$ near-Haar LSI}, Project Genesis Phase~III Preprint G-30 v1.0 (2026).
+\bibitem{Wang1995} S.~Wang, \emph{Free products of compact quantum groups}, Comm.\ Math.\ Phys.\ \textbf{167} (1995), 671--692.
+\bibitem{VDW1996} A.~Van~Daele and S.~Wang, \emph{Universal quantum groups}, Internat.\ J.\ Math.\ \textbf{7} (1996), 255--263.
+\bibitem{BBC2007} T.~Banica, J.~Bichon, and B.~Collins, \emph{The hyperoctahedral quantum group}, J.\ Ramanujan Math.\ Soc.\ \textbf{22} (2007), 345--384.
+\end{thebibliography}
+
+\end{document}

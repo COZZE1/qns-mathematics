@@ -1,0 +1,697 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathptmx}
+\usepackage{booktabs,array,multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!60!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\Lma}{\mathrm{L}}
+\newcommand{\Dcone}{\mathrm{D}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\intc}{\operatorname{int}}
+
+\title{\vspace{-1.1em}\Large\bfseries Sharp All-Dimensional Triangular Hyperfield Representation\\
+of One-Sided Multiaffine Lorentzian Polynomials:\\[3pt]
+\large $\mathbb{P}\mathrm{L}_d^{2d,\mathrm{ma}} \subseteq \bigcup_M \mathrm{Gr}_M^{\mathrm{str}}\bigl(\mathbb{T}_{1+(d-1)\log_d 2}\bigr)$ and the Exact Rational Climax $\mathbb{T}_{5/2}$ on $\mathrm{L}_4^{8,\mathrm{ma}}$}
+
+\author{Nanjie Ma\\[3pt]
+\small Independent Researcher \quad$\cdot$\quad \texttt{phoenix-mx@hotmail.com} \quad$\cdot$\quad ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}\\[2pt]
+\small (Module M-B27, Version 1.0.0)}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.9em}
+
+\begin{abstract}
+We resolve the all-dimensional sharp triangular hyperfield representation problem for one-sided multiaffine Lorentzian polynomials, establishing unconditionally for \emph{every} integer $d \ge 2$ that
+\[
+\PP\Lma_d^{2d,\mathrm{ma}} \;\subseteq\; \bigcup_{M} \Gr_M^{\mathrm{str}}\!\bigl(\T_{q_*^{\Lma}(d)}\bigr),
+\qquad
+q_*^{\Lma}(d) \;:=\; 1 + (d-1)\log_d 2,
+\]
+and that the critical exponent $q_*^{\Lma}(d)$ is globally sharp in every dimension $d \ge 2$.
+In particular, at the quartic climax $d = 4$ (completing the hyperfield trilogy alongside $\Lma_3^{6,\mathrm{ma}} \to \T_{\log_3 12}$ and $\Dcone_4^8 \to \T_{\log_4(64/3)}$), the critical exponent simplifies to the \emph{exact rational} threshold $q_*^{\Lma}(4) = 5/2$, yielding $\PP\Lma_4^{8,\mathrm{ma}} \subseteq \bigcup_M \Gr_M^{\mathrm{str}}(\T_{5/2})$ with exact $5$-term strong Pl\"ucker inequality $(AD)^{2/5} \le \sum_{i=0}^3 (b_i c_i)^{2/5}$.
+The proof proceeds by complete induction on $d \ge 2$ without any symmetry, density, or dual-stability assumptions through four mechanisms:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+\item \textbf{Purely Primal All-$d$ Degenerate Drop (Zero $f^*$):} Whenever $b_{d-1} c_{d-1} = 0$, a sparse zero-diagonal $4\times 4$ minor forcing identity $\det M = (d a - v_1 c)^2 \le 0$ drops $f \in \Lma_d^{2d,\mathrm{ma}}$ directly to a primal minor in $\Lma_{d-1}^{2d-2,\mathrm{ma}}$ for \emph{both} $c_{d-1}=0$ and $b_{d-1}=0$, closing every degenerate stratum strictly via $q_*^{\Lma}(d-1) < q_*^{\Lma}(d)$ and dropping the one-sided Ptolemy constant $C_d^{\Lma} \to C_{d-1}^{\Lma}$.
+\item \textbf{Zero-Symmetry Linear-Weight H\"older Collapse to a 2-Variable Kernel:} On the interior stratum, coupling the $3\times 3$ directional Gram bound on $H_{Z'}(f)$ at $x_i = t_i^{1-q_d}$ with the inductive hypothesis on the $d$ primal minors $f_i = (\partial_i f)|_{x_{2d-1}=0} \in \Lma_{d-1}^{2d-2,\mathrm{ma}}$ and applying H\"older's inequality with the linear row-stochastic weights $a_{ij} = (t_j + \kappa_d t_i)/(1 - \lambda_d t_i)$ collapses the $\binom{2d}{d}$-dimensional cone with zero Jensen loss to the single $2$-variable inequality $E_d(x,y) = T_d(x,y) + T_d(y,x) \le 1$ on $\Delta = \{x,y \ge 0 : x+y \le 1\}$.
+\item \textbf{Descartes Cubic Reduction, Elementary Analytic Tail ($d \ge 30$), and Zero-Float Finite Bridge ($d = 3\dots 29$):} Polar decoupling yields a cubic numerator $P_d(2+w)$ whose positive coefficients $p_2, p_3 > 0$ and negative constant term $c_0 < 0$ ($d \ge 7$) force $\max_{r \in [1,d-1]} g_d(r) = \max(1, g_d(d-1))$ by Descartes' rule of signs. An elementary derivative proof closes all $d \ge 30$ unconditionally; the finite bridge $d \in \{3,\dots,29\}$ is certified in exact $52$-bit fixed-point integer arithmetic (no floats, no \texttt{math} import) via monotone $2$D quadtrees, strict-concavity Hessian boxes, and analytic corner wedges ($22{,}615$ tiles for $d=3\dots 8$; $248$ $1$D segments for $d=9\dots 17$; $12$ single-point checks for $d=18\dots 29$).
+\item \textbf{Explicit Strict-Interior Supremum Family for $d=4$:} The $S_4(X)\times S_3(Z)$-symmetric family $f_t \in \intc(\Lma_4^{8,\mathrm{ma}})$ with $D(t) = 32 - 12/t$ satisfies all five reduced orbit Hessian inequalities for every $t \ge 4$ (all $28$ primal $6\times 6$ Hessians certified to exact Sylvester inertia $(1,0,5)$ over $\Q$), establishing global sharpness of $\T_{5/2}$ even on $\intc(\Lma_4^{8,\mathrm{ma}})$.
+\end{enumerate}
+Every algebraic factorization, Sylvester inertia, interval cover, and tail threshold is independently audited by a standalone zero-float Python~3 verifier ($6/6$ suites, $0$-Diff SHA-256 \texttt{ef533415...40bd}) and a zero-import pure-\texttt{Init} Lean~4.37.1 formal kernel (\texttt{MB27\_L48\_AllD\_T52\_Kernel\_V1.lean}, $14/14$ public theorems, \texttt{exit 0}, $0$ \texttt{sorryAx}, $0$ \texttt{Lean.ofReduceBool}).
+\end{abstract}
+
+\section{Introduction, Hyperfield Trilogy Architecture, and Main Results}
+
+Let $\Lma_d^{N,\mathrm{ma}} \subset \R_{\ge 0}[x_0,\dots,x_{N-1}]$ denote the cone of $d$-homogeneous multiaffine Lorentzian polynomials in the sense of Br\"and\'en and Huh \cite{BH2020}, and let $\Dcone_d^N := \{f \in \Lma_d^{N,\mathrm{ma}} : f^* \in \Lma_{N-d}^{N,\mathrm{ma}}\}$ denote its dual-stable subcone under complementation $f^*(x) = \sum_S c_{[N]\setminus S} x^S$.
+In the triangular hyperfield framework $\T_q$ ($q \in (0,\infty]$) introduced by Baker, Huh, Kummer, and Lorscheid \cite{BHKL2025,BHKL2026}, a nonnegative vector $c = (c_S)_{S \in \binom{[N]}{d}}$ with M-convex support $M = \supp(c)$ defines a \emph{strong representation} of $M$ over $\T_q$, written $[c] \in \Gr_M^{\mathrm{str}}(\T_q)$, if every $(d+1)$-term Grassmann--Pl\"ucker relation indexed by a partition $[2d] = X \sqcup \{d\} \sqcup Z$ (with $X = \{0,\dots,d-1\}$, $Z = \{d+1,\dots,2d-1\}$, $A := c_X$, $D := c_{\{d\}\cup Z}$, $b_i := c_{(X\setminus\{i\})\cup\{d\}}$, and $c_i := c_{\{i\}\cup Z}$ for $i \in X$) satisfies the $L^{1/q}$-triangle inequalities
+\begin{equation}\label{eq:Tq-def}
+(AD)^{1/q} \;\le\; \sum_{i=0}^{d-1} (b_i c_i)^{1/q},
+\qquad
+(b_r c_r)^{1/q} \;\le\; (AD)^{1/q} + \sum_{i \ne r} (b_i c_i)^{1/q} \quad (r \in X),
+\end{equation}
+together with all shorter $k$-term Pl\"ucker relations ($3 \le k \le d$) obtained from contractions and restrictions. Because every relabeling of the $d+1$ terms $(AD, b_0 c_0, \dots, b_{d-1} c_{d-1})$ in \eqref{eq:Tq-def} is realized by permuting the ground set $[2d]$—which preserves $\Lma_d^{2d,\mathrm{ma}}$—establishing the first inequality $(AD)^{1/q} \le \sum_{i=0}^{d-1} (b_i c_i)^{1/q}$ universally over $\Lma_d^{2d,\mathrm{ma}}$ (together with minor closure for all $3 \le k \le d+1$) is equivalent to $\PP\Lma_d^{2d,\mathrm{ma}} \subseteq \bigcup_M \Gr_M^{\mathrm{str}}(\T_q)$.
+
+Prior work in this programme established the exact critical hyperfield exponents in three foundational regimes:
+dual-stable cubics $\Dcone_3^6 \to \T_2$ \cite{MaMB18},
+one-sided cubics $\Lma_3^{6,\mathrm{ma}} \to \T_{\log_3 12}$ \cite{MaMB20}, and
+dual-stable quartics $\Dcone_4^8 \to \T_{\log_4(64/3)}$ \cite{MaMB24}.
+For general one-sided $\Lma_d^{2d,\mathrm{ma}}$, the symmetric extremizer of \cite{MaMB19} attains $AD / (b_0 c_0) = d \cdot 2^{d-1}$ at $b_0 c_0 = \dots = b_{d-1} c_{d-1} > 0$, forcing $d^q \ge d \cdot 2^{d-1}$ and hence locking the sharp lower bound
+\begin{equation}\label{eq:qstar-def}
+q \;\ge\; q_*^{\Lma}(d) \;:=\; 1 + (d-1)\log_d 2 \qquad (d \ge 2).
+\end{equation}
+Remarkably, whenever $d = 2^m$ is a power of $2$, $q_*^{\Lma}(2^m) = 1 + (2^m - 1)/m$ is an \emph{exact rational number}: $q_*^{\Lma}(2) = 2$, $q_*^{\Lma}(4) = 5/2$, $q_*^{\Lma}(8) = 10/3$, $q_*^{\Lma}(16) = 19/4$.
+In particular, $d = 4$ gives the exact rational hyperfield $\T_{5/2}$ ($AD \le 32 = 4^{5/2}$ at the symmetric apex), completing the cubic--quartic hyperfield trilogy (Table~\ref{tab:trilogy}) while simultaneously unlocking a complete induction across \emph{all} dimensions $d \ge 2$.
+
+\begin{table}[t]
+\centering
+\caption{Exact critical triangular hyperfield thresholds across the Lorentzian hyperfield programme.}\label{tab:trilogy}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Module & Cone & Pl\"ucker & Apex $AD/(b_0 c_0)$ & Critical Exponent $q_*$ & Status \\
+\midrule
+M-B18 \cite{MaMB18} & $\Dcone_3^6$ (dual-stable) & $4$-term & $9 = 3^2$ & $2$ (exact rational) & Closed \\
+M-B20 \cite{MaMB20} & $\Lma_3^{6,\mathrm{ma}}$ (one-sided) & $4$-term & $12$ & $\log_3 12 \approx 2.26186$ & Closed \\
+M-B24 \cite{MaMB24} & $\Dcone_4^8$ (dual-stable) & $5$-term & $64/3$ & $\log_4(64/3) \approx 2.20752$ & Closed \\
+\textbf{M-B27 (this work)} & $\Lma_4^{8,\mathrm{ma}}$ \textbf{(one-sided)} & \textbf{$5$-term} & $\mathbf{32 = 4^{5/2}}$ & $\mathbf{5/2}$ \textbf{(exact rational)} & \textbf{Closed} \\
+\textbf{M-B27 (this work)} & $\Lma_d^{2d,\mathrm{ma}}$ \textbf{(all $d \ge 2$)} & \textbf{$(d+1)$-term} & $\mathbf{d\cdot 2^{d-1}}$ & $\mathbf{1 + (d-1)\log_d 2}$ & \textbf{Closed $\forall\, d \ge 2$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We begin by recording strict monotonicity of $q_*^{\Lma}(d)$ and the failure of naive square-root telescoping at $d = 4$.
+
+\begin{lemma}[Strict Monotonicity of $q_*^{\Lma}(d)$ and $d=4$ Naive Telescoping Gaps]\label{lem:mono-gaps}
+\mbox{}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item The critical exponent $q_*^{\Lma}(d) = 1 + (d-1)\log_d 2$ is strictly increasing for all real $d \ge 2$. In particular, $2 = q_*^{\Lma}(2) < \log_3 12 = q_*^{\Lma}(3) < 5/2 = q_*^{\Lma}(4) < q_*^{\Lma}(5) < \cdots$.
+\item At $d = 4$, the rescaled square-root Ptolemy bound $\sqrt{AD} \le \sqrt{2}\sum_{i=0}^3 \sqrt{b_i c_i}$ of \cite{MaMB19} fails to close the $3$-term and $2$-term degenerate strata for $\T_{5/2}$, since on symmetric $3$-term strata it yields $AD \le 18$ (and naive $d=3$ telescoping gives $16$) whereas $3^{5/2} = 9\sqrt{3} \approx 15.588$, and on symmetric $2$-term strata it yields $AD \le 8$ whereas $2^{5/2} = 4\sqrt{2} \approx 5.657$. In exact integers,
+\[
+12^2 = 144 \;<\; 3^5 = 243 \;<\; 16^2 = 256,
+\qquad
+4^2 = 16 \;<\; 2^5 = 32 \;<\; 8^2 = 64.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), write $q_*^{\Lma}(x) - 1 = (\ln 2)\,\varphi(x)$ with $\varphi(x) := (x-1)/\ln x$ for $x \ge 2$. Then
+\[
+\varphi'(x) = \frac{\ln x - (1 - 1/x)}{(\ln x)^2} > 0
+\]
+because $\ln x > 1 - 1/x$ for all $x > 1$ (since $e^{1/x - 1} > 1/x$).
+Part (2) is direct arithmetic (also verified zero-axiom in Lean~4, Theorem~\texttt{d4\_naive\_telescoping\_gaps}).
+\end{proof}
+
+Our main results are the following four theorems and corollary.
+
+\begin{theorem}[Purely Primal All-$d$ One-Sided Degenerate-Stratum Drop]\label{thm:degen-drop}
+Let $d \ge 3$ and let $f \in \Lma_d^{2d,\mathrm{ma}}$ have $A = c_X > 0$, $D = c_{\{d\}\cup Z} > 0$, and $b_{d-1} c_{d-1} = 0$.
+Without assuming Lorentzianity of the complementation dual $f^*$, there exists a primal minor $g \in \Lma_{d-1}^{2d-2,\mathrm{ma}}$ whose $d$-term Pl\"ucker ratios satisfy
+\[
+\frac{b_i^g c_i^g}{A^g D^g} \;=\; \frac{b_i c_i}{A D} \qquad \text{for all } i \in \{0,\dots,d-2\}.
+\]
+Consequently, on every degenerate stratum $b_{d-1} c_{d-1} = 0$, $f$ satisfies the strictly stronger $\T_{q_*^{\Lma}(d-1)}$ inequality whenever $\PP\Lma_{d-1}^{2d-2,\mathrm{ma}} \subseteq \bigcup_M \Gr_M^{\mathrm{str}}(\T_{q_*^{\Lma}(d-1)})$, and the sharp one-sided rescaled Ptolemy constant drops from $C_d^{\Lma} = 2^{d-1}/d$ to $C_{d-1}^{\Lma} = 2^{d-2}/(d-1)$.
+\end{theorem}
+
+\begin{theorem}[Zero-Symmetry All-$d$ Linear-Weight H\"older Reduction]\label{thm:holder-red}
+Fix $d \ge 3$, and set
+\[
+Q_d := q_*^{\Lma}(d) - 1 = (d-1)\log_d 2, \qquad
+b_d := q_*^{\Lma}(d-1) - 1 = (d-2)\log_{d-1} 2,
+\]
+\[
+\kappa_d := \frac{d\, b_d}{(d-1)\, Q_d} - 1 = \frac{d(d-2)\ln d}{(d-1)^2 \ln(d-1)} - 1 > 0, \qquad
+\lambda_d := 1 - (d-1)\kappa_d = d\left(1 - \frac{b_d}{Q_d}\right) \in (0,1).
+\]
+Assume inductively that $\PP\Lma_{d-1}^{2d-2,\mathrm{ma}} \subseteq \bigcup_M \Gr_M^{\mathrm{str}}(\T_{q_*^{\Lma}(d-1)})$.
+Then for every $f \in \Lma_d^{2d,\mathrm{ma}}$ with $A, D, b_i, c_i > 0$ ($i = 0,\dots,d-1$), setting $t_i := (b_i c_i)^{1/q_*^{\Lma}(d)} / \sum_{k=0}^{d-1} (b_k c_k)^{1/q_*^{\Lma}(d)} \in \Delta_{d-1}$, there exist nonnegative weights $u_{ij} \ge 0$ ($0 \le i < j \le d-1$) with $\sum_{i<j} u_{ij} = 1$ such that
+\begin{equation}\label{eq:Ed-reduction}
+\frac{AD}{\bigl(\sum_{i=0}^{d-1} (b_i c_i)^{1/q_*^{\Lma}(d)}\bigr)^{q_*^{\Lma}(d)}}
+\;\le\; \sum_{0 \le i < j \le d-1} u_{ij}\, E_d(t_i, t_j),
+\end{equation}
+where $E_d(x,y) := T_d(x,y) + T_d(y,x)$ on $\Delta := \{(x,y) \in \R_{\ge 0}^2 : x + y \le 1\}$ and
+\begin{equation}\label{eq:Td-def}
+T_d(x,y) \;:=\; y^{Q_d} \left(\frac{1 - \lambda_d x}{y + \kappa_d x}\right)^{b_d} \qquad (T_d(x,0) := 0).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[All-Dimensional Sharp Triangular Hyperfield Inclusion for $\Lma_d^{2d,\mathrm{ma}}$]\label{thm:main-alld}
+For every integer $d \ge 3$ and every $(x,y) \in \Delta$, we have $E_d(x,y) \le 1$, with equality attained at $(1/d, 1/d)$, $(0,1)$, and $(1,0)$.
+Consequently, for \emph{every} integer $d \ge 2$,
+\begin{equation}\label{eq:main-alld}
+\PP\Lma_d^{2d,\mathrm{ma}} \;\subseteq\; \bigcup_{M} \Gr_M^{\mathrm{str}}\!\bigl(\T_{q_*^{\Lma}(d)}\bigr),
+\qquad q_*^{\Lma}(d) = 1 + (d-1)\log_d 2,
+\end{equation}
+and the critical exponent $q_*^{\Lma}(d)$ is globally sharp for every $d \ge 2$.
+In particular, at $d = 4$, every $f \in \Lma_4^{8,\mathrm{ma}}$ satisfies the exact rational $\T_{5/2}$-strong Pl\"ucker inequality
+\begin{equation}\label{eq:main-d4}
+(AD)^{2/5} \;\le\; (b_0 c_0)^{2/5} + (b_1 c_1)^{2/5} + (b_2 c_2)^{2/5} + (b_3 c_3)^{2/5},
+\end{equation}
+i.e., $\PP\Lma_4^{8,\mathrm{ma}} \subseteq \bigcup_M \Gr_M^{\mathrm{str}}(\T_{5/2})$, with globally sharp apex $AD = 32 = 4^{5/2}$ at $b_i c_i = 1$.
+\end{theorem}
+
+\begin{corollary}[All-Ambient Strong Pl\"ucker Relations on $\Lma_d^{N,\mathrm{ma}}$]\label{cor:ambient}
+Since $\Lma_d^{N,\mathrm{ma}}$ is closed under variable restriction and contraction \cite{BH2020}, for every $d \ge 2$ and $N \ge 2d$, every $f \in \Lma_d^{N,\mathrm{ma}}$ satisfies all $k$-term strong Pl\"ucker relations over $\T_{q_*^{\Lma}(k-1)}$ for every $3 \le k \le d+1$, and in particular $\PP\Lma_d^{N,\mathrm{ma}} \subseteq \bigcup_M \Gr_M^{\mathrm{str}}(\T_{q_*^{\Lma}(d)})$ for every $N \ge d$ (taking $q_*^{\Lma}(1) := 1$).
+\end{corollary}
+
+\begin{theorem}[Explicit Strict-Interior Supremum Family in $\intc(\Lma_4^{8,\mathrm{ma}})$ Approaching $D = 32$]\label{thm:interior-family}
+For any real $t \ge 4$, define the $S_4(X)\times S_3(Z)$-symmetric quartic $f_t \in \R_{>0}[x_0,\dots,x_7]$ whose coefficient $c_S$ depends only on $(|S \cap X|,\, \mathbf{1}_{4 \in S},\, |S \cap Z|)$ via
+\begin{equation}\label{eq:ft-def}
+\begin{aligned}
+A &= 1,\quad & b &= 1,\quad & u &= t^2,\quad & V &= 4t^2 - t,\\
+W &= 3t^3 - t^2,\quad & \tilde{v} &= 36t^3 - 24t^2,\quad & c &= 1,\quad & D(t) &= 32 - \frac{12}{t}.
+\end{aligned}
+\end{equation}
+Then $f_t$ has full uniform matroid support $U_{4,8}$, every one of its $\binom{8}{2} = 28$ primal $6\times 6$ quadratic Hessians $\nabla^2(\partial_i \partial_j f_t)$ has exact strict Sylvester inertia $(1,0,5)$, hence $f_t \in \intc(\Lma_4^{8,\mathrm{ma}})$ for all $t \ge 4$, and $\lim_{t \to \infty} D(t) = 32 = 4^{5/2}$.
+Thus $q_*^{\Lma}(4) = 5/2$ is globally sharp even on the strict interior $\intc(\Lma_4^{8,\mathrm{ma}})$.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:degen-drop}: 6-Line Purely Primal Degenerate-Stratum Drop}
+
+In the dual-stable cone $\Dcone_4^8$ \cite{MaMB24}, symmetry under $f \leftrightarrow f^*$ reduced $b_3 = 0$ to $c_3 = 0$. On the one-sided cone $\Lma_d^{2d,\mathrm{ma}}$, $f^*$ need \emph{not} be Lorentzian. We show that both cases drop via purely primal $4\times 4$ sparse zero-diagonal minors of $f$ itself.
+
+\begin{proof}[Proof of Theorem~\ref{thm:degen-drop}]
+Fix $d \ge 3$ and $f \in \Lma_d^{2d,\mathrm{ma}}$ with $A = c_X > 0$, $D = c_{\{d\}\cup Z} > 0$, and $b_{d-1} c_{d-1} = 0$.
+Recall that for any symmetric $4\times 4$ matrix of the sparse zero-diagonal form
+\[
+M(u, a, w, c, v_1, d_0) \;=\;
+\begin{pmatrix}
+u & a & w & c \\
+a & 0 & v_1 & 0 \\
+w & v_1 & 0 & d_0 \\
+c & 0 & d_0 & 0
+\end{pmatrix},
+\]
+direct Laplace expansion yields the exact square independent of $u$ and $w$ (Lean~4 Theorem~\texttt{\small det4\_\allowbreak sparse\_\allowbreak zero\_\allowbreak diag\_\allowbreak square}):
+\begin{equation}\label{eq:det4-square}
+\det M(u, a, w, c, v_1, d_0) \;=\; (d_0 a - v_1 c)^2.
+\end{equation}
+Whenever $M$ is a principal submatrix of a Lorentzian quadratic Hessian with $d_0 > 0$, Cauchy interlacing gives $n_+(M) \le 1$, while the trailing $2\times 2$ block $\left(\begin{smallmatrix} 0 & d_0 \\ d_0 & 0 \end{smallmatrix}\right)$ has eigenvalues $\pm d_0$; hence $n_+(M) = 1$ and $n_-(M) \ge 1$, forcing $\det M \le 0$ and thus the exact proportionality $d_0 a = v_1 c$.
+
+\textbf{Case 1: $c_{d-1} = c_{\{d-1\}\cup Z} = 0$.}
+Since $X \in \supp(f)$ ($A > 0$) and $\{d\}\cup Z \in \supp(f)$ ($D > 0$), applying the M-convex symmetric basis exchange axiom at $d-1 \in X \setminus (\{d\}\cup Z)$ produces an element $e \in \{d\}\cup Z$ such that $(\{d\}\cup Z \setminus \{e\}) \cup \{d-1\} \in \supp(f)$.
+Because $c_{\{d-1\}\cup Z} = c_{d-1} = 0$ rules out $e = d$, we must have $e \in Z$ with
+\[
+V_1 \;:=\; c_{\{d-1, d\} \cup (Z \setminus \{e\})} \;>\; 0.
+\]
+For each $i \in \{0,\dots,d-2\}$, consider the primal quadratic Hessian $H(\partial_{Z\setminus\{e\}} f)$ restricted to the ordered quadruple $(i,\, d-1,\, d,\, e)$.
+Its $(d-1, e)$ entry is $c_{\{d-1, e\} \cup (Z\setminus\{e\})} = c_{d-1} = 0$, its $(d-1, d)$ entry is $V_1$, its $(d, e)$ entry is $D > 0$, its $(i, e)$ entry is $c_i$, and its $(i, d-1)$ entry is $a_i := c_{\{i, d-1\}\cup(Z\setminus\{e\})}$.
+Thus this $4\times 4$ principal submatrix has the exact form $M(0, a_i, w_i, c_i, V_1, D)$, so \eqref{eq:det4-square} forces
+\[
+D\, a_i \;=\; V_1\, c_i \quad\Longrightarrow\quad c_{\{i, d-1\}\cup(Z\setminus\{e\})} \;=\; \frac{V_1}{D}\, c_i \qquad (i = 0,\dots,d-2).
+\]
+Now form the primal minor $g := (\partial_{x_{d-1}} f)|_{x_e = 0} \in \Lma_{d-1}^{2d-2,\mathrm{ma}}$ on the partition $(X\setminus\{d-1\}) \sqcup \{d\} \sqcup (Z\setminus\{e\})$.
+Its Pl\"ucker coefficients are $A^g = A$, $D^g = V_1 > 0$, $b_i^g = b_i$, and $c_i^g = a_i = (V_1/D) c_i$, giving $b_i^g c_i^g / (A^g D^g) = b_i c_i / (AD)$ for all $i \in \{0,\dots,d-2\}$.
+
+\textbf{Case 2: $b_{d-1} = c_{(X\setminus\{d-1\})\cup\{d\}} = 0$ (no dual $f^*$ needed).}
+Applying M-convex basis exchange from $X$ to $\{d\}\cup Z$ at $d-1 \in X \setminus (\{d\}\cup Z)$ produces an element $k \in \{d\}\cup Z$ such that $(X\setminus\{d-1\})\cup\{k\} \in \supp(f)$.
+Because $b_{d-1} = 0$ rules out $k = d$, we must have $k \in Z$ with
+\[
+u_k \;:=\; c_{(X\setminus\{d-1\})\cup\{k\}} \;>\; 0.
+\]
+For each $i \in \{0,\dots,d-2\}$, set $X_{i} := X \setminus \{i, d-1\}$ ($|X_i| = d-2$) and restrict the primal quadratic Hessian $H(\partial_{X_i} f)$ to the ordered quadruple $(k,\, d,\, d-1,\, i)$.
+Check its entries:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=2pt]
+\item $(d, i)$ entry is $c_{X_i \cup \{i, d\}} = c_{(X\setminus\{d-1\})\cup\{d\}} = b_{d-1} = 0$;
+\item $(d-1, i)$ entry is $c_{X_i \cup \{i, d-1\}} = c_X = A > 0$;
+\item $(d, d-1)$ entry is $c_{X_i \cup \{d-1, d\}} = c_{(X\setminus\{i\})\cup\{d\}} = b_i$;
+\item $(k, i)$ entry is $c_{X_i \cup \{i, k\}} = c_{(X\setminus\{d-1\})\cup\{k\}} = u_k > 0$;
+\item $(k, d)$ entry is $w_i := c_{X_i \cup \{k, d\}}$.
+\end{itemize}
+Therefore this $4\times 4$ principal submatrix has the exact form $M(0, w_i, c_{X_i\cup\{k,d-1\}}, u_k, b_i, A)$, so \eqref{eq:det4-square} forces
+\[
+A\, w_i \;=\; b_i\, u_k \quad\Longrightarrow\quad c_{(X\setminus\{i,d-1\})\cup\{d,k\}} \;=\; \frac{u_k}{A}\, b_i \qquad (i = 0,\dots,d-2).
+\]
+Forming the primal minor $h := (\partial_{x_k} f)|_{x_{d-1} = 0} \in \Lma_{d-1}^{2d-2,\mathrm{ma}}$ on $(X\setminus\{d-1\}) \sqcup \{d\} \sqcup (Z\setminus\{k\})$ yields $A^h = u_k > 0$, $D^h = D > 0$, $b_i^h = w_i = (u_k/A) b_i$, and $c_i^h = c_i$, so $b_i^h c_i^h / (A^h D^h) = b_i c_i / (AD)$ for all $i \in \{0,\dots,d-2\}$.
+Since $q_*^{\Lma}(d-1) < q_*^{\Lma}(d)$ (Lemma~\ref{lem:mono-gaps}), both cases imply the strictly stronger $\T_{q_*^{\Lma}(d-1)}$ inequality and drop $C_d^{\Lma} \to C_{d-1}^{\Lma}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:holder-red}: Zero-Symmetry Linear-Weight H\"older Collapse}
+
+\begin{proof}[Proof of Theorem~\ref{thm:holder-red}]
+Let $d \ge 3$ and $f \in \Lma_d^{2d,\mathrm{ma}}$ with $A, D, b_i, c_i > 0$ ($i \in X = \{0,\dots,d-1\}$).
+Positive diagonal torus rescaling $x_j \mapsto \mu_j x_j$ preserves $\Lma_d^{2d,\mathrm{ma}}$ and all Pl\"ucker ratios $b_i c_i / (AD)$.
+Using $d+2$ scaling parameters on $X \cup \{d, 2d-1\}$, we normalize without loss of generality to
+\[
+A = b_0 = b_1 = \dots = b_{d-1} = 1, \qquad c_i = p_i := t_i^{q_d} > 0, \qquad \sum_{i=0}^{d-1} t_i = 1,
+\]
+where $q_d := q_*^{\Lma}(d)$ and $q_{d-1} := q_*^{\Lma}(d-1)$. With this normalization, \eqref{eq:Ed-reduction} becomes $D \le \sum_{i<j} u_{ij} E_d(t_i, t_j)$.
+
+Set $Z' := Z \setminus \{2d-1\} = \{d+1,\dots,2d-2\}$ ($|Z'| = d-2$), and define the nonnegative coefficients
+\[
+W_{ij} := c_{\{i,j\}\cup Z'} \quad (0 \le i < j \le d-1, \; W_{ji} := W_{ij}),
+\qquad
+\tilde{v}_i := c_{\{i,d\}\cup Z'} \quad (i \in X).
+\]
+
+\textbf{Step 1 (Inductive minor bounds and strict positivity of $\sum_{i<j} W_{ij} x_i x_j$).}
+For each $i \in X$, consider the primal $(d-1)$-homogeneous minor $f_i := (\partial_{x_i} f)|_{x_{2d-1} = 0} \in \Lma_{d-1}^{2d-2,\mathrm{ma}}$ on the $2d-2$ variables $(X\setminus\{i\}) \sqcup \{d\} \sqcup Z'$.
+Its Pl\"ucker coefficients are $A^{(i)} = c_X = 1$, $D^{(i)} = c_{\{i,d\}\cup Z'} = \tilde{v}_i$, $b_m^{(i)} = c_{(X\setminus\{m\})\cup\{d\}} = 1$, and $c_m^{(i)} = c_{\{i,m\}\cup Z'} = W_{im}$ ($m \in X \setminus \{i\}$).
+By the inductive hypothesis $\PP\Lma_{d-1}^{2d-2,\mathrm{ma}} \subseteq \bigcup_M \Gr_M^{\mathrm{str}}(\T_{q_{d-1}})$,
+\begin{equation}\label{eq:vi-ind}
+\tilde{v}_i \;\le\; \left(\sum_{j \ne i} W_{ij}^{1/q_{d-1}}\right)^{q_{d-1}} \qquad (i = 0,\dots,d-1).
+\end{equation}
+Moreover, applying M-convex basis exchange from $\{d, 2d-1\}\cup Z' \in \supp(f)$ ($D > 0$) to $X \in \supp(f)$ ($A > 0$) at index $2d-1$ produces some $i_0 \in X$ with $\tilde{v}_{i_0} = c_{\{i_0, d\}\cup Z'} > 0$.
+By \eqref{eq:vi-ind}, at least one $W_{i_0 j} > 0$, hence $\sum_{0 \le i < j \le d-1} W_{ij} x_i x_j > 0$ for every $x \in \R_{>0}^d$.
+
+\textbf{Step 2 (Primal $3\times 3$ directional Gram bound at $x_i = t_i^{1 - q_d}$).}
+Consider the quadratic Hessian $H_{Z'}(f) = \nabla^2(\partial_{Z'} f)$ on $X \cup \{d, 2d-1\}$.
+For any $x = \sum_{i=0}^{d-1} x_i e_i$ with $x_i > 0$, restricting $H_{Z'}(f)$ to $(x, e_d, e_{2d-1})$ produces the $3\times 3$ Gram matrix
+\[
+G_3(x) = \begin{pmatrix}
+2\sum_{i<j} W_{ij} x_i x_j & \sum_{i=0}^{d-1} \tilde{v}_i x_i & \sum_{i=0}^{d-1} c_i x_i \\
+\sum_{i=0}^{d-1} \tilde{v}_i x_i & 0 & D \\
+\sum_{i=0}^{d-1} c_i x_i & D & 0
+\end{pmatrix}.
+\]
+Since $n_+(G_3(x)) \le 1$ and the trailing $2\times 2$ block has eigenvalues $\pm D$ ($D > 0$), we have $\det G_3(x) = 2D\bigl[(\sum_i \tilde{v}_i x_i)(\sum_i c_i x_i) - D\sum_{i<j} W_{ij} x_i x_j\bigr] \ge 0$ (Lean~4 Theorem~\texttt{det3\_directional\_gram\_factor}).
+Now choose the explicit test vector $x_i := t_i^{1 - q_d} > 0$, so that $\sum_{i=0}^{d-1} c_i x_i = \sum_{i=0}^{d-1} t_i^{q_d} t_i^{1-q_d} = \sum_{i=0}^{d-1} t_i = 1$, and define the normalized edge weights
+\[
+u_{ij} \;:=\; \frac{W_{ij} x_i x_j}{\sum_{0 \le k < \ell \le d-1} W_{k\ell} x_k x_\ell} \;\ge\; 0, \qquad \sum_{0 \le i < j \le d-1} u_{ij} = 1.
+\]
+Substituting \eqref{eq:vi-ind} and $W_{ij} = u_{ij} \bigl(\sum W_{k\ell} x_k x_\ell\bigr)/(x_i x_j)$ cancels both $\sum W_{k\ell} x_k x_\ell$ and $x_i$:
+\begin{equation}\label{eq:Phi-d}
+D \;\le\; \sum_{i=0}^{d-1} x_i \left(\sum_{j \ne i} \left(\frac{u_{ij}}{x_i x_j}\right)^{1/q_{d-1}}\right)^{q_{d-1}}
+\;=\; \sum_{i=0}^{d-1} \left(\sum_{j \ne i} t_j^{Q_d / q_{d-1}}\, u_{ij}^{1/q_{d-1}}\right)^{q_{d-1}},
+\end{equation}
+where we used $x_j^{-1/q_{d-1}} = t_j^{(q_d - 1)/q_{d-1}} = t_j^{Q_d / q_{d-1}}$.
+
+\textbf{Step 3 (Linear-weight H\"older collapse with zero Jensen loss).}
+Since $\kappa_d > 0$ (from $\ln d > \ln(d-1)$ and Lemma~\ref{lem:mono-gaps}; more explicitly, $d(d-2)\ln d > (d-1)^2\ln(d-1)$ holds for all $d \ge 3$ as verified in Section~\ref{sec:proof-Ed}) and $\lambda_d = 1 - (d-1)\kappa_d \in (0,1)$, define for every ordered pair $i \ne j$ the strictly positive row-stochastic weights
+\[
+a_{ij} \;:=\; \frac{t_j + \kappa_d t_i}{1 - \lambda_d t_i} \;>\; 0.
+\]
+Using $\sum_{j \ne i} t_j = 1 - t_i$, the row sums equal $1$ \emph{identically} (Lean~4 Theorem~\texttt{\small linear\_\allowbreak weight\_\allowbreak row\_\allowbreak sum\_\allowbreak collapse\_\allowbreak alld}):
+\[
+\sum_{j \ne i} a_{ij} \;=\; \frac{(1 - t_i) + (d-1)\kappa_d t_i}{1 - \lambda_d t_i} \;=\; \frac{1 - (1 - (d-1)\kappa_d) t_i}{1 - \lambda_d t_i} \;=\; 1.
+\]
+Writing $t_j^{Q_d/q_{d-1}} u_{ij}^{1/q_{d-1}} = a_{ij}^{b_d/q_{d-1}} \cdot \bigl(a_{ij}^{-b_d} t_j^{Q_d} u_{ij}\bigr)^{1/q_{d-1}}$ (recall $b_d = q_{d-1} - 1$) and applying H\"older's inequality with conjugate exponents $q_{d-1}/b_d$ and $q_{d-1}$ to each inner sum in \eqref{eq:Phi-d} gives
+\[
+\left(\sum_{j \ne i} t_j^{Q_d/q_{d-1}} u_{ij}^{1/q_{d-1}}\right)^{q_{d-1}}
+\;\le\; \underbrace{\left(\sum_{j \ne i} a_{ij}\right)^{b_d}}_{= \, 1} \left(\sum_{j \ne i} \frac{t_j^{Q_d}}{a_{ij}^{b_d}}\, u_{ij}\right)
+\;=\; \sum_{j \ne i} T_d(t_i, t_j)\, u_{ij}.
+\]
+Summing over $i = 0,\dots,d-1$ and pairing each undirected edge $\{i,j\}$ ($i < j$) yields \eqref{eq:Ed-reduction}:
+\[
+D \;\le\; \sum_{i=0}^{d-1} \sum_{j \ne i} T_d(t_i, t_j)\, u_{ij}
+\;=\; \sum_{0 \le i < j \le d-1} u_{ij} \bigl(T_d(t_i, t_j) + T_d(t_j, t_i)\bigr)
+\;=\; \sum_{0 \le i < j \le d-1} u_{ij}\, E_d(t_i, t_j). \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Structural Properties of the Kernel $T_d(x,y)$]\label{rem:Td-props}
+Three elementary properties make $T_d(x,y)$ uniquely suited to global certification across all dimensions $d \ge 3$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=2pt]
+\item \emph{Exact global monotonicity:} On the interior of $\Delta$, $\frac{\partial \ln T_d}{\partial x} = -\frac{b_d \lambda_d}{1-\lambda_d x} - \frac{b_d \kappa_d}{y+\kappa_d x} < 0$ and $\frac{\partial \ln T_d}{\partial y} = \frac{Q_d}{y} - \frac{b_d}{y+\kappa_d x} = \frac{(Q_d-b_d)y + Q_d \kappa_d x}{y(y+\kappa_d x)} > 0$. Thus $T_d(x,y)$ is strictly decreasing in $x$ and strictly increasing in $y$ everywhere on $\Delta$.
+\item \emph{Exact zero-gradient apex at $(1/d, 1/d)$:} Using $1 + \kappa_d = \frac{d b_d}{(d-1)Q_d}$, $1 - \lambda_d/d = b_d/Q_d$, and $d^{Q_d} = 2(d-1)^{b_d}$, one obtains $T_d(1/d, 1/d) = \frac{1}{2}$ and $\nabla \ln T_d(1/d, 1/d) = (-Q_d, +Q_d)$, whence $E_d(1/d, 1/d) = 1$ and $\nabla E_d(1/d, 1/d) = (0,0)$ identically for every $d \ge 3$.
+\item \emph{Exact boundary behavior:} At $x = 0$, $E_d(0,y) = y^{Q_d - b_d} \le 1$ (equality at $y = 1$); along the diagonal $x = y = t$, $E_d(t,t) = 2(1+\kappa_d)^{-b_d} t^{Q_d - b_d}(1 - \lambda_d t)^{b_d} \le 1$ by one-line weighted AM--GM with unique peak at $t^* = (Q_d - b_d)/(\lambda_d Q_d) = 1/d$.
+\end{enumerate}
+\end{remark}
+
+\section{Complete Proof of \texorpdfstring{$E_d(x,y) \le 1$}{E\_d(x,y) <= 1} for All \texorpdfstring{$d \ge 3$}{d >= 3} and Theorem~\ref{thm:main-alld}}\label{sec:proof-Ed}
+
+Set $\alpha_d := Q_d - b_d > 0$ (so $Q_d = b_d + \alpha_d$). By symmetry $E_d(x,y) = E_d(y,x)$, it suffices to prove $E_d(x,y) \le 1$ on $\Delta_{\le} := \{(x,y) \in \Delta : 0 \le x \le y\}$. We divide the integers $d \ge 3$ into three clean regimes: the infinite analytic tail $d \ge 30$ (Subsections~\ref{subsec:descartes}--\ref{subsec:tail}), the finite $1$D/single-point bridge $d \in \{9,\dots,29\}$, and the $2$D continuous certification $d \in \{3,\dots,8\}$ featuring the exact rational climax $d = 4$ (Subsection~\ref{subsec:finite-bridge}).
+
+\subsection{Descartes Cubic Reduction on \texorpdfstring{$u \in [1/d, 1/2]$}{u in [1/d, 1/2]} for All \texorpdfstring{$d \ge 7$}{d >= 7}}\label{subsec:descartes}
+
+Write $(x,y) \in \Delta_{\le}$ in polar coordinates $x = s u$, $y = s(1-u)$ with $s = x + y \in (0,1]$ and $u \in [0, 1/2]$.
+Then
+\[
+T_d(su, s(1-u)) \;=\; \frac{(1-u)^{Q_d}}{(1-u+\kappa_d u)^{b_d}} \cdot s^{\alpha_d} (1 - \lambda_d u s)^{b_d}.
+\]
+Maximizing $s \mapsto s^{\alpha_d}(1 - \lambda_d u s)^{b_d}$ over $s \in (0,1]$ yields the unique peak $s_1(u) = \min\bigl(1,\, \frac{\alpha_d}{\lambda_d u Q_d}\bigr) = \min\bigl(1,\, \frac{1}{du}\bigr)$.
+Decoupling the two terms over $s \in (0,1]$ gives $E_d(su, s(1-u)) \le m_d(u) + m_d(1-u)$, where $m_d(u) := T_d(s_1(u)u,\, s_1(u)(1-u))$.
+For $u \in [1/d, 1/2]$, both $s_1(u) = 1/(du) \le 1$ and $s_1(1-u) = 1/(d(1-u)) \le 1$; setting $r := (1-u)/u = e^t \in [1, d-1]$ ($t \in [0, \ln(d-1)]$) yields
+\begin{equation}\label{eq:gd-def}
+m_d(u) + m_d(1-u) \;=\; g_d(r) \;:=\; \frac{1}{2}(1+\kappa_d)^{b_d}\!\left[\frac{r^{\alpha_d}}{(1+\kappa_d/r)^{b_d}} + \frac{r^{-\alpha_d}}{(1+\kappa_d r)^{b_d}}\right]
+\;=\; \frac{1}{2}\bigl(e^{h_d(t)} + e^{h_d(-t)}\bigr),
+\end{equation}
+where $h_d(t) := \alpha_d t + b_d \ln\bigl(\frac{1+\kappa_d}{1+\kappa_d e^{-t}}\bigr)$ satisfies $h_d(0) = 0$ and $h_d'(t) = \alpha_d + \frac{b_d \kappa_d}{e^t + \kappa_d} = \frac{\alpha_d e^t + Q_d \kappa_d}{e^t + \kappa_d} > 0$.
+
+\begin{proposition}[Descartes Cubic Reduction for All $d \ge 7$]\label{prop:descartes}
+For every integer $d \ge 7$, $\max_{r \in [1, d-1]} g_d(r) = \max\bigl(1,\, g_d(d-1)\bigr)$.
+\end{proposition}
+\begin{proof}
+Differentiating \eqref{eq:gd-def} gives $\frac{d}{dt} g_d(e^t) = \frac{1}{2}\bigl(h_d'(t) e^{h_d(t)} - h_d'(-t) e^{h_d(-t)}\bigr)$, which has the exact sign of the odd function
+\[
+\Phi_d(t) \;:=\; \ln\frac{h_d'(t)}{h_d'(-t)} + h_d(t) - h_d(-t), \qquad \Phi_d(0) = 0.
+\]
+Setting $z := e^t + e^{-t} = r + 1/r \ge 2$ and differentiating $\Phi_d$ yields the exact even rational expression
+\[
+\Phi_d'(t) \;=\; \frac{N_1(z)}{D_1(z)} - \frac{N_2(z)}{D_2(z)} \;=\; \frac{P_d(z)}{D_1(z) D_2(z)},
+\]
+where $D_1(z) = \kappa z + (1 + \kappa^2) > 0$, $N_1(z) = (Q + \alpha)\kappa z + 2(\alpha + Q\kappa^2)$, $D_2(z) = \alpha Q \kappa^2 z^2 + \kappa(\alpha+Q)(\alpha+Q\kappa^2) z + (\alpha - Q\kappa^2)^2 + \kappa^2(\alpha+Q)^2 > 0$, and $N_2(z) = b\kappa\bigl((\alpha+Q\kappa^2) z + 2\kappa(\alpha+Q)\bigr)$ (dropping subscripts $d$).
+The numerator $P_d(z) = p_3 z^3 + p_2 z^2 + p_1 z + p_0$ is a cubic in $z$, hence $P_d(2+w) = c_3 w^3 + c_2 w^2 + c_1 w + c_0$ in $w = z - 2 \ge 0$ satisfies:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item $c_3 = p_3 = (Q + \alpha)\alpha Q \kappa^3 > 0$ (Lean~4 Theorem~\texttt{descartes\_cubic\_p3\_pos});
+\item $p_2 = \kappa^2(\alpha + Q\kappa^2)\bigl(b(b-1) + 6\alpha b + 6\alpha^2\bigr) > 0$ since $b = b_d \ge 1$ for all $d \ge 3$ (exact identity and strict positivity certified in Lean~4 Theorems~\texttt{\small descartes\_\allowbreak cubic\_\allowbreak p2\_\allowbreak identity} and \texttt{\small descartes\_\allowbreak cubic\_\allowbreak p2\_\allowbreak pos}), hence $c_2 = 6 p_3 + p_2 > 0$;
+\item At $w = 0$ ($z = 2$, $t = 0$), direct evaluation yields
+\[
+\Phi_d'(0) \;=\; 2 h_d'(0) + 2\frac{h_d''(0)}{h_d'(0)} \;=\; \frac{2}{h_d'(0)}\!\left[\left(\frac{Q}{d}\right)^2 - \frac{b\kappa}{(1+\kappa)^2}\right]
+\;=\; \frac{2 Q^2}{d^2 b\, h_d'(0)}\bigl(b - (d-1)^2 \kappa\bigr),
+\]
+using $h_d'(0) = Q/d$, $h_d''(0) = -b\kappa/(1+\kappa)^2$, and $1+\kappa = \frac{db}{(d-1)Q}$.
+Thus $c_0 < 0 \iff (d-1)^2 \kappa_d > b_d \iff -\ln d - (d-1)^2 \ln(1 - 1/d) > (d-2)\ln 2$.
+By the elementary series bound
+\begin{equation}\label{eq:log-series}
+-\frac{1}{d} - \frac{1}{2d^2} - \frac{1}{2d^3} \;<\; \ln\!\left(1 - \frac{1}{d}\right) \;<\; -\frac{1}{d} - \frac{1}{2d^2} \qquad (\forall\, d \ge 3),
+\end{equation}
+we have $-(d-1)^2\ln(1-1/d) > d - \frac{3}{2} + \frac{1}{2d^2} > d - \frac{3}{2}$, so $(d-1)^2\kappa_d > b_d$ follows from $\psi_1(d) := (1 - \ln 2) d - \ln d - (\frac{3}{2} - 2\ln 2) > 0$.
+For $d \ge 7$, $\psi_1'(d) = 1 - \ln 2 - 1/d \ge 1 - \ln 2 - 1/7 > 0$, while at $d = 7$, $\psi_1(7) = \frac{11}{2} - 5\ln 2 - \ln 7 > 0$ follows from $e > 27/10$ and $27^{11} > 224^2 \cdot 10^{11}$ (Lean~4 Theorem~\texttt{analytic\_tail\_integer\_thresholds}).
+\end{enumerate}
+Hence the shifted cubic $P_d(2+w)$ has sign pattern either $(-,+,+,+)$ or $(-,-,+,+)$—always \emph{exactly one} sign change.
+By Descartes' rule of signs, $\Phi_d'(t)$ has a unique positive root on $(0,\infty)$, so $\Phi_d(t)$ decreases from $0$ to a unique negative minimum and then strictly increases, crossing $0$ at most once on $(0,\infty)$.
+Therefore $g_d(e^t)$ is decreasing-then-increasing on $[0,\ln(d-1)]$, and its maximum is attained at an endpoint $r \in \{1, d-1\}$.
+\end{proof}
+
+\subsection{Elementary Analytic Tail Closure on \texorpdfstring{$u \in [0, 1/d]$}{u in [0, 1/d]} for All \texorpdfstring{$d \ge 30$}{d >= 30}}\label{subsec:tail}
+
+On $u \in [0, 1/d]$, $s_1(u) = 1$ and $s_1(1-u) = 1/(d(1-u))$, so $m_d(u) + m_d(1-u) = T_1(u) + T_2(u)$ where $T_1(u) := T_d(u, 1-u)$ and $T_2(u) := \frac{1}{2}(1+\kappa_d)^{b_d} r^{-\alpha_d} (1 + \kappa_d r)^{-b_d}$ with $r = (1-u)/u$. Note that $T_1(1/d) + T_2(1/d) = g_d(d-1)$, so proving $T_1(u) + T_2(u) \le 1$ on $[0, 1/d]$ simultaneously closes \emph{both} $[0, 1/d]$ and $[1/d, 1/2]$ (via Proposition~\ref{prop:descartes}).
+
+\begin{proposition}[Elementary Analytic Tail Closure for All $d \ge 30$]\label{prop:tail}
+For every integer $d \ge 30$ and every $u \in [0, 1/d]$, $T_1(u) + T_2(u) \le 1$.
+Consequently $E_d(x,y) \le 1$ on $\Delta$ for every integer $d \ge 30$.
+\end{proposition}
+\begin{proof}
+Fix $d \ge 30$, let $L := \ln d$ and $L_1 := \ln(d-1) < L$, and set $y := d u \in (0, 1]$ ($u = 0$ gives $1 + 0 = 1$).
+
+\textbf{Step 1 (Algebraic lower bound on $1 - T_1(y/d)$).}
+For $u \in (0, 1/d]$, $1 - (1-\kappa_d)u \in (0, 1]$ and $(\lambda_d + \kappa_d)u - \lambda_d u^2 \ge \bigl(\lambda_d\frac{d-1}{d} + \kappa_d\bigr)u$, so
+\[
+\frac{(1-u)(1-\lambda_d u)}{1 - (1-\kappa_d)u}
+= 1 - \frac{(\lambda_d + \kappa_d)u - \lambda_d u^2}{1 - (1-\kappa_d)u}
+\;\le\; \exp\!\left(-\Bigl(\lambda_d\frac{d-1}{d} + \kappa_d\Bigr)u\right).
+\]
+Multiplying by $(1-u)^{\alpha_d} \le e^{-\alpha_d u}$ yields $T_1(y/d) \le e^{-c_d y}$, where
+\[
+c_d \;:=\; \frac{1}{d}\!\left[\alpha_d + b_d\left(\lambda_d\frac{d-1}{d} + \kappa_d\right)\right] \;>\; 0.
+\]
+By $e^{-c_d y} \le 1 - (1 - e^{-c_d})y$ (convexity on $y \in [0,1]$) and $e^{-c_d} \le (1 + c_d)^{-1}$,
+\begin{equation}\label{eq:T1-lb}
+\frac{1 - T_1(y/d)}{y} \;\ge\; 1 - e^{-c_d} \;\ge\; \frac{c_d}{1 + c_d} \qquad (\forall\, y \in (0,1]).
+\end{equation}
+Using $b_d \lambda_d = d\alpha_d (b_d / Q_d)$ and $b_d / Q_d = \frac{d-2}{d-1}\frac{L}{L_1} > \frac{d-2}{d-1}$, we obtain $c_d > \frac{d-1}{d}\alpha_d$.
+By \eqref{eq:log-series}, $(d-1)\ln(1-1/d) > -(d-1)(\frac{1}{d}+\frac{1}{2d^2}+\frac{1}{2d^3}) = -1 + \frac{1}{2d} + \frac{1}{2d^3} > -1$, hence
+\begin{equation}\label{eq:alpha-lb}
+\alpha_d \;=\; \frac{\ln 2\cdot\bigl(L + (d-1)\ln(1-1/d)\bigr)}{L\, L_1} \;>\; \frac{\ln 2\cdot (L - 1)}{L\, L_1} \;>\; \frac{\ln 2\cdot (L - 1)}{L^2}.
+\end{equation}
+Since $(d-1)/d$ and $(L-1)/L$ are strictly increasing, for all $d \ge 30$ we have $c_d > K_c / L$, where $K_c := \frac{29}{30}\ln 2 \cdot \frac{\ln 30 - 1}{\ln 30}$.
+
+\textbf{Step 2 (Exact slope upper bound on $T_2(y/d)/y$).}
+Substituting $u = y/d$ and $1 - u \ge (d-1)/d$ gives
+\[
+\frac{T_2(y/d)}{y} \;=\; \frac{1}{2}(1+\kappa_d)^{b_d} \frac{y^{Q_d - 1}}{(d-y)^{\alpha_d}\bigl(y + \kappa_d(d-y)\bigr)^{b_d}}
+\;\le\; \frac{1}{2}(1+\kappa_d)^{b_d} \frac{y^{Q_d - 1}}{(d-1)^{\alpha_d}\bigl(y + (1-\lambda_d)\bigr)^{b_d}}.
+\]
+The derivative of $\ln\bigl(y^{Q_d - 1}/(y + 1 - \lambda_d)^{b_d}\bigr)$ has numerator $(Q_d - 1)(1-\lambda_d) - (1-\alpha_d)y \ge (Q_d - 1)(1-\lambda_d) - 1$.
+From \eqref{eq:log-series}, $1 - \lambda_d = (d-1)\kappa_d > \frac{d - 3/2 - L}{(d-1)L}$, so $(Q_d - 1)(1-\lambda_d) > 1$ follows from $\psi_2(d) := (\ln 2) d - L^2 - (1 + \ln 2)L - \frac{3}{2}\ln 2 > 0$.
+For $d \ge 24$, $\psi_2'(d) = \ln 2 - (2L + 1 + \ln 2)/d > 0$ (as $(2L + 1 + \ln 2)/d$ is strictly decreasing and $< 0.34 < \ln 2$ at $d = 24$), and $\psi_2(24) > 0$ (Suite~6 and Lean~4 Theorem~\texttt{analytic\_tail\_integer\_thresholds}).
+Thus $y^{Q_d - 1}/(y + 1 - \lambda_d)^{b_d}$ is strictly increasing on $(0,1]$ for all $d \ge 24$, achieving its maximum at $y = 1$:
+\begin{equation}\label{eq:T2-ub}
+\frac{T_2(y/d)}{y} \;\le\; \frac{1}{2}(d-1)^{-\alpha_d}\left(\frac{1 + \kappa_d}{2 - \lambda_d}\right)^{b_d} \qquad (\forall\, d \ge 24,\; y \in (0,1]).
+\end{equation}
+
+\textbf{Step 3 (Exponential comparison for all $d \ge 30$).}
+By \eqref{eq:alpha-lb}, $\alpha_d L_1 > \ln 2 - (\ln 2)/L$, so $(d-1)^{-\alpha_d} = e^{-\alpha_d L_1} < \frac{1}{2} e^{(\ln 2)/L}$.
+By \eqref{eq:log-series}, $-(d-1)^2\ln(1-1/d) < d - \frac{3}{2} + \frac{1}{2d} < d - 1 + L$, giving $1 - \lambda_d = (d-1)\kappa_d < 1/L_1 \le 1/\ln 29$ for $d \ge 30$.
+Using $\frac{1+\kappa_d}{2-\lambda_d} = 1 - \frac{(d-2)\kappa_d}{1+(d-1)\kappa_d} \le \exp\bigl(-\frac{(d-2)\kappa_d}{1+(d-1)\kappa_d}\bigr)$ and $b_d(d-2)\kappa_d > (\frac{d-2}{d-1})^2 \ln 2 \cdot \frac{d - 3/2 - L}{L^2}$, we obtain for all $d \ge 30$:
+\[
+\frac{T_2(y/d)}{y} \;<\; \frac{1}{4}\exp\!\left(\frac{\ln 2}{L} - E(d)\right),
+\qquad
+E(d) \;:=\; C_{\mathrm{fac}}\ln 2 \cdot \frac{d - 3/2 - L}{L^2},
+\qquad
+C_{\mathrm{fac}} := \frac{(28/29)^2}{1 + 1/\ln 29}.
+\]
+Meanwhile, $(1 + c_d)/(4 c_d) = \frac{1}{4} + \frac{1}{4 c_d} < \frac{L}{4 K_c}(1 + K_c / \ln 30) =: K_{\mathrm{rhs}} L$.
+Therefore \eqref{eq:T2-ub} is strictly smaller than \eqref{eq:T1-lb} whenever
+\[
+\psi_3(d) \;:=\; E(d) - \frac{\ln 2}{L} - \ln(K_{\mathrm{rhs}} L) \;>\; 0.
+\]
+Direct differentiation gives $E'(d) = C_{\mathrm{fac}}\ln 2 \cdot \frac{L^2 - 2L + (3L + L^2)/d}{L^4} > C_{\mathrm{fac}}\ln 2 \cdot \frac{L-2}{L^3}$ and $\frac{d}{dd}\bigl(\frac{\ln 2}{L} + \ln(K_{\mathrm{rhs}} L)\bigr) < \frac{1}{d L}$, so $\psi_3'(d) > \frac{1}{d L^3}\psi_4(d)$ where $\psi_4(d) := C_{\mathrm{fac}}\ln 2 \cdot d(L - 2) - L^2$.
+For all $d \ge 30$, $\psi_4'(d) = C_{\mathrm{fac}}\ln 2 \cdot (L - 1) - 2L/d$ is strictly increasing and positive at $d = 30$ ($1.1963 > 0.2267$, Suite~6), $\psi_4(30) > 0$ ($20.9428 > 11.5681$, Suite~6 and Lean~4 Theorem~\texttt{analytic\_tail\_integer\_thresholds}), and $\psi_3(30) > 0$ ($E(30) \ge 1.080944 > 0.920424 \ge \mathrm{RHS}(30)$, Suite~6).
+Thus $\psi_3(d) > 0$ for every integer $d \ge 30$, completing the proof.
+\end{proof}
+
+\subsection{Zero-Float Finite Bridge (\texorpdfstring{$d = 3\dots 29$}{d = 3..29}) and Exact Rational Climax \texorpdfstring{$d = 4$}{d = 4}}\label{subsec:finite-bridge}
+
+The remaining $27$ dimensions $d \in \{3,\dots,29\}$ are certified with zero floating-point arithmetic in our standalone Python~3 verifier (\texttt{verify\_mb27\_l48\_alld\_t52\_v1\_20261226.py}, fixed-point scale $S = 2^{52}$ with $12$-bit internal guard precision and certified rational $\ln(2),\dots,\ln(30)$ and $\exp$ Taylor enclosures):
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt,topsep=3pt]
+\item \textbf{Single-point closure ($d = 18,\dots,29$, Suite~5):}
+For each of these $12$ dimensions, Proposition~\ref{prop:descartes} reduces $[1/d, 1/2]$ to $g_d(d-1)$, and direct evaluation certifies $(Q_d - 1)(1 - \lambda_d) > 1 - \alpha_d$ together with $\frac{1}{2}(d-1)^{-\alpha_d}(\frac{1+\kappa_d}{2-\lambda_d})^{b_d} < \frac{c_d}{1+c_d}$ (e.g., at $d=18$: monotonicity margin $\ge 0.033001 > 0$, slope UB $0.126946 < 0.137866$ LB; at $d=29$: $0.088484 < 0.126997$).
+
+\item \textbf{Descartes + $1$D monotone interval closure ($d = 9,\dots,17$, Suite~4):}
+Proposition~\ref{prop:descartes} again closes $[1/d, 1/2]$ to $g_d(d-1)$. On $[0, \delta_d]$ ($\delta_d = \frac{1}{20 d}$), the corner inequality
+\[
+\frac{1 - T_1(u)}{u} \ge \frac{c_{\mathrm{cor}}}{1 + c_{\mathrm{cor}}\delta_d}
+\;>\; \frac{1}{2}\left(\frac{1+\kappa_d}{\kappa_d}\right)^{b_d} \frac{\delta_d^{Q_d - 1}}{(1-\delta_d)^{Q_d}} \ge \frac{T_2(u)}{u}
+\]
+(where $c_{\mathrm{cor}} := \alpha_d + b_d(\lambda_d(1-\delta_d) + \kappa_d)$) holds strictly for every $d \in \{9,\dots,17\}$.
+On $[\delta_d, 1/d]$, Remark~\ref{rem:Td-props}(1) implies $T_1(u) = T_d(u,1-u)$ is strictly decreasing and $T_2(u)$ is strictly increasing, so every interval $[u_L, u_U]$ satisfies $\max_{[u_L, u_U]} (T_1 + T_2) \le T_1(u_L) + T_2(u_U) < 1$. Adaptive bisection closes all $9$ dimensions in $248$ total segments (Table~\ref{tab:bridge-1d}).
+
+\item \textbf{Three-zone $2$D continuous certification ($d = 3,\dots,8$, Suite~3, featuring $d = 4$ $\T_{5/2}$):}
+For each $d \in \{3,4,5,6,7,8\}$, we partition $\Delta_{\le}$ into three regions (Figure~\ref{fig:mb27}(a)):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \emph{Analytic corner wedge $W_d = \{0 \le x \le \delta_d,\; 4/5 \le y \le 1-x\}$:} Using $T_d(x,y) \le T_d(x,1-x) \le 1 - \frac{c_{\mathrm{cor}}}{1+c_{\mathrm{cor}}\delta_d} x$ and $T_d(y,x) \le T_d(4/5, x) \le x^{Q_d}\bigl(\frac{1 - \frac{4}{5}\lambda_d}{\frac{4}{5}\kappa_d}\bigr)^{b_d}$, the strict inequality $\delta_d^{Q_d-1}\bigl(\frac{1-\frac{4}{5}\lambda_d}{\frac{4}{5}\kappa_d}\bigr)^{b_d} < \frac{c_{\mathrm{cor}}}{1+c_{\mathrm{cor}}\delta_d}$ certifies $E_d(x,y) \le 1$ on all of $W_d$.
+\item \emph{Strict-concavity Hessian box $B_d = [1/d - h_d,\, 1/d + h_d]^2$:} Computing exact interval enclosures of $(E_d)_{xx}, (E_d)_{yy}, (E_d)_{xy}$ from $\partial^2 (\ln T_d)$ across a uniform sub-grid of $B_d$ certifies $(E_d)_{xx} < 0$, $(E_d)_{yy} < 0$, and $(E_d)_{xx}(E_d)_{yy} - (E_d)_{xy}^2 > 0$ everywhere on $B_d$. By Sylvester's criterion and Remark~\ref{rem:Td-props}(2), $E_d$ is strictly concave on $B_d$ with unique maximum $E_d(1/d, 1/d) = 1$.
+\item \emph{Adaptive $2$D monotone quadtree on $\Delta_{\le} \setminus (B_d \cup W_d)$:} By Remark~\ref{rem:Td-props}(1), on every clipped rectangle $[x_L, c_{xU}] \times [c_{yL}, c_{yU}]$, $\max E_d \le T_d(x_L, c_{yU}) + T_d(c_{yL}, c_{xU})$. Adaptive bisection certifies every tile strictly below $1$ across all six dimensions ($22{,}615$ tiles total; for the exact rational climax $d = 4$, $Q_4 = 3/2$ is exact, $h_4 = 1/24$, $\delta_4 = 1/64$, and $2{,}868$ tiles certify $\max E_4 \le 0.99999983 < 1$; see Table~\ref{tab:bridge-2d}).
+\end{itemize}
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Zero-float $52$-bit fixed-point $2$D continuous certification of $E_d(x,y) \le 1$ on $\Delta$ for $d \in \{3,\dots,8\}$ (Suite~3).}\label{tab:bridge-2d}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$d$ & $q_*^{\Lma}(d)$ & $h_d$ & $\max (E_d)_{xx}$ & $\min \det(\nabla^2 E_d)$ & Corner $\delta_d$ (Ratio) & Tiles & $\max$ Tile UB \\
+\midrule
+$3$ & $\log_3 12 \approx 2.26186$ & $1/24$ & $-0.616835$ & $+0.102511$ & $1/256$ ($0.7299$) & $7{,}343$ & $0.99999998$ \\
+$\mathbf{4}$ & $\mathbf{5/2 = 2.50000}$ & $\mathbf{1/24}$ & $\mathbf{-0.718552}$ & $\mathbf{+0.055574}$ & $\mathbf{1/64}$ ($\mathbf{0.8333}$) & $\mathbf{2{,}868}$ & $\mathbf{0.99999983}$ \\
+$5$ & $1+4\log_5 2 \approx 2.72271$ & $1/32$ & $-1.044517$ & $+0.504744$ & $1/64$ ($0.6882$) & $2{,}742$ & $0.99999996$ \\
+$6$ & $1+5\log_6 2 \approx 2.93426$ & $1/40$ & $-1.338138$ & $+1.038881$ & $1/64$ ($0.5971$) & $2{,}723$ & $0.99999997$ \\
+$7$ & $1+6\log_7 2 \approx 3.13724$ & $1/56$ & $-2.399516$ & $+5.206291$ & $1/64$ ($0.5395$) & $3{,}554$ & $0.99999984$ \\
+$8$ & $10/3 \approx 3.33333$ & $1/64$ & $-2.788262$ & $+7.089036$ & $1/64$ ($0.5041$) & $3{,}385$ & $0.99999997$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Zero-float Descartes + $1$D monotone certification for $d \in \{9,\dots,17\}$ (Suite~4, $248$ total segments).}\label{tab:bridge-1d}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+Dimension $d$ & $9$ & $10$ & $11$ & $12$ & $13$ & $14$ & $15$ & $16$ & $17$ \\
+\midrule
+$1$D Segments & $129$ & $33$ & $23$ & $15$ & $14$ & $10$ & $8$ & $8$ & $8$ \\
+$\max$ Segment UB & $0.999997$ & $0.999992$ & $0.999258$ & $0.999955$ & $0.998753$ & $0.999360$ & $0.998332$ & $0.997538$ & $0.996871$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-alld} and Corollary~\ref{cor:ambient}]
+We induct on $d \ge 2$. The base case $d = 2$ ($q_*^{\Lma}(2) = 2$) is the classical $3$-term $\T_2$-Ptolemy inequality $\sqrt{AD} \le \sqrt{b_0 c_0} + \sqrt{b_1 c_1}$ on $\Lma_2^{4,\mathrm{ma}}$ \cite{MaMB18,MaMB19}.
+For the inductive step from $d-1$ to $d \ge 3$, let $f \in \Lma_d^{2d,\mathrm{ma}}$.
+If $A = 0$ or $D = 0$, the target inequality $(AD)^{1/q_d} \le \sum_{i=0}^{d-1}(b_i c_i)^{1/q_d}$ is trivial.
+If $A, D > 0$ and $b_r c_r = 0$ for some $r \in X$, relabeling $r \leftrightarrow d-1$ and applying Theorem~\ref{thm:degen-drop} drops $f$ to a primal minor in $\Lma_{d-1}^{2d-2,\mathrm{ma}}$, which by the inductive hypothesis and Lemma~\ref{lem:mono-gaps}(1) satisfies the strictly stronger $\T_{q_{d-1}}$ inequality.
+If $A, D, b_i, c_i > 0$ for all $i \in X$, Theorem~\ref{thm:holder-red} gives \eqref{eq:Ed-reduction}, and Proposition~\ref{prop:descartes}, Proposition~\ref{prop:tail}, and the zero-float bridge of Subsection~\ref{subsec:finite-bridge} establish $E_d(x,y) \le 1$ on $\Delta$ for every $d \ge 3$.
+Thus $(AD)^{1/q_d} \le \sum_{i=0}^{d-1}(b_i c_i)^{1/q_d}$ holds unconditionally; permuting $[2d]$ yields all $d+1$ inequalities in \eqref{eq:Tq-def}, and contracting/restricting handles all shorter Pl\"ucker relations via $q_*^{\Lma}(k-1) \le q_*^{\Lma}(d)$.
+Global sharpness at every $d \ge 2$ follows from the one-sided symmetric extremizer of \cite{MaMB19} attaining $AD / (b_0 c_0) \to d \cdot 2^{d-1} = d^{q_*^{\Lma}(d)}$.
+Corollary~\ref{cor:ambient} follows directly from minor closure of $\Lma_d^{N,\mathrm{ma}}$ \cite{BH2020}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:interior-family}: Explicit Strict-Interior Family for \texorpdfstring{$d=4$}{d=4}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interior-family}]
+Fix $t \ge 4$. All eight orbit parameters in \eqref{eq:ft-def} are strictly positive, so $\supp(f_t) = \binom{[8]}{4}$ is the complete uniform matroid $U_{4,8}$ (automatically M-convex).
+By Br\"and\'en--Huh \cite[Theorem~2.25]{BH2020}, $f_t \in \intc(\Lma_4^{8,\mathrm{ma}})$ if and only if each of the $\binom{8}{2} = 28$ quadratic partial-derivative Hessians $H_{ij} := \nabla^2(\partial_i \partial_j f_t)$ ($0 \le i < j \le 7$) has exact strict Sylvester inertia $(1,0,5)$.
+Under $S_4(X)\times S_3(Z)$, the $28$ pairs partition into five orbits, represented by $(0,1)$ [size $6$], $(0,4)$ [size $4$], $(0,5)$ [size $12$], $(4,5)$ [size $3$], and $(5,6)$ [size $3$].
+Decomposing each $6\times 6$ Hessian into its zero-sum orthogonal eigenspaces on $X$-blocks and $Z$-blocks (every eigenvalue on which is strictly negative, namely $-A, -b, -u, -V, -W, -\tilde{v}, -c, -D < 0$) leaves a $2\times 2$ or $3\times 3$ symmetric reduced block whose strict Lorentzian inertia is equivalent to a single strict polynomial inequality:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item \textbf{Orbit $H_{01}$ ($XX$):} Reduced $3\times 3$ block on $\bigl(\frac{e_2+e_3}{\sqrt{2}},\, e_4,\, \frac{e_5+e_6+e_7}{\sqrt{3}}\bigr)$ has top-left $2\times 2$ determinant $-2b^2 < 0$, so inertia $(1,0,2)$ holds iff
+\[
+\det = 12 u V - 3 V^2 - 4 W \;=\; t^2 \;>\; 0 \qquad (\forall\, t \ge 1).
+\]
+\item \textbf{Orbit $H_{04}$ ($X4$):} Reduced $2\times 2$ block $\left(\begin{smallmatrix} 2b & 3V \\ 3V & 2\tilde{v} \end{smallmatrix}\right)$ has inertia $(1,0,1)$ iff
+\[
+9 V^2 - 4 \tilde{v} \;=\; t^2\bigl(144(t-1)^2 + 72(t-1) + 33\bigr) \;>\; 0 \qquad (\forall\, t \ge 1).
+\]
+\item \textbf{Orbit $H_{05}$ ($XZ$):} Reduced $3\times 3$ block on $\bigl(\frac{e_1+e_2+e_3}{\sqrt{3}},\, e_4,\, \frac{e_6+e_7}{\sqrt{2}}\bigr)$ has top-left $2\times 2$ determinant $-3V^2 < 0$, so inertia $(1,0,2)$ holds iff (with $s := t - 1 \ge 0$)
+\[
+12 V W \tilde{v} - 4 u \tilde{v}^2 - 3 V^2 \;=\; 432 s^7 + 3168 s^6 + 9648 s^5 + 15792 s^4 + 14952 s^3 + 8133 s^2 + 2322 s + 261 \;>\; 0.
+\]
+\item \textbf{Orbit $H_{56}$ ($ZZ$):} Reduced $3\times 3$ block on $\bigl(\frac{e_0+e_1+e_2+e_3}{2},\, e_4,\, e_7\bigr)$ has trailing $2\times 2$ determinant $-D^2 < 0$, so inertia $(1,0,2)$ holds iff
+\[
+t(8 \tilde{v} - 3 W D) \;=\; 12 t^2 (t - 3) \;>\; 0 \qquad (\forall\, t \ge 4).
+\]
+\item \textbf{Orbit $H_{45}$ ($4Z$):} Reduced $2\times 2$ block $\left(\begin{smallmatrix} 3V & 2\sqrt{2}\,\tilde{v} \\ 2\sqrt{2}\,\tilde{v} & D \end{smallmatrix}\right)$ has inertia $(1,0,1)$ iff (with $s := t - 1 \ge 0$)
+\begin{align*}
+t(8 \tilde{v}^2 - 3 V D) &= 10368 s^7 + 58752 s^6 + 139392 s^5 + 178560 s^4 \\
+&\quad + 132096 s^3 + 55536 s^2 + 11964 s + 972 \;>\; 0.
+\end{align*}
+\end{enumerate}
+All five polynomial identities and strict positivities for $t \ge 4$ are machine-checked in pure-\texttt{Init} Lean~4 (Theorems~\texttt{d4\_interior\_family\_H01\_pos}--\texttt{d4\_interior\_family\_H45\_pos}), and exact rational Bunch--Kaufman elimination independently verifies inertia $(1,0,5)$ on all $4 \times 28 = 112$ primal $6\times 6$ Hessians at $t \in \{4, 10, 100, 1000\}$ ($D \in \{29,\, 154/5,\, 797/25,\, 7997/250\} \to 32^-$) in Suite~2.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+% Left panel: 2D three-zone certification geometry on Delta_<= for d=4
+\begin{scope}[xshift=0cm, scale=4.2]
+  % Triangle Delta_<=: (0,0) - (0.5, 0.5) - (0,1)
+  \fill[blue!8] (0,0) -- (0.5,0.5) -- (0,1) -- cycle;
+  % Corner wedge W_4: x <= 1/64 (exaggerated slightly visually for clarity with label), y >= 0.8
+  \fill[orange!35] (0,0.8) -- (0.045,0.8) -- (0.045,0.955) -- (0,1) -- cycle;
+  % Hessian box B_4 around (0.25, 0.25): [0.25-h, 0.25+h]^2 clipped to x <= y
+  \fill[teal!35] (0.208,0.208) -- (0.292,0.292) -- (0.208,0.292) -- cycle;
+  % Quadtree visual grid lines in remainder
+  \draw[blue!30, very thin] (0,0.5) -- (0.5,0.5);
+  \draw[blue!30, very thin] (0.25,0.25) -- (0.25,0.75);
+  \draw[blue!30, very thin] (0,0.25) -- (0.25,0.25);
+  \draw[blue!30, very thin] (0.125,0.125) -- (0.125,0.875);
+  \draw[blue!30, very thin] (0,0.75) -- (0.25,0.75);
+  % Triangle outline
+  \draw[thick] (0,0) -- (0.5,0.5) -- (0,1) -- cycle;
+  % Axes
+  \draw[-{Latex[length=1.8mm]}] (-0.03,0) -- (0.62,0) node[right, font=\footnotesize] {$x$};
+  \draw[-{Latex[length=1.8mm]}] (0,-0.03) -- (0,1.08) node[above, font=\footnotesize] {$y$};
+  % Special points
+  \fill[red!75!black] (0.25,0.25) circle (0.015);
+  \fill[red!75!black] (0,1) circle (0.015) node[right, font=\scriptsize, black] {$\,(0,1)$};
+  % Annotations (placed cleanly outside triangle edges with leader arrows!)
+  \node[font=\scriptsize, text=orange!65!black, right] at (0.20,0.92) {$W_4$: corner wedge};
+  \draw[orange!65!black, thin, ->] (0.20,0.92) -- (0.045,0.89);
+  \node[font=\scriptsize, text=blue!65!black, right] at (0.40,0.68) {Quadtree ($2{,}868$ tiles)};
+  \draw[blue!65!black, thin, ->] (0.40,0.68) -- (0.20,0.58);
+  \node[font=\scriptsize, text=teal!65!black, right] at (0.40,0.26) {$B_4$: $\nabla^2 E_4 \prec 0$};
+  \draw[teal!65!black, thin, ->] (0.40,0.26) -- (0.27,0.26);
+  \node[font=\scriptsize, black, right] at (0.38,0.14) {$(1/4,1/4)$};
+  \draw[red!70!black, thin, ->] (0.38,0.14) -- (0.265,0.235);
+  \node[font=\scriptsize, rotate=-45] at (0.31,0.75) {$x+y=1$};
+  \node[font=\scriptsize, rotate=45] at (0.38,0.44) {$x=y$};
+  \node[font=\footnotesize\bfseries] at (0.38,-0.14) {(a) $d=4$ three-zone closure on $\Delta_{\le}$};
+\end{scope}
+
+% Right panel: Critical exponent curve q_*^L(d) = 1 + (d-1) log_d 2 and three proof regimes
+\begin{scope}[xshift=6.0cm, yshift=0cm]
+  \fill[blue!7] (0,0) rectangle (1.32,4.2);        % d = 2..8
+  \fill[teal!8] (1.32,0) rectangle (5.94,4.2);     % d = 8..29
+  \fill[orange!10] (5.94,0) rectangle (7.3,4.2);   % d >= 30
+  \draw[dashed, gray] (1.32,0) -- (1.32,4.2);
+  \draw[dashed, gray] (5.94,0) -- (5.94,4.2);
+  % Axes: x = (d-2)*0.22, y = (q - 1.5)*0.65
+  \draw[-{Latex[length=2mm]}] (0,0) -- (7.45,0) node[right, font=\footnotesize] {$d$};
+  \draw[-{Latex[length=2mm]}] (0,0) -- (0,4.35) node[above, font=\footnotesize] {$q_*^{\Lma}(d)$};
+  % Y ticks: q=2, 3, 4, 5, 6, 7 (clean even spacing!)
+  \foreach \q/\lbl in {2/2, 3/3, 4/4, 5/5, 6/6, 7/7} {
+    \pgfmathsetmacro{\yy}{(\q-1.5)*0.65}
+    \draw (-0.08,\yy) -- (0.08,\yy);
+    \node[left, font=\scriptsize] at (-0.08,\yy) {$\lbl$};
+  }
+  % X ticks: d=2, 4, 8, 16, 30
+  \foreach \dd in {2, 4, 8, 16, 30} {
+    \pgfmathsetmacro{\xx}{(\dd-2)*0.22}
+    \draw (\xx,-0.08) -- (\xx,0.08);
+    \node[below, font=\scriptsize] at (\xx,-0.08) {$\dd$};
+  }
+  \draw[very thick, blue!70!black]
+    (0.00, 0.325) -- (0.22, 0.495) -- (0.44, 0.650) -- (0.66, 0.795) -- (0.88, 0.932)
+    -- (1.32, 1.192) -- (1.76, 1.436) -- (2.20, 1.669) -- (3.08, 2.113)
+    -- (3.96, 2.533) -- (5.06, 3.034) -- (6.16, 3.517) -- (7.04, 3.891);
+  % Highlight exact rational power-of-2 points d=2, 4, 8, 16
+  \fill[red!75!black] (0.00, 0.325) circle (1.8pt);
+  \fill[red!75!black] (0.44, 0.650) circle (2.4pt);
+  \fill[red!75!black] (1.32, 1.192) circle (1.8pt);
+  \fill[red!75!black] (3.08, 2.113) circle (1.8pt);
+  \node[font=\scriptsize, red!70!black, right] at (1.55, 0.45) {$d=4:\, \T_{5/2}$};
+  \draw[red!70!black, thin, ->] (1.55, 0.45) -- (0.52, 0.62);
+  \node[font=\scriptsize, red!70!black, right] at (1.75, 1.05) {$d=8:\, \T_{10/3}$};
+  \draw[red!70!black, thin, ->] (1.75, 1.05) -- (1.40, 1.17);
+  \node[font=\scriptsize, red!70!black, right] at (3.30, 1.92) {$d=16:\, \T_{19/4}$};
+  % Regime labels
+  \node[font=\scriptsize, align=center, text=blue!65!black] at (0.66, 3.72) {$2$D\\$d=3..8$};
+  \node[font=\scriptsize, align=center, text=teal!65!black] at (3.63, 3.72) {Descartes + $1$D / 1-pt\\$d = 9,\dots,29$};
+  \node[font=\scriptsize, align=center, text=orange!65!black] at (6.65, 2.15) {Analytic\\tail\\$d \ge 30$};
+  \node[font=\footnotesize\bfseries] at (3.65,-0.59) {(b) All-$d$ sharp exponent $q_*^{\Lma}(d) = 1+(d-1)\log_d 2$};
+\end{scope}
+\end{tikzpicture}
+\caption{\textbf{(a)} Three-zone zero-float continuous certification of $E_4(x,y) \le 1$ on $\Delta_{\le}$: analytic corner wedge $W_4$, strict-concavity Hessian box $B_4$ around $(1/4,1/4)$, and $2{,}868$ monotone quadtree tiles. \textbf{(b)} Globally sharp all-dimensional exponent $q_*^{\Lma}(d) = 1 + (d-1)\log_d 2$ across the three proof regimes ($d=3\dots 8$, $d=9\dots 29$, and analytic tail $d \ge 30$), highlighting exact rational values at powers of $2$ (climax $d = 4$: $\T_{5/2}$).}\label{fig:mb27}
+\end{figure}
+
+\section{Dual-Engine Machine Audit, Reproducibility, and Scope Boundary}
+
+Every algebraic identity, exact integer bracket, rational Sylvester inertia, $2$D/$1$D interval enclosure, and analytic tail threshold in this paper is independently verified by two zero-dependency engines (Table~\ref{tab:audit}), reproducible in a single command via \texttt{python3 run\_python\_lean\_mb27\_v1\_20261226.py}.
+
+\begin{table}[t]
+\centering
+\caption{Dual-engine machine audit summary for Module M-B27 (v1.0.0, 2026-12-26).}\label{tab:audit}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Audit Engine & Artifact & Verified Scope & Fingerprint / Status \\
+\midrule
+Zero-Float Python~3 & \texttt{verify\_mb27\_...\_v1\_20261226.py} & $6/6$ suites (\texttt{-I -W error}, $0$-Diff) & \texttt{ef533415...6d8f40bd} \\
+Pure-\texttt{Init} Lean~4.37.1 & \texttt{MB27\_L48\_AllD\_T52\_Kernel\_V1.lean} & $14/14$ theorems ($0$ imports) & \texttt{821b803b...076047be} \\
+Lean Axiom Audit & \texttt{\#print axioms} ($14$ theorems) & $0$ \texttt{sorryAx}, $0$ \texttt{ofReduceBool} & \texttt{EXIT 0} ($0$ warnings) \\
+Strict-Interior $d=4$ & Suite~2 + Lean Thms.~9--13 & $112$ Hessians $(1,0,5)$ ($t \ge 4$) & $D(t) = 32 - 12/t \to 32$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Scope Boundary: One-Sided $\Lma_d^{2d,\mathrm{ma}}$ vs.\ Dual-Stable $\Dcone_d^{2d}$]
+Theorem~\ref{thm:main-alld} completely resolves the sharp triangular hyperfield inclusion for the \emph{one-sided} multiaffine Lorentzian cone $\Lma_d^{2d,\mathrm{ma}}$ in \emph{all} dimensions $d \ge 2$.
+Because $\Dcone_d^{2d} \subsetneq \Lma_d^{2d,\mathrm{ma}}$, Theorem~\ref{thm:main-alld} also yields the valid inclusion $\PP\Dcone_d^{2d} \subseteq \bigcup_M \Gr_M^{\mathrm{str}}(\T_{q_*^{\Lma}(d)})$, but this exponent is not sharp on $\Dcone_d^{2d}$ for $d \ge 3$ ($q_*^{\Dcone}(3) = 2 < \log_3 12$; $q_*^{\Dcone}(4) = \log_4(64/3) < 5/2$). Determining the exact critical exponent $q_*^{\Dcone}(d)$ on the dual-stable subcone $\Dcone_d^{2d}$ for $d \ge 5$ requires incorporating the dual Hessian constraints of $f^*$ and remains a compelling open problem.
+\end{remark}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BH2020}
+P.~Br\"and\'en and J.~Huh, \emph{Lorentzian polynomials}, Ann.\ of Math.\ (2) \textbf{192} (2020), no.~3, 821--891.
+
+\bibitem{BHKL2025}
+M.~Baker, J.~Huh, M.~Kummer, and O.~Lorscheid, \emph{Lorentzian polynomials and matroids over triangular hyperfields 1: Algebraic aspects}, arXiv:2508.02907 (2025).
+
+\bibitem{BHKL2026}
+M.~Baker, J.~Huh, M.~Kummer, and O.~Lorscheid, \emph{Lorentzian polynomials and matroids over triangular hyperfields 2: Analytic aspects}, arXiv:2607.15375 (2026).
+
+\bibitem{MaMB18}
+N.~Ma, \emph{Sharp Exponential Separation of Lorentzian Siu--Lazarsfeld Constants ($2^{d-1}$ vs.\ $d$), Unconditional Global Rigidity and $\T_2$-Strong Pl\"ucker Representation on $\Dcone_3^6$, and Critical Dimension Transitions for Dual-Stable Lorentzian Cones}, Module M-B18 v2.0.0, Zenodo, \href{https://doi.org/10.5281/zenodo.25501404}{10.5281/zenodo.25501404} (2026).
+
+\bibitem{MaMB19}
+N.~Ma, \emph{Rescaled Square-Root Ptolemy Bounds and Symmetric Extremizers for One-Sided Multiaffine Lorentzian Polynomials}, Module M-B19, Quantum Narrative School Preprint Series (2026).
+
+\bibitem{MaMB20}
+N.~Ma, \emph{Sharp Triangular Hyperfield Representation of One-Sided Multiaffine Lorentzian Cubics: $\PP\Lma_3^{6,\mathrm{ma}} \subseteq \bigcup_M \Gr_M^{\mathrm{str}}(\T_{\log_3 12})$ and $2$-Term $\T_2$-Rigidity}, Module M-B20 v1.0.0, Quantum Narrative School Preprint Series (2026).
+
+\bibitem{MaMB24}
+N.~Ma, \emph{Critical Triangular Hyperfield $\T_{\log_4(64/3)}$ on $\Dcone_4^8$: All-Degenerate-Strata $\T_2$-Rigidity, Zero-Symmetry $70$D $\to$ $11$-Variable Schur Reduction, $r=1$ Continuous $1$D Tangent Closure, and Inner-Core $2$D Sup-Convolution}, Module M-B24 v2.0.0, Quantum Narrative School Preprint Series (2026).
+\end{thebibliography}
+
+\end{document}

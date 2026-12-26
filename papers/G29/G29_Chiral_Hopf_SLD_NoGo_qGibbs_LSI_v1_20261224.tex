@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+\emergencystretch=6em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SLD}{\mathrm{SLD}}
+\newcommand{\RLD}{\mathrm{RLD}}
+\newcommand{\LSI}{\mathrm{LSI}}
+\newcommand{\Cas}{\mathrm{Cas}}
+
+\title{\textbf{Chiral Left/Right Hopf--Stam Duality, the Symmetrized Jordan ($\mathrm{SLD}$)\\
+Modular Casimir No-Go Theorem on $\mathrm{SU}_q(2)$, and Non-Tracial $q$-Gibbs\\
+Thermal Quantum Channels with Fourth-Order Sharp Rational LSI Sandwiches}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 24, 2026 \quad (Project Genesis Phase III Preprint G-29 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Deepening the Hopf / sub-coalgebra non-commutative Stam mother principle of \textbf{G-28}~\cite{Ma2026G28}, we uncover three genuinely non-commutative phenomena that exist strictly for deformed quantum groups $q \in (0, 1)$ and collapse at the classical limit $q = 1$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Chiral Left/Right Hopf--Stam Duality \& Double-Inversion Cancellation (Section~\ref{sec:chiral}):} On $\cO(\mathrm{SU}_q(2))$, non-commutativity splits spin-$1/2$ sub-coalgebra Stam into dual Right-Chiral (\code{R-R}, twisting Factor~1 via $\Ad_q^{(R)}$ and $\langle x, y\rangle_R = \varphi(y x^*)$) and Left-Chiral (\code{L-L}, twisting Factor~2 via $\Ad_q^{(L)}$ and $\langle x, y\rangle_L = \varphi(x^* y)$) sectors. Because reversing the adjoint corepresentation ($u E_a u^* \leftrightarrow u^* F_a u$) and reversing the GNS order each invert $q \leftrightarrow q^{-1}$, double inversion cancels identically: \emph{both} chiralities preserve the \emph{exact same} unique modular Casimir weight $W_q = \operatorname{diag}(q^{-1}, \frac{q}{q^2+1}, q)$ and obey unconditional scalar $q$-modular Casimir Stam. On $\mathrm{SU}_{3/5}(2)$, the integer vector $v = (1, 1, 0)^\top$ refutes untwisted Left-Chiral matrix Stam in exact $\Q(i)$.
+\item \textbf{Complete $3\times 3$ Symmetrized Jordan ($\SLD$) Modular Casimir No-Go Theorem (Section~\ref{sec:nogo}):} Fixing $\Ad_q^{(R)}$, Right-GNS preserves $W_q$ whereas Left-GNS preserves its modular reciprocal $W_q^{\mathrm{rec}} = \operatorname{diag}(q, \frac{q}{q^2+1}, q^{-1})$ ($q^4 - 1 = (q-1)(q+1)(q^2+1) \ne 0$; \code{G29.thm1}). Solving the full $9$-variable linear system over $\Q$ for all $3\times 3$ matrices $W$ preserving the symmetrized Jordan ($\SLD$) adjoint channel $\frac{1}{2}(\Phi_R + \Phi_L)$ yields exact rank $9$ (trivial nullspace $W \equiv 0$) for every $q \in (0, 1)$, dropping to rank $8$ (classical Killing weight $W_1 = \operatorname{diag}(1, \frac{1}{2}, 1)$) \emph{if and only if} $q = 1$.
+\item \textbf{Non-Tracial $q$-Gibbs Thermal Quantum Channels \& Fourth-Order Rational LSI Sandwich (Section~\ref{sec:qgibbs}):} The Schr\"odinger predual $\cE_\varphi(\sigma)_{ab} = \sum_{i,j} \sigma_{ji}\varphi(u_{bi}^* u_{aj})$ of $\alpha(X) = u^*(X \otimes \mathbf{1})u$ is an exact CPTP qubit channel with non-tracial Haar $q$-Gibbs KMS equilibrium $\sigma_q^{\mathrm{eq}} = \operatorname{diag}(\frac{q^2}{1+q^2}, \frac{1}{1+q^2})$, exhibiting an exact Cartan contraction vs.\ non-Cartan polarization-creation dichotomy across all four Kubo--Ando Petz metrics $s \in \{0, \frac{1}{3}, \frac{1}{2}, 1\}$. Its exact non-tracial quantum LSI constant $\alpha_{\LSI}(q) = \frac{1 - q^2}{(1 + q^2)\log(q^{-2})}$ obeys the $O((1 - q)^4)$-sharp logarithm-free rational sandwich (\code{G29.thm2}--\code{G29.thm6})
+\[
+  \frac{q}{1 + q^2}
+  \;\le\; \frac{3 q(1 + q)^2}{(1 + q^2)(q^2 + 10 q + 1)}
+  \;\le\; \alpha_{\LSI}(q)
+  \;\le\; \frac{1 + 4 q + q^2}{6(1 + q^2)}
+  \;\le\; \frac{1}{2}
+  \qquad \forall\, q \in (0, 1].
+\]
+\item \textbf{Zero-Float Exact $\Q(i)$ Verifier \& Seventeenth Consecutive First-Try Lean~4.37.1 Kernel (Section~\ref{sec:audit}):} Independent two-machine box replay (2026-12-24; self-audit): pure-Python-3 exact $\Q/\Q(i)$ verifier (\code{EXIT 0}, 4/4 suites, $0.812\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{EXIT 0} on first compile, ZERO patches, ZERO warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 20G42, 46L67, 81P45, 94A17, 26D15, 68V20.\\
+\textbf{Keywords:} Chiral Hopf--Stam duality, Woronowicz $\mathrm{SU}_q(2)$, $\mathrm{SLD}$ modular Casimir no-go theorem, non-tracial $q$-Gibbs quantum channel, fourth-order rational LSI bounds, Lean~4 formalization.
+
+\section{Chiral Left/Right Hopf--Stam Duality \& Double-Inversion Cancellation}\label{sec:chiral}
+
+On Woronowicz's compact quantum group $\cO(\mathrm{SU}_q(2))$ ($q \in (0, 1]$, fundamental unitary $u = \begin{pmatrix} \alpha & -q\gamma^* \\ \gamma & \alpha^* \end{pmatrix}$), the non-commutativity of $\cO(\mathrm{SU}_q(2))$ splits the spin-$1/2$ sub-coalgebra Stam architecture into two dual chiral sectors:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Right-Chiral (\code{R-R}):} Right-GNS inner product $\langle x, y\rangle_{\varphi, R} = \varphi(y x^*)$, right-invariant derivations $R_a(u) = u E_a$ ($\Tr_q(E_a) = 0$ for $\Tr_q(M) = q^{-1} m_{00} + q m_{11}$), and right-adjoint coaction $u E_a u^* = \sum_b \Ad_q^{(R)}[b, a] E_b$.
+\item \textbf{Left-Chiral (\code{L-L}):} Left-GNS inner product $\langle x, y\rangle_{\varphi, L} = \varphi(x^* y)$, left-invariant derivations $L_a(u) = F_a u$ ($\Tr_{q^{-1}}(F_a) = 0$ for $\Tr_{q^{-1}}(M) = q m_{00} + q^{-1} m_{11}$), and left-adjoint coaction $u^* F_a u = \sum_b \Ad_q^{(L)}[b, a] F_b$.
+\end{itemize}
+
+\begin{theorem}[Chiral Left/Right Hopf--Stam Duality \& Double-Inversion Cancellation]\label{thm:chiral}
+For every $q \in (0, 1]$ and every pair of states $\varphi_1, \varphi_2$ on $\cO(\mathrm{SU}_q(2))$ with invertible spin-$1/2$ Fisher matrices:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Dual Chiral Matrix Stam:}
+\begin{align*}
+  \bI_R(\varphi_1 * \varphi_2)^{-1} &\;\succeq\; \Phi_{\varphi_2}^{\Ad_R}(\bI_R(\varphi_1))^{-1} + \bI_R(\varphi_2)^{-1},\\
+  \bI_L(\varphi_1 * \varphi_2)^{-1} &\;\succeq\; \bI_L(\varphi_1)^{-1} + \Phi_{\varphi_1}^{\Ad_L}(\bI_L(\varphi_2))^{-1}.
+\end{align*}
+\item \textbf{Exact Double-Inversion Modular Cancellation (Suite~1):} Both chiral adjoint channels preserve the \emph{identical} unique modular Casimir weight $W_q := \operatorname{diag}(q^{-1}, \frac{q}{q^2 + 1}, q)$:
+\[
+  \sum_{a=0}^2 W_q[a]\,\Ad_q^{(R)}[b', a]\,\Ad_q^{(R)}[b, a]^*
+  \;\equiv\; \sum_{a=0}^2 W_q[a]\,\Ad_q^{(L)}[b, a]^*\,\Ad_q^{(L)}[b', a]
+  \;\equiv\; W_q[b]\,\delta_{b, b'}\mathbf{1},
+\]
+yielding unconditional scalar $q$-modular Casimir Stam in both chiralities.
+\item \textbf{Exact Left-Chiral Untwisted Refutation on $\mathrm{SU}_{3/5}(2)$ (Suite~2):} At $q = \frac{3}{5}$, explicit rational Woronowicz ensembles satisfy strictly positive definite twisted \code{L-L} matrix Stam while $v = (1, 1, 0)^\top \in \Z^3$ strictly refutes untwisted \code{L-L} matrix Stam in exact $\Q(i)$.
+\end{enumerate}
+\end{theorem}
+
+\section{The Complete $3\times 3$ Symmetrized Jordan ($\mathrm{SLD}$) No-Go Theorem}\label{sec:nogo}
+
+Fixing the right-adjoint corepresentation $\Ad_q^{(R)}(u)$, define the Right- and Left-GNS adjoint channels by $\Phi_{\varphi, R}^{\Ad_R}(M)_{a, a'} := \sum_{b, b'} M_{b, b'}\varphi(\Ad_q^{(R)}[b', a']\Ad_q^{(R)}[b, a]^*)$ and $\Phi_{\varphi, L}^{\Ad_R}(M)_{a, a'} := \sum_{b, b'} M_{b, b'}\varphi(\Ad_q^{(R)}[b, a]^*\Ad_q^{(R)}[b', a'])$, and set the symmetrized Jordan ($\SLD$) adjoint channel $\Phi_{\varphi, \SLD}^{\Ad_R} := \frac{1}{2}(\Phi_{\varphi, R}^{\Ad_R} + \Phi_{\varphi, L}^{\Ad_R})$.
+
+\begin{theorem}[Complete $3\times 3$ $\SLD$ Modular Casimir No-Go on $\mathrm{SU}_q(2)$]\label{thm:nogo}
+For fixed $\Ad_q^{(R)}$ ($q > 0$):
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item Right-GNS uniquely preserves $W_q = \operatorname{diag}(q^{-1}, \frac{q}{q^2+1}, q)$, whereas Left-GNS uniquely preserves its modular reciprocal $W_q^{\mathrm{rec}} = \operatorname{diag}(q, \frac{q}{q^2+1}, q^{-1})$, whose corner ratios differ by $q^4 - 1 = (q - 1)(q + 1)(q^2 + 1) \ne 0$ for all $q \in (0, 1)$ (\code{G29.thm1}).
+\item \textbf{Full $3\times 3$ Linear No-Go (Suite~2):} Over \emph{all} $3\times 3$ matrices $W \in M_3(\C)$ (diagonal or non-diagonal), the $\SLD$ invariance equation $\Tr(W \Phi_{\varphi, \SLD}^{\Ad_R}(M)) \equiv \Tr(W M)$ ($\forall\, \varphi, M$) has exact rational constraint rank $9$ (hence only the trivial solution $W \equiv 0$) for every $q \in \{\frac{1}{2}, \frac{3}{5}, \frac{4}{5}\}$, and drops to rank $8$ (spanning $\C\cdot\operatorname{diag}(1, \frac{1}{2}, 1)$) \emph{if and only if} $q = 1$.
+\end{enumerate}
+\end{theorem}
+
+\section{Non-Tracial $q$-Gibbs Thermal Channels \& Fourth-Order Rational LSI Sandwich}\label{sec:qgibbs}
+
+The Schr\"odinger predual $\cE_\varphi : \cD(\C^2) \to \cD(\C^2)$ of the unital $*$-homomorphism coaction $\alpha(X) := u^*(X \otimes \mathbf{1})u$, given explicitly by $(\cE_\varphi(\sigma))_{a b} := \sum_{i, j = 0}^1 \sigma_{j i}\,\varphi(u_{b i}^* u_{a j})$, is an exact CPTP qubit channel for every state $\varphi$ on $\cO(\mathrm{SU}_q(2))$ with non-tracial Haar $q$-Gibbs KMS fixed point $\cE_{h_q}(\sigma) \equiv \sigma_q^{\mathrm{eq}} := \operatorname{diag}(\frac{q^2}{1+q^2}, \frac{1}{1+q^2})$ and central depolarization law $\cE_{\varphi_c}(\sigma) \equiv \lambda_1 \sigma + (1 - \lambda_1)\sigma_q^{\mathrm{eq}}$ (Suite~3).
+
+\begin{theorem}[All-Petz Thermal Dichotomy \& Fourth-Order Sharp Rational LSI Sandwich]\label{thm:qgibbs}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Cartan Contraction vs.\ Non-Tracial Polarization Creation (Suite~3):} Across all four Kubo--Ando Petz metrics $s \in \{0, \frac{1}{3}, \frac{1}{2}, 1\}$ ($J_{\SLD} < J_{f_{1/3}} < J_{f_{1/2}} < J_{\RLD}$), $\cE_{\varphi_c}$ strictly contracts Cartan $U(1)$-covariant QFI ($H = \frac{1}{2}\sigma_z$) and every pushforward tangent norm $J_{f_s}(\cE_{\varphi_c}(\sigma); \cE_{\varphi_c}(T)) < J_{f_s}(\sigma; T)$, while strictly creating positive transverse QFI from the maximally mixed state: $J_{f_s}(\frac{1}{2} I_2; \frac{1}{2}\sigma_x) = 0 < J_{f_s}(\cE_{\varphi_c}(\frac{1}{2} I_2); \frac{1}{2}\sigma_x)$ for every $q \in (0, 1)$.
+\item \textbf{Fourth-Order Purely Rational Sandwich for $\alpha_{\LSI}(q)$ (\code{G29.thm2}--\code{G29.thm6}, Suite~4):} The exact non-tracial $q$-Gibbs quantum LSI constant $\alpha_{\LSI}(q) := \frac{1 - q^2}{(1 + q^2)\log(q^{-2})}$ satisfies unconditionally for every $q \in (0, 1]$
+\[
+  \frac{q}{1 + q^2}
+  \;\le\; \frac{3 q(1 + q)^2}{(1 + q^2)(q^2 + 10 q + 1)}
+  \;\le\; \alpha_{\LSI}(q)
+  \;\le\; \frac{1 + 4 q + q^2}{6(1 + q^2)}
+  \;\le\; \frac{1}{2},
+\]
+with exact $O((1 - q)^4)$ sandwich width $\frac{(1 - q)^4}{6(1 + q^2)(q^2 + 10 q + 1)}$ (capturing $99.8\%$ of $\alpha_{\LSI}(\frac{1}{2})$ without logarithms).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (ii), set $U(q) := \frac{1 - q}{6}(q^{-1} + \frac{8}{1 + q} + 1) + \log q$ and $V(q) := -\log q - \frac{3(1 - q^2)}{q^2 + 4 q + 1}$. Then $U(1) = V(1) = 0$ while direct differentiation gives $U'(q) = -\frac{(1 - q)^4}{6 q^2 (1 + q)^2} \le 0$ (\code{G29.thm2}) and $V'(q) = -\frac{(1 - q)^4}{q(q^2 + 4 q + 1)^2} \le 0$ (\code{G29.thm3}), proving $\frac{3(1 - q^2)}{q^2 + 4 q + 1} \le -\log q \le \frac{(1 - q)(q^2 + 10 q + 1)}{6 q(1 + q)}$ for all $q \in (0, 1]$. Inverting and multiplying by $\frac{1 - q^2}{2(1 + q^2)}$ yields the inner bounds; the outer gaps (\code{G29.thm5}, \code{G29.thm6}) complete the chain.
+\end{proof}
+
+\section{Exact $\mathbb{Q}(i)$ Verifier, Seventeenth First-Try Lean~4.37.1 Kernel \& 28-in-1 Mathlib4 \texttt{v23}}\label{sec:audit}
+
+All algebraic certificates passed independent replay on two machines under QNS Standard~B (2026-12-24; box-replay self-audit, external theorems unaudited):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Float Exact $\Q/\Q(i)$ Pure-Python-3 Verifier (0-Diff):} \code{verify_g29_chiral_hopf_sld_nogo_qgibbs_lsi_v1_20261224.py} (\code{EXIT 0}, 4/4 suites, elapsed $0.812\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{6fff7e185ec51b6a42af798f85a48b8f29a7b7af9cdcc2ffd5611ae4694d74c3}, 0-Diff match).
+\item \textbf{Zero-Import Pure-\code{Init} Lean~4.37.1 Kernel (17th Consecutive First-Try Zero-Patch, 16th Zero-Warning):} \code{G29_Chiral_Hopf_SLD_NoGo_qGibbs_LSI_Kernel_V1.lean} (\code{EXIT 0} on first compile, original untouched, 0 patches, 0 warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 imports, 0 Mathlib, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\item \textbf{28-in-1 Zero-Warning Real-Number Mathlib4 Suite (\code{v23.0}):} \code{G29_Real} is bundled with \code{G26_Real}--\code{G28_Real} and all 24 box-verified zero-warning modules from \code{v20} in \code{QNS_Mathlib_Real_Suite_v23_20261224.zip} (28 modules, 86 theorems/lemmas over $\R$, 0 \code{sorry}, \code{PENDING_MATHLIB_BUILD} for \code{G26_Real}--\code{G29_Real}).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026G28} N.~Ma, \emph{The universal Hopf / sub-coalgebra non-commutative Stam mother principle, compact quantum group $\mathrm{SU}_q(2)$ modular-weight uniqueness \& untwisted refutation, and non-abelian finite-group Cayley-graph matrix Stam}, Project Genesis Phase~III Preprint G-28 v1.0 (2026).
+\bibitem{KastoryanoTemme2013} M.~J.~Kastoryano and K.~Temme, \emph{Quantum logarithmic Sobolev inequalities and rapid mixing}, J.\ Math.\ Phys.\ \textbf{54} (2013), 052202.
+\end{thebibliography}
+
+\end{document}

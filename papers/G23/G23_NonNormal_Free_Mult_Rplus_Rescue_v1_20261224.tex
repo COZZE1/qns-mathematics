@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\bPsi}{\mathbf{\Psi}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\MP}{\mathrm{MP}}
+
+\title{\textbf{The Universal Non-Normal Free Multiplicative Stam Theorem:\\
+Exact $\mathbb{R}_+$ Rescue of Marchenko--Pastur via Non-Crossing Projection\\
+on $X_1 X_2$, the Exact One-Line Commutator Defect Identity,\\
+and All-Order, All-Algebra $\mathcal{B}$-Free Non-Unitary Bimodule Closure}}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 24, 2026 \quad (Project Genesis Phase II Preprint G-23 V1.0 --- QNS Standard B)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In \textbf{G-18}~\cite{Ma2026G18}, naive polynomial-span free multiplicative Stam on $\R_+$ failed strictly on $\MP_1 \boxtimes \MP_1$ at orders $K = 3, 4, 5, 6$ with exact negative gaps $-\frac{1}{6}, -\frac{4}{19}, -\frac{959}{4194}, -\frac{1351}{5678}$---leaving $\R_+$ free multiplicative convolution as the sole unresolved negative in the Phase~I corpus. Here we uncover the exact structural mechanism behind that breakdown and turn it into a \textbf{universal positive all-order, all-algebra, non-unitary free multiplicative mother theorem} strictly unifying \textbf{G-18}, \textbf{G-21}~\cite{Ma2026G21}, and $\R_+$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{All-Order ($L \ge 1$), All-Algebra ($\cB$), Non-Unitary Free Multiplicative Stam on $Y_S = X_1 X_2$ (Section~\ref{sec:mother}):} Let $X_1, X_2 \in \cM$ be \emph{any} two $\cB$-free operators in a tracial $\cB$-valued $W^*$-probability space over \emph{any} finite $C^*/W^*$-algebra $\cB$ (zero unitarity, zero normality, zero positivity, zero symmetry, zero $\mathrm{ID}$ assumptions), with non-normal product $Y_S := X_1 X_2$. On the degree-$L$ multiplicative bimodule $\cH_L(Y : \cB) := \operatorname{span}_{\C}\{b_0 Y b_1 \cdots Y b_m : 1 \le m \le L,\; b_r \in \cB\}$ equipped with the scaling derivation $\delta_{\mathrm{mult}}^{\cB}(Y) := Y \otimes 1$, exact finite-degree closure $\mathbb{E}_{W^*(X_r, \cB)}[\cH_L(X_1 X_2 : \cB)] \subseteq \cH_L(X_r : \cB)$ and the exact double-sided non-crossing projection law $J_{\mathrm{mult}}^{(L)}(X_1 X_2 : \cB) \equiv \Pi(J_{\mathrm{mult}}^{(L)}(X_r : \cB))$ ($r = 1, 2$) yield the exact Hilbert $C^*$-module Pythagorean residual and $\cB$-Loewner Stam:
+\[
+  \Bigl(\bPsi_{\cB}^{\mathrm{mult},(L)}(X_1 X_2)\Bigr)^{-1}
+  \;\succeq\; \Bigl(\bPsi_{\cB}^{\mathrm{mult},(L)}(X_1)\Bigr)^{-1}
+  + \Bigl(\bPsi_{\cB}^{\mathrm{mult},(L)}(X_2)\Bigr)^{-1}
+  \qquad \text{in } \cB_+.
+\]
+For $L = 1$ and $\cB = \C$, this reduces to the exact multiplicative super-Stam identity $\Phi_S^{-1} - \Phi_1^{-1} - \Phi_2^{-1} \equiv \frac{\Var(X_1)\Var(X_2)}{m_1(X_1)^2 m_1(X_2)^2} > 0$ (\code{G23.thm1}). When $X_1, X_2$ are unitaries, $X_1 X_2$ is automatically normal and Theorem~\ref{thm:mother} recovers \textbf{G-21} Theorem~2 verbatim.
+\item \textbf{Exact One-Line Non-Normality Commutator Defect Identity \& Complete $\MP_1 \boxtimes \MP_1$ Rescue (Section~\ref{sec:commutator}):} For any two free positive self-adjoint operators $X_1, X_2 > 0$ and any real polynomial $Q(z) = \sum_{k=1}^L c_k(z^k - m_k(X_1 X_2))$, setting $Y_S := X_1 X_2$ and $X_S := X_1^{1/2} X_2 X_1^{1/2} = X_S^*$ yields the exact one-line identity (\code{G23.thm2}, \code{G23.thm3}):
+\[
+  \|Q(X_1 X_2)\|_2^2 - \|Q(X_1^{1/2} X_2 X_1^{1/2})\|_2^2
+  \;\equiv\; \frac{1}{2}\,\bigl\|Q(X_1 X_2) - Q(X_2 X_1)\bigr\|_2^2 \;\ge\; 0,
+\]
+equivalently $G_{\mathrm{nonnorm}}^{(L)}(X_1 X_2) - G_{\mathrm{SA}}^{(L)}(X_1^{1/2} X_2 X_1^{1/2}) \equiv \frac{1}{2}\Gamma_{\mathrm{comm}}^{(L)} \succeq 0$. Discarding the strictly positive commutator Gram matrix $\frac{1}{2}\Gamma_{\mathrm{comm}}^{(L)}$ artificially inflated $\Phi_{\mathrm{SA}}^{(L)}$ past the harmonic threshold in \textbf{G-18}; restoring the true $L^2$-norm of $X_1 X_2$ flips $\MP_1 \boxtimes \MP_1$ to strictly positive Stam gaps at every order ($L = 1: +1$, $L = 2: +\frac{8}{9}$, $L = 3, 4 > 0$; Suite~1).
+\item \textbf{Zero-Float Exact $\Q$ Verifier \& Tenth Consecutive First-Try Lean~4.37.1 Kernel (Section~\ref{sec:audit}):} Independent two-machine box replay (2026-12-24; self-audit): pure-Python-3 exact $\Q$ verifier (\code{EXIT 0}, 4/4 suites covering $\MP_1 \boxtimes \MP_1$ $L = 1..4$, non-ID discrete $\R_+$ $L = 1..3$, non-commuting non-unitary $\cB = M_2(\Q)$ dim~$16$, and band $\cB = \Q^2$ $L = 1, 2$; $0.377\,\mathrm{s}$ on Python~3.12.3, 0-Diff) and zero-import pure-\code{Init} Lean~4.37.1 kernel (\code{EXIT 0} on first compile, ZERO patches, ZERO warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 46L54, 46L08, 60E15, 94A17, 15A45, 68V20.\\
+\textbf{Keywords:} Free multiplicative convolution, non-normal operator product, Marchenko--Pastur rescue, commutator Gram defect, Hilbert $C^*$-module Pythagorean identity, Lean~4 formalization.
+
+\section{Universal Non-Unitary $\mathcal{B}$-Free Multiplicative Bimodule Stam}\label{sec:mother}
+
+Let $(\cM, \tau, \mathbb{E}_{\cB})$ be a tracial $\cB$-valued $W^*$-probability space over a finite von Neumann / $C^*$-algebra $\cB$, and let $Y \in \cM$ be an \emph{arbitrary} bounded operator (not required to be unitary, normal, or self-adjoint). For any integer $L \ge 1$, define the degree-$L$ \textbf{multiplicative $\cB$-bimodule}
+\begin{align*}
+  \cH_L(Y : \cB) &\;:=\; \operatorname{span}_{\C}\!\bigl\{b_0 Y b_1 \cdots Y b_m : 1 \le m \le L,\; b_0, \dots, b_m \in \cB\bigr\}, \\
+  \cH_L^\circ(Y : \cB) &\;:=\; \{Q - \mathbb{E}_{\cB}[Q] : Q \in \cH_L(Y : \cB)\}.
+\end{align*}
+Equip $\cH_L(Y : \cB)$ with the $\cB$-valued free multiplicative scaling derivation $\delta_{\mathrm{mult}}^{\cB} : \cH_L(Y : \cB) \to \cM \otimes_{\cB} \cM$,
+\[
+  \delta_{\mathrm{mult}}^{\cB}(b_0 Y b_1 \cdots Y b_m)
+  \;:=\; \sum_{r=1}^m (b_0 Y \cdots b_{r-1} Y) \otimes (b_r Y \cdots Y b_m)
+\]
+(uniquely determined by the generator rule $\delta_{\mathrm{mult}}^{\cB}(Y) = Y \otimes 1$ and $\delta_{\mathrm{mult}}^{\cB}(\cB) = 0$; for $\cB = \C$, $(\tau\otimes\tau)(\delta_{\mathrm{mult}}^{\C}(Y^k)) = \sum_{r=1}^k m_r(Y)\,m_{k-r}(Y) \equiv b_k(Y)$). Define the truncated multiplicative conjugate variable $J_{\mathrm{mult}}^{(L)}(Y : \cB) \in \cH_L^\circ(Y : \cB)$ by
+\[
+  \tau\bigl(Q^* J_{\mathrm{mult}}^{(L)}(Y : \cB)\bigr)
+  \;=\; \tau\!\Bigl(\bigl(\mathrm{mult}\circ(\mathbb{E}_{\cB}\otimes\mathbb{E}_{\cB})(\delta_{\mathrm{mult}}^{\cB} Q)\bigr)^*\Bigr)
+  \qquad \forall\, Q \in \cH_L(Y : \cB),
+\]
+and the $\cB_+$-valued multiplicative Fisher operator $\bPsi_{\cB}^{\mathrm{mult},(L)}(Y) := \mathbb{E}_{\cB}\!\bigl[J_{\mathrm{mult}}^{(L)}(Y : \cB)^* J_{\mathrm{mult}}^{(L)}(Y : \cB)\bigr] \in \cB_+$.
+
+\begin{theorem}[Universal All-Order, All-Algebra, Non-Unitary Free Multiplicative Stam]\label{thm:mother}
+Let $X_1, X_2 \in \cM$ be \textbf{any} two $\cB$-free operators over \textbf{any} tracial $C^*/W^*$-algebra $\cB$ (zero unitarity, zero normality, zero positivity, zero symmetry, zero $\mathrm{ID}$ assumptions), with non-normal product $Y_S := X_1 X_2$. Then for \textbf{every} $L \ge 1$ with invertible $\bPsi_r := \bPsi_{\cB}^{\mathrm{mult},(L)}(X_r) \in \cB_+$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Finite-Degree Multiplicative Closure:} $\mathbb{E}_{W^*(X_r, \cB)}[\cH_L(X_1 X_2 : \cB)] \subseteq \cH_L(X_r : \cB)$ for both $r = 1, 2$.
+\item \textbf{Exact Double-Sided Non-Crossing Multiplicative Projection Law (\code{G23.thm4}, Suites~1--4):} Let $\Pi_L$ be the $L^2(\cM, \tau)$-orthogonal ($\cB$-bimodule) projection onto $\cH_L^\circ(X_1 X_2 : \cB)$. Then
+\[
+  J_{\mathrm{mult}}^{(L)}(X_1 X_2 : \cB)
+  \;\equiv\; \Pi_L\!\bigl(J_{\mathrm{mult}}^{(L)}(X_1 : \cB)\bigr)
+  \;\equiv\; \Pi_L\!\bigl(J_{\mathrm{mult}}^{(L)}(X_2 : \cB)\bigr).
+\]
+\item \textbf{Exact Hilbert $C^*$-Module Pythagorean Residual \& $\cB$-Loewner Stam (\code{G23.thm5}):} Setting $A_r := \bPsi_r^{-1}(\bPsi_1^{-1} + \bPsi_2^{-1})^{-1} \in \cB$ and $R^{(L)} := (I - \Pi_L)\bigl(J_{\mathrm{mult}}^{(L)}(X_1 : \cB) A_1 + J_{\mathrm{mult}}^{(L)}(X_2 : \cB) A_2\bigr)$,
+\begin{gather*}
+  \Bigl(\bigl(\bPsi_{\cB}^{\mathrm{mult},(L)}(X_1)\bigr)^{-1} + \bigl(\bPsi_{\cB}^{\mathrm{mult},(L)}(X_2)\bigr)^{-1}\Bigr)^{-1}
+  - \bPsi_{\cB}^{\mathrm{mult},(L)}(X_1 X_2)
+  \;\equiv\; \mathbb{E}_{\cB}\!\bigl[R^{(L)*} R^{(L)}\bigr] \;\succeq\; 0, \\
+  \Bigl(\bPsi_{\cB}^{\mathrm{mult},(L)}(X_1 X_2)\Bigr)^{-1}
+  \;\succeq\; \Bigl(\bPsi_{\cB}^{\mathrm{mult},(L)}(X_1)\Bigr)^{-1}
+  + \Bigl(\bPsi_{\cB}^{\mathrm{mult},(L)}(X_2)\Bigr)^{-1}
+  \quad \text{in } \cB_+.
+\end{gather*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The proof of \textbf{G-21} Theorem~2.1 never invokes unitarity $U^* U = 1$: it uses only Speicher's $\cB$-valued non-crossing moment-cumulant formula~\cite{Speicher1998} on monomials $Q(X_1 X_2) = b_0(X_1 X_2) b_1 \cdots (X_1 X_2) b_m$ ($1 \le m \le L$) containing exclusively positive powers of $X_1$ and $X_2$.
+(i) Expanding $X_2$ conditioned on $W^*(X_1, \cB)$ collapses alternating segments into $\cB$-coefficients without increasing the number of $X_1$ factors, keeping $\mathbb{E}_{W^*(X_1, \cB)}[Q(X_1 X_2)] \in \cH_L(X_1 : \cB)$, and symmetrically for $X_2$.
+(ii) By $\cB$-freeness, every non-crossing partition of $Q(X_1 X_2)$ splits cleanly at every cut between an outer $X_1$-block and its right-adjacent $X_2$-factor, so $\mathrm{mult}\circ(\mathbb{E}_{\cB}\otimes\mathbb{E}_{\cB})\circ\delta_{\mathrm{mult}, X_r}^{\cB}(\mathbb{E}_{W^*(X_r, \cB)}[Q(X_1 X_2)]) \equiv \mathrm{mult}\circ(\mathbb{E}_{\cB}\otimes\mathbb{E}_{\cB})(\delta_{\mathrm{mult}, Y_S}^{\cB} Q(Y_S))$. Taking inner products against $J_{\mathrm{mult}}^{(L)}(X_r : \cB) \in \cH_L^\circ(X_r : \cB)$ yields $\tau(Q(Y_S)^* J_{\mathrm{mult}}^{(L)}(X_r : \cB)) = \tau(Q(Y_S)^* J_{\mathrm{mult}}^{(L)}(Y_S : \cB))$ for both $r = 1, 2$.
+(iii) Since $J_{\mathrm{mult}}^{(L)}(X_1 : \cB)$ and $J_{\mathrm{mult}}^{(L)}(X_2 : \cB)$ are $\cB$-centered and $\cB$-free, $\mathbb{E}_{\cB}[J_{\mathrm{mult}}^{(L)}(X_1 : \cB)^* J_{\mathrm{mult}}^{(L)}(X_2 : \cB)] = 0$. Pythagoras in the Hilbert $C^*$-module $L^2(\cM, \mathbb{E}_{\cB})$ applied to $Y := J_{\mathrm{mult}}^{(L)}(X_1 : \cB) A_1 + J_{\mathrm{mult}}^{(L)}(X_2 : \cB) A_2$ completes the proof.
+\end{proof}
+
+\begin{corollary}[Exact $L = 1$ Scalar Non-Normal Multiplicative Super-Stam Law (\code{G23.thm1})]\label{cor:L1}
+For any two free self-adjoint operators $X_1, X_2$ with $m_1(X_r) \ne 0$ and $\Var(X_r) > 0$, $\tau((X_1 X_2)^*(X_1 X_2)) = \tau(X_2 X_1^2 X_2) = m_2(X_1) m_2(X_2)$, so $\Phi_{\mathrm{mult}}^{(1)}(X_r) = m_1(X_r)^2 / \Var(X_r)$ and
+\[
+  \frac{1}{\Phi_{\mathrm{mult}}^{(1)}(X_1 X_2)} - \frac{1}{\Phi_{\mathrm{mult}}^{(1)}(X_1)} - \frac{1}{\Phi_{\mathrm{mult}}^{(1)}(X_2)}
+  \;\equiv\; \frac{\Var(X_1)\,\Var(X_2)}{m_1(X_1)^2\,m_1(X_2)^2} \;>\; 0.
+\]
+\end{corollary}
+
+\section{The Exact One-Line Commutator Defect Identity \& $\mathrm{MP}_1 \boxtimes \mathrm{MP}_1$ Rescue}\label{sec:commutator}
+
+Why did the self-adjoint polynomial-span Fisher information $\Phi_{\mathrm{SA}}^{(L)}(X_1^{1/2} X_2 X_1^{1/2})$ fail on $\MP_1 \boxtimes \MP_1$ in \textbf{G-18} while $\Phi_{\mathrm{mult}}^{(L)}(X_1 X_2)$ succeeds unconditionally at every $L \ge 1$? Both functionals share the \emph{exact same} score vector $b_S$ (because $\tau((X_1 X_2)^k) \equiv \tau((X_1^{1/2} X_2 X_1^{1/2})^k)$ by traciality), differing \emph{solely} in their Gram matrices: $G_{\mathrm{nonnorm}}^{(L)}(X_1 X_2)$ uses the true $L^2$-norm $\tau((X_2 X_1)^j (X_1 X_2)^k)$, whereas $G_{\mathrm{SA}}^{(L)}(X_1^{1/2} X_2 X_1^{1/2})$ uses the Hankel entry $\tau((X_1 X_2)^{j+k})$.
+
+\begin{theorem}[Exact One-Line Non-Normality Commutator Defect Identity (\code{G23.thm2}, \code{G23.thm3}, \code{G23.thm6})]\label{thm:comm}
+Let $X_1, X_2 > 0$ be any two free positive self-adjoint operators in $(\cM, \tau)$, and let $Y_S := X_1 X_2$, $X_S := X_1^{1/2} X_2 X_1^{1/2}$. Then for every real polynomial $Q(z) = \sum_{k=1}^L c_k(z^k - m_k(X_1 X_2))$,
+\[
+  \bigl\|Q(X_1 X_2)\bigr\|_2^2 - \bigl\|Q(X_1^{1/2} X_2 X_1^{1/2})\bigr\|_2^2
+  \;\equiv\; \frac{1}{2}\,\bigl\|Q(X_1 X_2) - Q(X_2 X_1)\bigr\|_2^2 \;\ge\; 0.
+\]
+Equivalently, in $M_L(\R)_+$,
+\[
+  G_{\mathrm{nonnorm}}^{(L)}(X_1 X_2) - G_{\mathrm{SA}}^{(L)}(X_1^{1/2} X_2 X_1^{1/2})
+  \;\equiv\; \frac{1}{2}\,\Gamma_{\mathrm{comm}}^{(L)}(X_1, X_2) \;\succeq\; 0,
+\]
+where $(\Gamma_{\mathrm{comm}}^{(L)})_{j, k} := \tau\bigl([(X_1 X_2)^j - (X_2 X_1)^j]^*\,[(X_1 X_2)^k - (X_2 X_1)^k]\bigr)$. Consequently $\Phi_{\mathrm{SA}}^{(L)}(X_1^{1/2} X_2 X_1^{1/2}) \ge \Phi_{\mathrm{mult}}^{(L)}(X_1 X_2)$ always, with strict inequality whenever $X_1$ and $X_2$ are non-degenerate.
+\end{theorem}
+
+\begin{proof}
+Since $Q$ has real coefficients and $X_1, X_2$ are self-adjoint, $Q(Y_S)^* = Q(X_2 X_1)$, while traciality gives $\tau(Q(Y_S)^2) = \tau(Q(X_S)^2) = \|Q(X_S)\|_2^2$ and $\tau(Q(Y_S)^* Q(Y_S)) = \tau(Q(Y_S) Q(Y_S)^*) = \|Q(Y_S)\|_2^2$. Expanding $\frac{1}{2}\tau\bigl((Q(Y_S) - Q(Y_S)^*)^*(Q(Y_S) - Q(Y_S)^*)\bigr)$ gives
+\[
+  \frac{1}{2}\Bigl(\|Q(Y_S)\|_2^2 + \|Q(Y_S)^*\|_2^2 - \tau(Q(Y_S)^2) - \tau((Q(Y_S)^*)^2)\Bigr)
+  \;=\; \|Q(Y_S)\|_2^2 - \|Q(X_S)\|_2^2.
+\]
+Polarization yields $G_{\mathrm{nonnorm}}^{(L)} - G_{\mathrm{SA}}^{(L)} = \frac{1}{2}\Gamma_{\mathrm{comm}}^{(L)} \succeq 0$, and matrix-inversion antitonicity gives $\Phi_{\mathrm{SA}}^{(L)} = b_S^\top (G_{\mathrm{SA}}^{(L)})^{-1} b_S \ge b_S^\top (G_{\mathrm{nonnorm}}^{(L)})^{-1} b_S = \Phi_{\mathrm{mult}}^{(L)}$.
+\end{proof}
+
+\begin{remark}[Complete $\MP_1 \boxtimes \MP_1$ Sign-Flip (\code{G23.thm7}, \code{G23.thm8}, Suite~1)]
+On $\MP_1 \boxtimes \MP_1$ ($m_n(\MP_1) = C_n$, $\kappa_n(\MP_1) = 1$), discarding $\frac{1}{2}\Gamma_{\mathrm{comm}}^{(L)}$ produced \textbf{G-18}'s negative self-adjoint gaps ($K = 3..6$: $-\frac{1}{6}, -\frac{4}{19}, -\frac{959}{4194}, -\frac{1351}{5678}$). Restoring $G_{\mathrm{nonnorm}}^{(L)}(X_1 X_2)$ flips every single order to strictly positive Stam gaps: $L = 1: +1$, $L = 2: +\frac{8}{9}$, $L = 3: +0.8711\dots > 0$, $L = 4: +0.8662\dots > 0$, with exact double-sided non-crossing projection error $0$ in exact $\Q$.
+\end{remark}
+
+\section{Exact $\mathbb{Q}$ Verifier \& Tenth Consecutive First-Try Lean~4.37.1 Audits}\label{sec:audit}
+
+All algebraic certificates passed independent replay on two machines under QNS Standard~B (2026-12-24; box-replay self-audit, external theorems unaudited):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Float Exact $\Q$ Pure-Python-3 Verifier (0-Diff):} \code{verify_g23_nonnormal_free_mult_rplus_rescue_v1_20261224.py} (\code{EXIT 0}, 4/4 suites covering $\MP_1 \boxtimes \MP_1$ $L = 1..4$, non-ID discrete $\R_+$ $L = 1..3$, non-commuting non-unitary $\cB = M_2(\Q)$ dim~$16$, and band $\cB = \Q^2$ $L = 1, 2$; $0.377\,\mathrm{s}$ on Python~3.12.3, \code{canonical_payload_sha256} \code{04d57a4dd83e5ef8c149b58655dc54398932d40d50b3a73313698a6ceea6fc03}, 0-Diff match).
+\item \textbf{Zero-Import Pure-\code{Init} Lean~4.37.1 Kernel (10th Consecutive FIRST-TRY ZERO-PATCH, 9th Consecutive ZERO-WARNING):} \code{G23_NonNormal_Free_Mult_Rplus_Rescue_Kernel_V1.lean} (\code{EXIT 0} on first compile, original untouched, 0 patches, 0 warnings, 8/8 public theorems, \code{thm7}/\code{thm8} zero-axiom, 0 imports, 0 Mathlib, 0 \code{sorryAx}, 0 \code{Lean.ofReduceBool}).
+\item \textbf{Real-Number Mathlib4 Blueprint:} \code{G23_Mathlib_Real_NonNormal_Free_Mult_V1.lean} (3 theorems over $\R$, 0 \code{sorry}, \code{PENDING_MATHLIB_BUILD}).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Ma2026G18} N.~Ma, \emph{The exact free multiplicative mother kernel on $\mathbb{T}$ and $\mathbb{R}_+$: unconditional all-order ($L \ge 1$), all-measure free unitary Hardy-space multiplicative Stam inequality and quantitative stability via Pick--Szeg\H{o} Cauchy-product factorization, and the exact Marchenko--Pastur $\mathbb{R}_+$ dichotomy}, Project Genesis Preprint G-18 v1.0 (2026), \href{https://doi.org/10.5281/zenodo.25577331}{doi:10.5281/zenodo.25577331}.
+\bibitem{Ma2026G21} N.~Ma, \emph{Universal multiplicative symmetry closure: all-dimension torus $\mathbb{T}^n$ classical matrix-valued multiplicative Stam on arbitrary frequency sets and all-order, all-algebra operator-valued $\mathcal{B}$-free unitary multiplicative Hardy bimodule Stam via non-crossing projection}, Project Genesis Preprint G-21 v1.0 (2026), \href{https://doi.org/10.5281/zenodo.25580193}{doi:10.5281/zenodo.25580193}.
+\bibitem{Speicher1998} R.~Speicher, \emph{Combinatorial theory of the free product with amalgamation and operator-valued free probability theory}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{132} (1998), no.~627.
+\end{thebibliography}
+
+\end{document}
