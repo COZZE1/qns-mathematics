@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xurl}
+\newcommand{\code}[1]{{\small\ttfamily\nolinkurl{#1}}}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vspan}{\operatorname{span}}
+
+\emergencystretch=1.5em
+
+\title{\vspace{-1.0em}\Large\bfseries Sharp All-Dimension Sectional Curvature Upper Bounds\\
+for $3\times 3$ and $4\times 4$ Real Symmetric Determinantal Hyperbolic Cones\\
+via the Universal Frobenius-Norm Inequality $\|W^2\|_F^2 \le \tfrac{1}{3}\|W\|_F^4$}
+
+\author{Nanjie Ma\thanks{Independent Researcher, Quantum Narrative School (QNS). ORCID: \href{https://orcid.org/0009-0002-4415-1209}{0009-0002-4415-1209}. Email: \texttt{phoenix-mx@hotmail.com}.}}
+\date{December 30, 2026 (Module M-H4-ALLDIM, Version 1.0.1)}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+Let $p(x_0,\dots,x_{m-1}) = \det\bigl(\sum_{j=0}^{m-1} x_j A_j\bigr)$ be any real symmetric determinantal hyperbolic polynomial of degree $d \in \{3, 4\}$ in an arbitrary number of variables $m \ge 3$, with non-degenerate Hessian metric $g = \nabla^2(-\log p)$ on its hyperbolicity cone $\Lambda_+(p) \subset \R^m$. We prove that at every interior point $x \in \Lambda_+(p)$ and for every $2$-plane $\Pi \subset T_x\Lambda_+(p)$, the sectional curvature satisfies the sharp dimension-independent upper bound
+\[
+K_g(\Pi) \;\le\; \frac{d - 3}{3d},
+\]
+yielding $K_g(\Pi) \le 0$ for all arbitrary-dimension $3\times 3$ determinantal cubics and the sharp ceiling $K_g(\Pi) \le \tfrac{1}{12}$ for all arbitrary-dimension $4\times 4$ determinantal quartics (attained for every $3 \le m \le 6$ when $d=3$ and every $3 \le m \le 9$ when $d=4$, whereas the full symmetric cone $m=10$ satisfies $K_g \le 0$).
+
+The proof bypasses the ambient subspace projection complexity by establishing a stronger, purely complex matrix inequality of independent interest: for every complex matrix $W \in M_d(\C)$ ($d \in \{3, 4\}$, not required to be symmetric or normal) with $\Tr(W) = \Tr(W^2) = 0$,
+\[
+\|W^2\|_F^2 \;\le\; \frac{1}{3}\,\|W\|_F^4.
+\]
+Via Schur upper-triangularization $W = D + N$, the $d = 3$ case closes in five lines, while the $d = 4$ case closes via: (i) an exact diagonal sum-of-squares identity covering both $P > 0$ and $P = 0$; (ii) the four-eigenvalue pair-sum identities $c_1^2 + c_2^2 + c_3^2 = S_D$ and $c_k^2 \le \tfrac{1}{2} S_D$; (iii) an elementary triangle-inequality and Cauchy--Schwarz compression from six off-diagonal entries to four nonnegative scalars; and (iv) a non-uniform three-regime AM--GM decoupling culminating in an explicit strictly positive discriminant identity. Every algebraic identity and rational geometric check is audited by a standalone zero-floating-point Python~3 verifier ($6/6$ suites, $0$-Diff), and all ten cleared-denominator polynomial identities and positivity lemmas are encoded in a zero-import pure-\texttt{Init} Lean~4.37.1 algebraic kernel (\texttt{v1.0.1}, with repaired degree-$4$ homogeneous scaling in \texttt{thm10}).
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 53C20, 53A15, 15A45, 15A60, 52A41.\\
+\textbf{Keywords:} Hyperbolic polynomials, spectrahedral cones, Hessian geometry, sectional curvature, Frobenius norm, Schur triangularization, Lean~4 formalization.
+
+\section{Introduction and Main Results}
+
+For a homogeneous hyperbolic polynomial $p \in \R[x_0,\dots,x_{m-1}]$ of degree $d \ge 2$ with hyperbolicity cone $\Lambda_+(p) \subset \R^m$ \cite{Garding1959,Renegar2006}, the logarithmic barrier potential $\phi(x) := -\log p(x)$ induces a canonical Riemannian Hessian metric $g := \nabla^2\phi$ on $\Lambda_+(p)$ \cite{Shima2007}. The curvature of Hessian metrics on homogeneous cones and projective special real (PSR) manifolds has been studied by Totaro \cite{Totaro2004} (who analyzed when the Hessian metric of a homogeneous polynomial has non-positive curvature and exhibited examples of positive curvature) and Lindemann \cite{Lindemann2023}. Within the hyperbolic cone curvature programme, three complementary slices of the $(d,m)$ parameter plane were previously established:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+\item \emph{All-dimension hyperbolic cubics ($d = 3$, arbitrary $m \ge 3$):} Every non-degenerate homogeneous hyperbolic cubic cone---including non-determinantal cones such as $e_3$---satisfies the sharp two-sided pinching $-\tfrac{1}{2} \le K_g(\Pi) \le 0$ for $m \ge 4$ and $-\tfrac{3}{8} \le K_g(\Pi) \le 0$ for $m = 3$, hence is globally $\mathrm{CAT}(0)$ \cite{MaMB35B}.
+\item \emph{Ternary hyperbolic polynomials of arbitrary degree ($m = 3$, arbitrary $d \ge 3$):} Combining the Helton--Vinnikov determinantal representation \cite{HeltonVinnikov2007} with cubic trace-moment and complexification bounds gives the sharp two-sided pinching $-\tfrac{d}{4(d-1)} \le K_g(\Pi) \le \tfrac{d-3}{3d}$ for every $d \ge 3$ \cite{MaT3v2}.
+\item \emph{All-degree, all-dimension Monge--Amp\`ere spectral floor:} For every $d \ge 1$ and $m \ge 1$, the Hessian of $\Phi_{\mathrm{MA}} = \tfrac{1}{2}\log\det g$ satisfies the asymptotically sharp global lower bound $\beta_{\mathrm{coord}}(x) \succeq \tfrac{1}{d}\,g_x$ \cite{MaMD2v4}.
+\end{enumerate}
+
+By contrast, extending the sharp upper sectional curvature bound $\tfrac{d-3}{3d}$ into the higher-degree, higher-dimension quadrant ($d \ge 4$, $m \ge 4$) remained open: for $m \ge 4$, the Shima--Yagi curvature formula \cite{Shima2007} acquires a non-trivial ambient projection residual over the orthogonal complement $V \ominus V_3$ that cannot be controlled by $3$-dimensional trace invariants alone. Moreover, for $d \ge 4$ and $m \ge 4$, not every hyperbolic polynomial admits a real symmetric determinantal representation \cite{Branden2011}.
+
+In this paper, we establish the sharp dimension-independent upper sectional curvature bound for the \emph{real symmetric determinantal (spectrahedral)} slice of degree $d \in \{3, 4\}$ in \emph{arbitrary} ambient dimension $m \ge 3$. (For $d = 3$, the bound $K_g \le 0$ recovers the determinantal subcase of \cite{MaMB35B} via a short matrix argument; for $d = 4$, the upper bound $K_g \le \tfrac{1}{12}$ extends the ternary ceiling of \cite{MaT3v2} to all $m \ge 3$ for $4\times 4$ spectrahedral cones. Non-determinantal quartics in $m \ge 4$ variables, matching lower curvature bounds for $d = 4, m \ge 4$, and determinantal cones of degree $d \ge 5$ remain open.) Our geometric theorem follows in two lines from a sharper universal Frobenius-norm inequality for general complex matrices.
+
+\begin{theorem}[Universal Frobenius-Norm Inequality for $d \in \{3, 4\}$]\label{thm:frob}
+Let $d \in \{3, 4\}$ and let $W \in M_d(\C)$ be any complex $d \times d$ matrix (not required to be symmetric or normal) satisfying $\Tr(W) = 0$ and $\Tr(W^2) = 0$. Then
+\begin{equation}\label{eq:frob}
+\|W^2\|_F^2 \;\le\; \frac{1}{3}\,\|W\|_F^4.
+\end{equation}
+Equality is attained for $d = 3$ by $W = \diag(1, \omega, \omega^2)$ ($\omega = e^{2\pi i/3}$) and for $d = 4$ by $W = \diag(1, \omega, \omega^2, 0)$.
+\end{theorem}
+
+\begin{theorem}[Sharp All-Dimension Curvature Upper Bound for $3\times 3$ and $4\times 4$ Determinantal Cones]\label{thm:curv}
+Let $d \in \{3, 4\}$ and $m \ge 3$ be arbitrary, and let
+\[
+p(x_0,\dots,x_{m-1}) \;=\; \det\!\left(\sum_{j=0}^{m-1} x_j A_j\right)
+\]
+be any real symmetric determinantal hyperbolic polynomial with $A_0,\dots,A_{m-1} \in \Sym_d(\R)$ linearly independent and $X(x) := \sum_{j=0}^{m-1} x_j A_j \succ 0$ on $\Lambda_+(p)$. Then at every interior point $x \in \Lambda_+(p)$ and for every $2$-plane $\Pi \subset T_x\Lambda_+(p)$,
+\begin{equation}\label{eq:curv}
+K_g(\Pi) \;\le\; \frac{d - 3}{3d}.
+\end{equation}
+Specifically, $K_g(\Pi) \le 0$ for all arbitrary-dimension $3\times 3$ determinantal hyperbolic cubics, and $K_g(\Pi) \le \tfrac{1}{12}$ for all arbitrary-dimension $4\times 4$ determinantal hyperbolic quartics. Moreover, \eqref{eq:curv} is sharp for every $3 \le m \le 6$ when $d = 3$ and for every $3 \le m \le 9$ when $d = 4$, whereas the full symmetric cone $m = 10$ ($V = \Sym_4(\R)$) is a non-positively curved symmetric space with $K_g \le 0$.
+\end{theorem}
+
+The paper is organized as follows. Section~\ref{sec:ambient} proves the arbitrary-dimension radial flatness and ambient complexification identity reducing Theorem~\ref{thm:curv} directly to Theorem~\ref{thm:frob}. Section~\ref{sec:d3} gives the five-line Schur upper-triangular proof of Theorem~\ref{thm:frob} for $d = 3$. Section~\ref{sec:d4} establishes Theorem~\ref{thm:frob} for $d = 4$ in full detail. Section~\ref{sec:sharpness} proves sharpness across all proper ambient dimensions, states the scope boundary for $d \ge 5$ and non-determinantal cones, and records the zero-float Python and Lean~4.37.1 v1.0.1 verification audit.
+
+\section{Ambient Radial Flatness and Complexification Reduction}\label{sec:ambient}
+
+Fix an interior point $x \in \Lambda_+(p)$. Applying the congruence $A_j \mapsto X(x)^{-1/2} A_j X(x)^{-1/2}$ leaves $g = \nabla^2(-\log p)$ invariant and moves $x$ to $X = I_d$, identifying $T_x\Lambda_+(p)$ with the $m$-dimensional subspace $V := \vspan\{A_0,\dots,A_{m-1}\} \subset \Sym_d(\R)$ containing $e_0 := d^{-1/2} I_d$. Write $V = \vspan\{e_0\} \oplus \widetilde{V}$, where $\widetilde{V} := V \cap \{e_0\}^\perp$ consists of trace-zero symmetric matrices.
+
+At $X = I_d$, the Hessian metric is the Frobenius inner product $\langle A, B \rangle_F = \Tr(AB)$ and the Amari--Chentsov cubic tensor is $T(A,B,C) = -2\Tr(A(B \circ C))$, where $B \circ C := \tfrac{1}{2}(BC + CB)$ is the Jordan product. By the Shima--Yagi curvature formula \cite{Shima2007}, for any $g$-orthonormal pair $E_1, E_2 \in V$,
+\begin{equation}\label{eq:shima-yagi}
+K_V(E_1, E_2) \;=\; \|P_V(E_1 \circ E_2)\|_F^2 \;-\; \langle P_V(E_1^2),\, P_V(E_2^2) \rangle_F,
+\end{equation}
+where $P_V : \Sym_d(\R) \to V$ denotes Frobenius-orthogonal projection onto $V$.
+
+\begin{lemma}[Arbitrary-Dimension Radial Flatness and Tilt Formula]\label{lem:tilt}
+For every $2$-plane $\Pi \subset V$, there exist trace-zero Frobenius-orthonormal matrices $U, V_0 \in \widetilde{V}$ and an angle $\phi \in [0, \pi/2]$ such that $\Pi = \vspan\{U,\, \cos\phi\, V_0 + \sin\phi\, e_0\}$, and
+\begin{equation}\label{eq:tilt}
+K_V(\Pi) \;=\; \cos^2\phi \cdot K_V(U, V_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\dim\Pi = 2$, the intersection $\Pi \cap \widetilde{V}$ has dimension at least $1$. Choose a unit vector $U \in \Pi \cap \widetilde{V}$ and write a unit vector in $\Pi \cap \{U\}^\perp$ as $E_2 = \cos\phi\, V_0 + \sin\phi\, e_0$ with $V_0 \in \widetilde{V}$ unit and orthogonal to $U$. Set $V_3 := \vspan\{e_0, U, V_0\} \subseteq V$ and $V^\perp := V \ominus V_3 \subseteq \widetilde{V}$.
+
+Because $e_0 = d^{-1/2} I_d$, we have $U \circ e_0 = d^{-1/2} U \in V_3$, $V_0 \circ e_0 = d^{-1/2} V_0 \in V_3$, and $e_0^2 = d^{-1/2} e_0 \in V_3$. Hence their orthogonal projections onto $V^\perp$ vanish identically:
+\[
+P_{V^\perp}(U \circ E_2) \;=\; \cos\phi\, P_{V^\perp}(U \circ V_0), \qquad
+P_{V^\perp}(E_2^2) \;=\; \cos^2\phi\, P_{V^\perp}(V_0^2).
+\]
+Consequently, the $V^\perp$ contribution to $K_V(U, E_2)$ equals $\cos^2\phi\bigl(\|P_{V^\perp}(U \circ V_0)\|_F^2 - \langle P_{V^\perp}(U^2), P_{V^\perp}(V_0^2) \rangle_F\bigr)$. On $V_3$, expanding $P_{V_3}(U \circ E_2)$, $P_{V_3}(U^2)$, and $P_{V_3}(E_2^2)$ in the orthonormal basis $\{e_0, U, V_0\}$ cancels the cross terms $\pm 2 d^{-1/2}\cos\phi\sin\phi\,\Tr(U^2 V_0)$ identically and combines $d^{-1}\sin^2\phi - d^{-1} = -d^{-1}\cos^2\phi$, so the $V_3$ contribution equals $\cos^2\phi \cdot K_{V_3}(U, V_0)$. Adding the two orthogonal contributions yields \eqref{eq:tilt}.
+\end{proof}
+
+\begin{proposition}[Ambient Complexification Identity and Frobenius Bound]\label{prop:cplx}
+Let $U, V_0 \in \widetilde{V}$ satisfy $\Tr(U) = \Tr(V_0) = 0$, $\Tr(U^2) = \Tr(V_0^2) = 1$, and $\Tr(UV_0) = 0$. Set $W := U + i V_0 \in M_d(\C)$ and $s := \tfrac{1}{2}(U^2 + V_0^2) - \tfrac{1}{d} I_d \in \Sym_d(\R)$. Extending the real orthogonal projection $P_{\widetilde{V}}$ complex-linearly to $\Sym_d(\C)$, we have
+\begin{equation}\label{eq:cplx}
+K_V(U, V_0) \;=\; \frac{1}{4}\,\|P_{\widetilde{V}}(W^2)\|_F^2 \;-\; \|P_{\widetilde{V}}(s)\|_F^2 \;-\; \frac{1}{d} \;\le\; \frac{1}{4}\,\|W^2\|_F^2 \;-\; \frac{1}{d}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $t := \tfrac{1}{2}(U^2 - V_0^2)$ and $z := U \circ V_0$. Then $W^2 = (U^2 - V_0^2) + i(UV_0 + V_0 U) = 2t + 2iz$, while $U^2 = d^{-1/2} e_0 + s + t$ and $V_0^2 = d^{-1/2} e_0 + s - t$, with $s, t, z \in \{e_0\}^\perp$. Since $P_V(U \circ V_0) = P_{\widetilde{V}}(z)$ and $\langle P_V(U^2), P_V(V_0^2) \rangle_F = \tfrac{1}{d} + \|P_{\widetilde{V}}(s)\|_F^2 - \|P_{\widetilde{V}}(t)\|_F^2$, substituting into \eqref{eq:shima-yagi} gives
+\[
+K_V(U, V_0) \;=\; \|P_{\widetilde{V}}(z)\|_F^2 + \|P_{\widetilde{V}}(t)\|_F^2 - \|P_{\widetilde{V}}(s)\|_F^2 - \frac{1}{d}
+\;=\; \frac{1}{4}\,\|P_{\widetilde{V}}(W^2)\|_F^2 - \|P_{\widetilde{V}}(s)\|_F^2 - \frac{1}{d}.
+\]
+Because $P_{\widetilde{V}}$ is a contraction in Frobenius norm and $\|P_{\widetilde{V}}(s)\|_F^2 \ge 0$, the inequality in \eqref{eq:cplx} follows immediately.
+\end{proof}
+
+Observe that $W = U + i V_0$ automatically satisfies $\Tr(W) = 0$, $\Tr(W^2) = \Tr(U^2) - \Tr(V_0^2) + 2i\Tr(UV_0) = 0$, and $\|W\|_F^2 = \Tr(U^2) + \Tr(V_0^2) = 2$. Thus Theorem~\ref{thm:frob} gives $\tfrac{1}{4}\|W^2\|_F^2 \le \tfrac{1}{4}\cdot\tfrac{4}{3} = \tfrac{1}{3}$, which by Lemma~\ref{lem:tilt} and Proposition~\ref{prop:cplx} implies
+\[
+K_V(\Pi) \;\le\; \cos^2\phi\left(\frac{1}{3} - \frac{1}{d}\right) \;\le\; \frac{d - 3}{3d} \qquad (d \in \{3, 4\}).
+\]
+
+\section{Proof of Theorem~\ref{thm:frob} for \texorpdfstring{$d = 3$}{d = 3}}\label{sec:d3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frob} ($d = 3$)]
+By Schur's triangularization theorem \cite{HornJohnson2013}, there exists a unitary matrix $Q \in U(3)$ such that $Q^* W Q = D + N$, where $D = \diag(w_1, w_2, w_3)$ and $N = (n_{ij})$ is strictly upper triangular. Since $\Tr(W)$, $\Tr(W^2)$, $\|W\|_F$, and $\|W^2\|_F$ are unitarily invariant, we may assume $W = D + N$. Set $S_D := \|D\|_F^2 = \sum_{k=1}^3 |w_k|^2$ and $S_N := \|N\|_F^2 = |n_{12}|^2 + |n_{23}|^2 + |n_{13}|^2$, so $\|W\|_F^2 = S_D + S_N$ and
+\[
+\|W^2\|_F^2 \;=\; \|D^2\|_F^2 + \|DN + ND + N^2\|_F^2.
+\]
+From $\sum_{k=1}^3 w_k = 0$ and $\sum_{k=1}^3 w_k^2 = 0$, the characteristic polynomial of $D$ is $\lambda^3 - w_1 w_2 w_3 = 0$, whence $w_1^3 = w_2^3 = w_3^3$. Therefore $|w_1|^2 = |w_2|^2 = |w_3|^2 = \tfrac{1}{3} S_D$, $\|D^2\|_F^2 = \tfrac{1}{3} S_D^2$, and $|w_i + w_j|^2 = |-w_k|^2 = \tfrac{1}{3} S_D$ for all $1 \le i < j \le 3$.
+
+If $S_N = 0$, \eqref{eq:frob} holds with equality. Assume $S_N > 0$, and put $t := |n_{12}|^2 + |n_{23}|^2 \in [0, S_N]$, so $|n_{13}|^2 = S_N - t$ and $|n_{12} n_{23}| \le \tfrac{t}{2}$ by AM--GM. Applying the triangle inequality to the $(1,3)$ entry $(w_1 + w_3)n_{13} + n_{12}n_{23}$ yields
+\[
+\|W^2\|_F^2 \;\le\; \frac{S_D^2}{3} + \frac{S_D}{3}\,t + \left(\sqrt{\frac{S_D}{3}(S_N - t)} + \frac{t}{2}\right)^2
+\;=\; \frac{S_D^2 + S_D S_N}{3} + t\sqrt{\frac{S_D(S_N - t)}{3}} + \frac{t^2}{4}.
+\]
+By AM--GM, $t\sqrt{\tfrac{S_D(S_N - t)}{3}} \le \tfrac{S_D S_N}{3} + \tfrac{t^2(S_N - t)}{4 S_N}$. Combining the $S_N^2$ terms gives
+\[
+\frac{S_N^2}{3} - \left(\frac{t^2}{4} + \frac{t^2(S_N - t)}{4 S_N}\right)
+\;=\; \frac{4 S_N^3 - 6 S_N t^2 + 3 t^3}{12 S_N}
+\;=\; \frac{S_N^3 + 3(S_N - t)\bigl(S_N^2 + t(S_N - t)\bigr)}{12 S_N} \;>\; 0
+\]
+for all $t \in [0, S_N]$. Hence $\|W^2\|_F^2 \le \tfrac{1}{3}(S_D^2 + 2 S_D S_N + S_N^2) = \tfrac{1}{3}\|W\|_F^4$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:frob} for \texorpdfstring{$d = 4$}{d = 4}}\label{sec:d4}
+
+As in Section~\ref{sec:d3}, apply Schur triangularization to write $W = D + N \in M_4(\C)$ with $D = \diag(w_1, w_2, w_3, w_4)$, $N = (n_{ij})_{1 \le i < j \le 4}$ strictly upper triangular, $S_D := \|D\|_F^2$, $S_N := \|N\|_F^2$, and $\|W^2\|_F^2 = \|D^2\|_F^2 + \|DN + ND + N^2\|_F^2$. We prove separately that
+\begin{equation}\label{eq:d4-split}
+\|D^2\|_F^2 \;\le\; \frac{1}{3}\,S_D^2 \qquad\text{and}\qquad \|DN + ND + N^2\|_F^2 \;\le\; \frac{2}{3}\,S_D S_N + \frac{1}{3}\,S_N^2,
+\end{equation}
+whose sum is \eqref{eq:frob}.
+
+\begin{lemma}[Exact $d = 4$ Diagonal Bound]\label{lem:d4-diag}
+For any $w_1, w_2, w_3, w_4 \in \C$ satisfying $\sum_{k=1}^4 w_k = 0$ and $\sum_{k=1}^4 w_k^2 = 0$, we have $\sum_{k=1}^4 |w_k|^4 \le \tfrac{1}{3} S_D^2$.
+\end{lemma}
+
+\begin{proof}
+Set $s := w_1 + w_2 = -(w_3 + w_4)$, $a := w_1 - w_2$, and $b := w_3 - w_4$. Rotating all $w_k$ by a common phase $e^{i\theta}$ (which leaves both constraints and all $|w_k|$ invariant), we may assume $s \in \R_{\ge 0}$. Write $a = a_1 + i a_2$ and $b = b_1 + i b_2$ with $a_1, a_2, b_1, b_2 \in \R$. Since $w_1 = \tfrac{s+a}{2}$, $w_2 = \tfrac{s-a}{2}$, $w_3 = \tfrac{-s+b}{2}$, and $w_4 = \tfrac{-s-b}{2}$, we have
+\[
+0 \;=\; 2\sum_{k=1}^4 w_k^2 \;=\; 2s^2 + a^2 + b^2 \;=\; (2s^2 + a_1^2 + b_1^2 - a_2^2 - b_2^2) + 2i(a_1 a_2 + b_1 b_2).
+\]
+Hence $a_2^2 + b_2^2 = 2s^2 + a_1^2 + b_1^2$ and $a_1 a_2 + b_1 b_2 = 0$. Substituting into $S_D = \tfrac{1}{2}(2s^2 + |a|^2 + |b|^2)$ gives
+\[
+S_D \;=\; 2s^2 + a_1^2 + b_1^2 \;=\; a_2^2 + b_2^2.
+\]
+Direct expansion of $|w_1|^4 + |w_2|^4$ and $|w_3|^4 + |w_4|^4$ gives
+\[
+\sum_{k=1}^4 |w_k|^4 \;=\; \frac{(s^2 + a_1^2 + a_2^2)^2 + (s^2 + b_1^2 + b_2^2)^2}{8} + \frac{s^2(a_1^2 + b_1^2)}{2}.
+\]
+Set $u := a_1^2 \ge 0$, $v := b_1^2 \ge 0$, $P := u + v$, and $T := s^2 \ge 0$.
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item \textbf{Case $P > 0$:} The orthogonality $a_1 a_2 + b_1 b_2 = 0$ together with $a_2^2 + b_2^2 = S_D$ uniquely determines $a_2^2 = \tfrac{S_D v}{P}$ and $b_2^2 = \tfrac{S_D u}{P}$. Substituting into $\tfrac{1}{3} S_D^2 - \sum_{k=1}^4 |w_k|^4$ and simplifying yields the exact sum-of-squares identity
+\[
+\frac{1}{3}\,S_D^2 - \sum_{k=1}^4 |w_k|^4 \;=\; \frac{(P - T)^2}{12} + \frac{u v T^2}{P^2} \;\ge\; 0.
+\]
+\item \textbf{Case $P = 0$:} Then $a_1 = b_1 = 0$ and $S_D = 2s^2 = u_2 + v_2$ with $u_2 := a_2^2 \ge 0$, $v_2 := b_2^2 \ge 0$. Thus
+\[
+\frac{1}{3}\,S_D^2 - \sum_{k=1}^4 |w_k|^4 \;=\; \frac{S_D^2}{3} - \frac{(S_D/2 + u_2)^2 + (S_D/2 + v_2)^2}{8}
+\;=\; \frac{u_2^2 + 14 u_2 v_2 + v_2^2}{48} \;\ge\; 0.
+\]
+\end{itemize}
+Both cases yield $\sum_{k=1}^4 |w_k|^4 \le \tfrac{1}{3} S_D^2$.
+\end{proof}
+
+\begin{lemma}[Pair-Sum Identities for $d = 4$]\label{lem:pairsum}
+Under the hypotheses of Lemma~\ref{lem:d4-diag}, define
+\[
+c_1 := |w_1 + w_2| = |w_3 + w_4|, \qquad
+c_2 := |w_1 + w_3| = |w_2 + w_4|, \qquad
+c_3 := |w_1 + w_4| = |w_2 + w_3|.
+\]
+Then $c_1^2 + c_2^2 + c_3^2 = S_D$, and $c_k^2 \le \tfrac{1}{2} S_D$ for each $k \in \{1, 2, 3\}$.
+\end{lemma}
+
+\begin{proof}
+Using $w_2 + w_3 + w_4 = -w_1$, expanding $|w_1 + w_2|^2 + |w_1 + w_3|^2 + |w_1 + w_4|^2$ gives
+\[
+3|w_1|^2 + |w_2|^2 + |w_3|^2 + |w_4|^2 + 2\operatorname{Re}\bigl(\bar{w}_1(w_2 + w_3 + w_4)\bigr)
+\;=\; |w_1|^2 + |w_2|^2 + |w_3|^2 + |w_4|^2 \;=\; S_D.
+\]
+For the upper bound, with $s = w_1 + w_2$, $a = w_1 - w_2$, $b = w_3 - w_4$ as in Lemma~\ref{lem:d4-diag}, $2s^2 + a^2 + b^2 = 0$ implies $2|s|^2 = |a^2 + b^2| \le |a|^2 + |b|^2$, whence $S_D = |s|^2 + \tfrac{1}{2}(|a|^2 + |b|^2) \ge 2|s|^2 = 2 c_1^2$. By symmetry of the four indices, $c_k^2 \le \tfrac{1}{2} S_D$ for all $k \in \{1, 2, 3\}$.
+\end{proof}
+
+\begin{lemma}[$6$-to-$4$ Off-Diagonal Compression]\label{lem:compress}
+Define the four nonnegative scalars
+\[
+a := |n_{12}|^2 + |n_{34}|^2, \qquad b := |n_{23}|^2, \qquad p := |n_{13}|^2 + |n_{24}|^2, \qquad q := |n_{14}|^2,
+\]
+so $a + b + p + q = S_N$. Then
+\begin{equation}\label{eq:compress}
+\|DN + ND + N^2\|_F^2 \;\le\; c_1^2 a + c_2^2 p + c_3^2(b + q) + 2 c_2\sqrt{abp} + 2 c_3\sqrt{apq} + a(b + p).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The six strictly upper-triangular entries of $DN + ND + N^2$ are:
+\begin{align*}
+(1,2) &: (w_1 + w_2)n_{12}, & (1,3) &: (w_1 + w_3)n_{13} + n_{12}n_{23}, \\
+(2,3) &: (w_2 + w_3)n_{23}, & (2,4) &: (w_2 + w_4)n_{24} + n_{23}n_{34}, \\
+(3,4) &: (w_3 + w_4)n_{34}, & (1,4) &: (w_1 + w_4)n_{14} + n_{12}n_{24} + n_{13}n_{34}.
+\end{align*}
+The first three squared moduli sum directly to $c_1^2 a + c_3^2 b$. By the triangle inequality and Cauchy--Schwarz ($|n_{13}||n_{12}| + |n_{24}||n_{34}| \le \sqrt{pa}$), the $(1,3)$ and $(2,4)$ entries sum to at most
+\[
+c_2^2(|n_{13}|^2 + |n_{24}|^2) + 2 c_2 |n_{23}|(|n_{13}||n_{12}| + |n_{24}||n_{34}|) + |n_{23}|^2(|n_{12}|^2 + |n_{34}|^2)
+\;\le\; c_2^2 p + 2 c_2\sqrt{abp} + ab.
+\]
+Similarly, by the triangle inequality and Cauchy--Schwarz ($|n_{12}||n_{24}| + |n_{13}||n_{34}| \le \sqrt{ap}$), the $(1,4)$ entry contributes at most $(c_3\sqrt{q} + \sqrt{ap})^2 = c_3^2 q + 2 c_3\sqrt{apq} + ap$. Summing all six contributions yields \eqref{eq:compress}.
+\end{proof}
+
+\begin{lemma}[Non-Uniform Three-Regime AM--GM Decoupling]\label{lem:amgm}
+Let $a, b, p, q \ge 0$ satisfy $a + b + p + q = S_N$, and let $c_1, c_2, c_3 \ge 0$ satisfy $c_1^2 + c_2^2 + c_3^2 = S_D$ and $c_k^2 \le \tfrac{1}{2} S_D$. Then
+\begin{equation}\label{eq:amgm}
+c_1^2 a + c_2^2 p + c_3^2(b + q) + 2 c_2\sqrt{abp} + 2 c_3\sqrt{apq} + a(b + p) \;\le\; \frac{2}{3}\,S_D S_N + \frac{1}{3}\,S_N^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $S_N = 0$, both sides vanish. By homogeneity we normalize $S_N = 1$, so $a + b + p + q = 1$. For any positive parameters $\lambda_2, \lambda_3 > 0$, AM--GM yields
+\[
+2 c_2\sqrt{abp} \;\le\; \lambda_2 c_2^2 + \frac{abp}{\lambda_2}, \qquad
+2 c_3\sqrt{apq} \;\le\; \lambda_3 c_3^2 + \frac{apq}{\lambda_3}.
+\]
+The left-hand side of \eqref{eq:amgm} is therefore bounded above by
+\[
+\underbrace{c_1^2 a + c_2^2(p + \lambda_2) + c_3^2(b + q + \lambda_3)}_{\text{Term I}} \;+\; \underbrace{a(b + p) + \frac{abp}{\lambda_2} + \frac{apq}{\lambda_3}}_{=: \, H}.
+\]
+Since the compact polytope $\{(y_1, y_2, y_3) \in [0, \tfrac{1}{2}]^3 : y_1 + y_2 + y_3 = 1\}$ has extreme points $(\tfrac{1}{2}, \tfrac{1}{2}, 0)$, $(\tfrac{1}{2}, 0, \tfrac{1}{2})$, and $(0, \tfrac{1}{2}, \tfrac{1}{2})$, Term~I satisfies $\text{I} \le \tfrac{2}{3} S_D$ whenever the three pairwise sums of $(a,\, p + \lambda_2,\, b + q + \lambda_3)$ are at most $\tfrac{4}{3}$, which simplifies via $a + b + p + q = 1$ to
+\begin{equation}\label{eq:lam-cond}
+\lambda_2 + \lambda_3 \;\le\; \frac{1}{3} + a, \qquad
+\lambda_2 \;\le\; \frac{1}{3} + b + q, \qquad
+\lambda_3 \;\le\; \frac{1}{3} + p.
+\end{equation}
+It remains to choose $(\lambda_2, \lambda_3)$ satisfying \eqref{eq:lam-cond} and verify $H \le \tfrac{1}{3}$ across three exhaustive regimes:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt,topsep=3pt]
+\item \textbf{Regime 1 ($a \le \tfrac{1}{3}$):} Choose $\lambda_2 = \lambda_3 := \tfrac{1 + 3a}{6} \in [\tfrac{1}{6}, \tfrac{1}{3}]$. Then $\lambda_2 + \lambda_3 = \tfrac{1}{3} + a$ and $\lambda_2, \lambda_3 \le \tfrac{1}{3}$, so \eqref{eq:lam-cond} holds. Setting $x := b + q$ (so $x + p = 1 - a$ and $b \le x$), we have $px \le \tfrac{(1-a)^2}{4}$ and hence
+\[
+H \;\le\; a(1 - a) + \frac{6a\cdot (1 - a)^2/4}{1 + 3a} \;=\; a(1 - a)\!\left(1 + \frac{3(1 - a)}{2(1 + 3a)}\right).
+\]
+Direct algebra gives the exact factorization
+\[
+\frac{1}{3} - a(1 - a)\!\left(1 + \frac{3(1 - a)}{2(1 + 3a)}\right) \;=\; \frac{(1 - 3a)(2 - 3a - 3a^2)}{6(1 + 3a)} \;\ge\; 0
+\]
+for all $a \in [0, \tfrac{1}{3}]$, since $2 - 3a - 3a^2 \ge 2 - 1 - \tfrac{1}{3} = \tfrac{2}{3} > 0$.
+
+\item \textbf{Regime 2a ($a \ge \tfrac{1}{3}$ and $a \le \tfrac{1}{3} + b + q$):} Choose $\lambda_2 := a \ge \tfrac{1}{3}$ and $\lambda_3 := \tfrac{1}{3}$. All three inequalities in \eqref{eq:lam-cond} hold immediately. Set $t := a + p = 1 - b - q \in [0, 1 - q]$; using $ap \le \tfrac{t^2}{4}$ yields
+\[
+H \;=\; (a + p)b + ap(1 + 3q) \;\le\; t(1 - q - t) + \frac{t^2(1 + 3q)}{4}
+\;=\; (1 - q)\!\left[\frac{1}{3} - \frac{3}{4}\!\left(t - \frac{2}{3}\right)^{\!2}\right] \;\le\; \frac{1}{3}.
+\]
+
+\item \textbf{Regime 2b ($a > \tfrac{1}{3} + b + q$):} Put $x := b + q \ge 0$, so $a = 1 - x - p$. The hypothesis $a > \tfrac{1}{3} + x$ rearranges to $2x + p < \tfrac{2}{3}$, forcing $x \in [0, \tfrac{1}{3})$. Choose $\lambda_2 := \tfrac{1}{3} + x \ge \tfrac{1}{3}$ and $\lambda_3 := \tfrac{1}{3}$; then $\lambda_2 + \lambda_3 = \tfrac{2}{3} + x < \tfrac{1}{3} + a$, so \eqref{eq:lam-cond} holds. Substituting $q = x - b$ into $H$ gives
+\[
+H \;=\; ap(1 + 3x) + ab\!\left(1 - \frac{9px}{1 + 3x}\right).
+\]
+Since $0 \le p < \tfrac{2}{3} - 2x$ and $x \ge 0$,
+\[
+1 + 3x - 9px \;\ge\; 1 + 3x - 9x\!\left(\frac{2}{3} - 2x\right)
+\;=\; 18x^2 - 3x + 1 \;=\; 18\!\left(x - \frac{1}{12}\right)^{\!2} + \frac{7}{8} \;>\; 0.
+\]
+Hence $H$ is strictly increasing in $b \in [0, x]$ (for $a > 0$), attaining its maximum at $b = x$ ($q = 0$):
+\[
+H \;\le\; H_0(x, p) \;:=\; (1 - x - p)\!\left(x + p + \frac{3xp}{1 + 3x}\right).
+\]
+Clearing denominators produces the quadratic in $p$:
+\[
+\frac{1}{3} - H_0(x, p) \;=\; \frac{A p^2 + B p + C}{3(3x + 1)},
+\]
+where $A = 3(6x + 1) > 0$, $B = 3(9x^2 - 4x - 1)$, and $C = (3x + 1)(3x^2 - 3x + 1)$. Its negated discriminant satisfies the exact polynomial identity
+\begin{equation}\label{eq:disc}
+4AC - B^2 \;\equiv\; 3\bigl[(1 - 9x^2)^2 + 108 x^3(1 - x)\bigr] \;>\; 0 \qquad (\forall\, x \in [0, 1)).
+\end{equation}
+Homogenizing with scale parameter $S > 0$ (replacing $x \mapsto x/S$) yields the degree-$4$ integer identity $4\widetilde{A}\widetilde{C} - \widetilde{B}^2 = 3\bigl[(S^2 - 9x^2)^2 + 108 x^3(S - x)\bigr] > 0$ for $0 \le x < S$, with $\widetilde{A} = 3(6x + S)$, $\widetilde{B} = 3(9x^2 - 4Sx - S^2)$, and $\widetilde{C} = (3x + S)(3x^2 - 3Sx + S^2)$ (certified in \texttt{thm10} of the v1.0.1 Lean~4 kernel). Therefore $A p^2 + B p + C > 0$ for every $p \in \R$, yielding $H \le H_0(x, p) < \tfrac{1}{3}$.
+\end{enumerate}
+This completes the proof of Lemma~\ref{lem:amgm} and hence of Theorem~\ref{thm:frob} for $d = 4$.
+\end{proof}
+
+\section{Sharpness, Scope Boundaries, and Machine Verification}\label{sec:sharpness}
+
+\begin{proof}[Proof of Sharpness in Theorem~\ref{thm:curv}]
+Fix $d \in \{3, 4\}$ and take diagonal matrices $U := \diag(\tfrac{1}{\sqrt{2}}, -\tfrac{1}{\sqrt{2}}, 0,\dots,0)$ and $V_0 := \diag(\tfrac{1}{\sqrt{6}}, \tfrac{1}{\sqrt{6}}, -\tfrac{2}{\sqrt{6}}, 0,\dots,0)$. Adjoin $m - 3$ linearly independent \emph{off-diagonal} symmetric matrices $E_3,\dots,E_{m-1} \in \Sym_d(\R)$ (for $d = 3$, up to $3$ off-diagonal basis matrices give $3 \le m \le 6$; for $d = 4$, up to $6$ off-diagonal basis matrices give $3 \le m \le 9$). Because $U^2$, $V_0^2$, and $U \circ V_0$ are purely diagonal, they are Frobenius-orthogonal to every off-diagonal $E_j$. Hence $P_{V \ominus V_3}(U \circ V_0) = P_{V \ominus V_3}(U^2) = P_{V \ominus V_3}(V_0^2) = 0$, giving exact equality
+\[
+K_V(U, V_0) \;=\; K_{V_3}(U, V_0) \;=\; \frac{1}{6} + \frac{1}{6} - \frac{1}{d} \;=\; \frac{d - 3}{3d}
+\]
+for every $3 \le m \le 6$ ($d = 3$) and every $3 \le m \le 9$ ($d = 4$). For the full symmetric cone $m = 10$ ($d = 4$), $V = \Sym_4(\R)$ is a globally symmetric space of non-positive curvature, with $K_{\Sym_4}(U, V_0) = -\tfrac{1}{4}\|[U, V_0]\|_F^2 \le 0$.
+\end{proof}
+
+\begin{remark}[Scope Boundaries: Higher Degrees $d \ge 5$ and Non-Determinantal Cones]\label{rem:scope}
+The theorems and companion verification artifacts of this paper apply strictly to real symmetric determinantal (spectrahedral) hyperbolic cones of degree $d \in \{3, 4\}$. In particular:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+\item No claim is made that the explicit $d \in \{3, 4\}$ Frobenius-norm argument or polynomial identities transfer directly to $d = 5$ or $d \ge 6$; any higher-degree extension ($d \ge 5$) requires independent analysis and dedicated certified scripts outside the scope of this work.
+\item Extending the sharp upper bound $K_g(\Pi) \le \tfrac{1}{12}$ from $4\times 4$ spectrahedral cones to general non-determinantal quartic hyperbolic cones in $m \ge 4$ variables, as well as determining the sharp lower sectional curvature bound in the $(d = 4, m \ge 4)$ quadrant, remain open problems.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Machine Verification, v1.0.1 Revision Record, and Formal Audit Scope]\label{rem:audit}
+All six algebraic and rational geometric suites are audited in exact zero-floating-point arithmetic (pure Python~3 standard library, zero \texttt{float}, zero \texttt{math} import) via \code{verify_mh4_alldim_d3_d4_hyperbolic_curvature_v1_20261230.py} under isolated \texttt{python3 -I -W error}, returning \texttt{EXIT 0} with deterministic $0$-Diff canonical payload hash
+\[
+\texttt{29a9da7b8b8f0824dd201caf0fa620269ae0ec142f48e56c1294e538fed0877e}.
+\]
+In Version~1.0.1, the companion zero-import pure-\texttt{Init} Lean~4.37.1 kernel (\code{MH4_AllDim_d3_d4_Hyperbolic_Curvature_Kernel_V1_0_1.lean}) repairs a degree-scaling discrepancy present in v1.0.0 \texttt{thm10} (correcting $\widetilde{A} = 3(6x+S)$ and $\mathrm{rhs} = 3\bigl((S^2 - 9x^2)^2 + 108 x^3(S - x)\bigr)$, verified $0$-Diff symbolically in SymPy and at $(x=0, S=2)$ giving $48 = 48$) and adds explicit left-associativity bridges in \texttt{thm2}, \texttt{thm4}, \texttt{thm9}, and \texttt{thm10} for \texttt{omega}. Independent local Lean~4.37.1 replay of the repaired v1.0.1 kernel confirmed \texttt{EXIT 0} across all $10/10$ public theorems with $0$ \texttt{sorryAx} and $0$ \texttt{Lean.ofReduceBool}; the packaged bundle includes the one-command audit runner \code{run_python_lean_mh4_v1_0_1_20261230.py}.
+
+\emph{Formal audit boundary:} The Lean~4 kernel verifies strictly the ten cleared-denominator polynomial identities and integer positivity lemmas supporting Sections~\ref{sec:d3}--\ref{sec:d4}. It does not formalize Schur's triangularization theorem \cite{HornJohnson2013}, the Shima--Yagi curvature formula \cite{Shima2007}, the ambient complexification reduction (Section~\ref{sec:ambient}), or the sharpness constructions (Section~\ref{sec:sharpness}), all of which are established in the text above.
+\end{remark}
+
+\begin{thebibliography}{11}
+\small
+\bibitem{Branden2011}
+P.~Br\"and\'en, \emph{Obstructions to determinantal representability}, Adv.\ Math.\ \textbf{226} (2011), no.~2, 1202--1212.
+
+\bibitem{Garding1959}
+L.~G\aa rding, \emph{An inequality for hyperbolic polynomials}, J.\ Math.\ Mech.\ \textbf{8} (1959), 957--965.
+
+\bibitem{HeltonVinnikov2007}
+J.~W.~Helton and V.~Vinnikov, \emph{Linear matrix inequality representation of sets}, Comm.\ Pure Appl.\ Math.\ \textbf{60} (2007), no.~5, 654--674.
+
+\bibitem{HornJohnson2013}
+R.~A.~Horn and C.~R.~Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge University Press, 2013.
+
+\bibitem{Lindemann2023}
+D.~Lindemann, \emph{Properties of the moduli set of complete connected projective special real manifolds}, Math.\ Nachr.\ \textbf{296} (2023), no.~7, 2902--2933.
+
+\bibitem{MaMB35B}
+N.~Ma, \emph{All-Dimension Sectional Curvature Pinching and $\mathrm{CAT}(0)$ Geometry for Homogeneous Hyperbolic Cubics}, Module M-B35B, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.25548680}{10.5281/zenodo.25548680} (2026).
+
+\bibitem{MaMD2v4}
+N.~Ma, \emph{Universal All-Degree, All-Dimension Hyperbolic Monge--Amp\`ere Strict Convexity: Determinantal Gauss--Codazzi Master Equation, Symmetric $2$-Plane Jordan--Bessel Decomposition, and the Global Spectral Floor $\beta_{\mathrm{coord}}(x) \succeq (1/d)\,g_x$}, Module M-D2 v4.0.1, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.25625613}{10.5281/zenodo.25625613} (2026).
+
+\bibitem{MaT3v2}
+N.~Ma, \emph{Sharp Two-Sided Sectional Curvature Pinching $-d/(4(d-1)) \le K_g \le (d-3)/(3d)$ for Ternary Homogeneous Hyperbolic Polynomials of Degree $d \ge 3$}, Module T3 v2.0.0, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.25640674}{10.5281/zenodo.25640674} (2026).
+
+\bibitem{Renegar2006}
+J.~Renegar, \emph{Hyperbolic programs, and their derivative relaxations}, Found.\ Comput.\ Math.\ \textbf{6} (2006), no.~1, 59--79.
+
+\bibitem{Shima2007}
+H.~Shima, \emph{The Geometry of Hessian Structures}, World Scientific, 2007.
+
+\bibitem{Totaro2004}
+B.~Totaro, \emph{The curvature of a Hessian metric}, Internat.\ J.\ Math.\ \textbf{15} (2004), no.~4, 369--391.
+\end{thebibliography}
+
+\end{document}

@@ -4,11 +4,13 @@ Quantum Narrative School mathematics papers by Nanjie Ma (Independent, ORCID 000
 
 Graduated from the Accademia di Belle Arti di Venezia.
 
-Papers are archived on Zenodo (CC BY 4.0). This repository mirrors, for each of the 68 papers, the paper source (.tex, where included in the Zenodo supplement) and the Python verification and Lean kernel files from the Zenodo supplement. Main PDFs are on Zenodo at each DOI. Not externally audited / not peer reviewed.
+Papers are archived on Zenodo (CC BY 4.0). This repository mirrors, for each of the 69 papers, the paper source (.tex, where included in the Zenodo supplement) and the Python verification and Lean kernel files from the Zenodo supplement. Main PDFs are on Zenodo at each DOI. Not externally audited / not peer reviewed.
 
 Website: https://www.q-n-s.com
 
-## Papers (68)
+## Papers (69)
+
+- [MH4](papers/MH4/) — Sharp All-Dimension Sectional Curvature Upper Bounds for 3x3 and 4x4 Real Symmetric Determinantal Hyperbolic Cones (K <= 1/12 for d=4, sharp m=3..9; determinantal upper bound only, non-determinantal d=4 and d>=5 open) (v1.0.1) — DOI [10.5281/zenodo.25784178](https://doi.org/10.5281/zenodo.25784178)
 
 - [MB39](papers/MB39/) — Elementary Closure of Integer Tuza's Conjecture for All Semi-Regular, One-Sided Quasi-Regular, and Five Universal Arbitrary Co-Bipartite Regimes Without Szemeredi Regularity (inner pocket open) — DOI [10.5281/zenodo.25662429](https://doi.org/10.5281/zenodo.25662429)
 - [MB27](papers/MB27/) — Sharp All-Dimensional Triangular Hyperfield Representation of One-Sided Multiaffine Lorentzian Polynomials and the Exact Rational Climax T5/2 on L48,ma (hyperfield trilogy finale with MB20/MB24) — DOI [10.5281/zenodo.25657343](https://doi.org/10.5281/zenodo.25657343)
@@ -72,10 +74,10 @@ Website: https://www.q-n-s.com
 - [MB26](papers/MB26/) — Exact All-(d, k, l, N) Higher-Order Approximate Rayleigh and Multi-Divisor Reverse Khovanskii-Teissier Constants on Lorentzian and Dual-Stable Cones — DOI [10.5281/zenodo.25526895](https://doi.org/10.5281/zenodo.25526895)
 - [MB23A](papers/MB23A/) — Universal Multiaffine Product Real-Stability Theorem and All-Dimension Real Stability of Non-Zonotope Direct-Product Mixed Volumes and Projective Products S_1 x ... x S_r x (P^1)^s — DOI [10.5281/zenodo.25526437](https://doi.org/10.5281/zenodo.25526437)
 - [MB25](papers/MB25/) — Exact Nonnegative-Orthant Approximate Rayleigh Constants for Multiaffine Lorentzian Cones L_d^{N,ma} and Dual-Stable Lorentzian Cones D_d^N — DOI [10.5281/zenodo.25523333](https://doi.org/10.5281/zenodo.25523333)
-- [MB24](papers/MB24/) — Critical Triangular Hyperfield T_{log_4(64/3)} on D_4^8: All-Degenerate-Strata T_2-Rigidity, Zero-Symmetry 70D -> 11-Variable Schur Reduction, r=1 Continuous 1D Tangent Closure, and Inner-Core 2D Sup-Convolution — DOI [10.5281/zenodo.25522547](https://doi.org/10.5281/zenodo.25522547)
+- [MB24](papers/MB24/) — Critical Triangular Hyperfield T_{log_4(64/3)} on D_4^8: All-Degenerate-Strata T_2-Rigidity, Zero-Symmetry 70D -> 11-Variable Schur Reduction, r=1 Continuous 1D Tangent Closure, and Inner-Core 2D Sup-Convolution — DOI [10.5281/zenodo.25784447](https://doi.org/10.5281/zenodo.25784447) (v2.1.0, q* candidate not established, CORE10 route refuted)
 - [MB22](papers/MB22/) — Beyond-Siu Rayleigh Obstruction on D_3^6, Global Rayleigh Stability of 6-Segment 3D Zonotope Mixed Volumes via 22-Chamber SOS, and Sharp (3,6)->(3,7)/(4,8) Transition — DOI [10.5281/zenodo.25513313](https://doi.org/10.5281/zenodo.25513313)
 - [MB21](papers/MB21/) — Universal Unrestricted-Direction Siu-Lazarsfeld Constants on Dual-Stable Lorentzian Cones D_d^N for All d >= 2 and All N >= 2d — DOI [10.5281/zenodo.25512481](https://doi.org/10.5281/zenodo.25512481)
 - [MB20](papers/MB20/) — Sharp Triangular Hyperfield Representation of One-Sided Multiaffine Lorentzian Cubics: P L_3^{6,ma} subseteq Gr^{str}(T_{log_3(12)}) and 2-Term T_2-Rigidity — DOI [10.5281/zenodo.25512430](https://doi.org/10.5281/zenodo.25512430)
-- [MB19](papers/MB19/) — Sharp All-Dimension Rescaled Square-Root Ptolemy Theorems on Dual-Stable and One-Sided Lorentzian Cones, All-Dimension 4-Term T_2-Strong Plucker Rigidity, and Unbounded Triangular Hyperfield Divergence — DOI [10.5281/zenodo.25505398](https://doi.org/10.5281/zenodo.25505398)
+- [MB19](papers/MB19/) — Sharp All-Dimension Rescaled Square-Root Ptolemy Theorems on Dual-Stable and One-Sided Lorentzian Cones, All-Dimension 4-Term T_2-Strong Plucker Rigidity, and Unbounded Triangular Hyperfield Divergence — DOI [10.5281/zenodo.25784372](https://doi.org/10.5281/zenodo.25784372) (v1.1.0, escape degrees bracketed, single-point claims withdrawn)
 - [MB18](papers/MB18/) — Exponential Siu-Lazarsfeld Separation Between Lorentzian / Dual-Stable Lorentzian Polynomials and Algebraic Volume / Covolume Polynomials, Unconditional Global Rigidity and T_2-Strong Plücker Representation on D_3^6, and Exact Critical-Dimension Dichotomy (v2) — DOI [10.5281/zenodo.25504013](https://doi.org/10.5281/zenodo.25504013)
 - [MB17](papers/MB17/) — Complete Rank-1 Dichotomy for Maximal Convex Subcones of the Quadratic Lorentzian Cone L_2^n, Exact Hyperplane Cone Dimensions, and Full-Dimensional Rank-1-Free Interior Cones with Invertible Non-Hyperbolic Preservers — DOI [10.5281/zenodo.25502213](https://doi.org/10.5281/zenodo.25502213)

@@ -3,7 +3,9 @@
 Critical Triangular Hyperfield T_{log_4(64/3)} on D_4^8: All-Degenerate-Strata T_2-Rigidity, Zero-Symmetry 70D -> 11-Variable Schur Reduction, r=1 Continuous 1D Tangent Closure, and Inner-Core 2D Sup-Convolution
 
 - Author: Nanjie Ma (Independent, ORCID 0009-0002-4415-1209)
-- Zenodo DOI: [10.5281/zenodo.25522547](https://doi.org/10.5281/zenodo.25522547)
+- Zenodo DOI: [10.5281/zenodo.25784447](https://doi.org/10.5281/zenodo.25784447)
+
+- v2.1.0 (2026-12-30; previous version 10.5281/zenodo.25522547): q*=log4(64/3) downgraded to a candidate value, not established; CORE10 relaxation route refuted by exact counterexample; CORE10-free upper bound log4(24) proved, gap to candidate remains open. See `PBatch_MB19v2_MB24v3_Supplement_EN_20261230.txt` (PDF on Zenodo).
 - License: CC BY 4.0 (as on Zenodo)
 - Status: preprint, not peer reviewed / not externally audited.
 

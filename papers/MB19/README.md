@@ -3,7 +3,9 @@
 Sharp All-Dimension Rescaled Square-Root Ptolemy Theorems on Dual-Stable and One-Sided Lorentzian Cones, All-Dimension 4-Term T_2-Strong Plucker Rigidity, and Unbounded Triangular Hyperfield Divergence
 
 - Author: Nanjie Ma (Independent, ORCID 0009-0002-4415-1209)
-- Zenodo DOI: [10.5281/zenodo.25505398](https://doi.org/10.5281/zenodo.25505398)
+- Zenodo DOI: [10.5281/zenodo.25784372](https://doi.org/10.5281/zenodo.25784372) (v1.1.0; previous version 10.5281/zenodo.25505398)
+
+- v1.1.0 (2026-12-30): escape degrees bracketed as d0(3) in {8,9}, d0(4) in {13,14,15}, d0(5) in {19..22}; single-point exact escape-degree claims withdrawn; exact minimum remains open within brackets. See `PBatch_MB19v2_MB24v3_Supplement_EN_20261230.txt` (PDF on Zenodo).
 - License: CC BY 4.0 (as on Zenodo)
 - Status: preprint, not peer reviewed / not externally audited.
 
