@@ -4,13 +4,14 @@ Quantum Narrative School mathematics papers by Nanjie Ma (Independent, ORCID 000
 
 Graduated from the Accademia di Belle Arti di Venezia.
 
-Papers are archived on Zenodo (CC BY 4.0). This repository mirrors, for each of the 69 papers, the paper source (.tex, where included in the Zenodo supplement) and the Python verification and Lean kernel files from the Zenodo supplement. Main PDFs are on Zenodo at each DOI. Not externally audited / not peer reviewed.
+Papers are archived on Zenodo (CC BY 4.0). This repository mirrors, for each of the 70 papers, the paper source (.tex, where included in the Zenodo supplement) and the Python verification and Lean kernel files from the Zenodo supplement. Main PDFs are on Zenodo at each DOI. Not externally audited / not peer reviewed.
 
 Website: https://www.q-n-s.com
 
-## Papers (69)
+## Papers (70)
 
 - [MH4](papers/MH4/) — Sharp All-Dimension Sectional Curvature Upper Bounds for 3x3 and 4x4 Real Symmetric Determinantal Hyperbolic Cones (K <= 1/12 for d=4, sharp m=3..9; determinantal upper bound only, non-determinantal d=4 and d>=5 open) (v1.0.1) — DOI [10.5281/zenodo.25784178](https://doi.org/10.5281/zenodo.25784178)
+- [T3](papers/T3/) — Sharp Two-Sided Sectional Curvature Pinching -d/(4(d-1)) <= K_g <= (d-3)/(3d) for Ternary Homogeneous Hyperbolic Polynomials of Degree d>=3 (v2.0.0) — DOI [10.5281/zenodo.25640674](https://doi.org/10.5281/zenodo.25640674)
 
 - [MB39](papers/MB39/) — Elementary Closure of Integer Tuza's Conjecture for All Semi-Regular, One-Sided Quasi-Regular, and Five Universal Arbitrary Co-Bipartite Regimes Without Szemeredi Regularity (inner pocket open) — DOI [10.5281/zenodo.25662429](https://doi.org/10.5281/zenodo.25662429)
 - [MB27](papers/MB27/) — Sharp All-Dimensional Triangular Hyperfield Representation of One-Sided Multiaffine Lorentzian Polynomials and the Exact Rational Climax T5/2 on L48,ma (hyperfield trilogy finale with MB20/MB24) — DOI [10.5281/zenodo.25657343](https://doi.org/10.5281/zenodo.25657343)
